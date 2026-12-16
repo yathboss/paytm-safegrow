@@ -120,6 +120,64 @@ def make_plan(txns: pd.DataFrame, balances: pd.DataFrame, a: Assumptions,
                 max(idle_cost, 0.0), extra, instant)
 
 
+@dataclass
+class SipPlan:
+    months: list              # last complete calendar months: [{"month", "income", "spend", "net"}]
+    median_surplus: float     # typical (median) money left over per month
+    good_months: int          # how many of those months ended with money left over
+    share: float              # share of the typical surplus we suggest investing
+    buffer_full: bool         # is the emergency money already in place?
+    monthly_sip: float        # suggested amount, rounded down to ₹100 (0 if not advisable)
+    reason: str               # ok | build_buffer_first | surplus_not_steady | surplus_too_small
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def monthly_cashflow(txns: pd.DataFrame, as_of: pd.Timestamp, n: int = 6) -> pd.DataFrame:
+    """Income, spending and what's left over in the last n *complete* calendar months.
+    Calendar months (not rolling 30-day windows) so each month holds exactly one salary."""
+    t = txns[txns["date"] <= as_of].assign(month=lambda d: d["date"].dt.to_period("M"))
+    t = t[t["month"] < as_of.to_period("M")]
+    g = t.groupby("month")["amount"].agg(income=lambda s: s[s > 0].sum(), spend=lambda s: -s[s < 0].sum())
+    g["net"] = g["income"] - g["spend"]
+    return g.tail(n)
+
+
+def suggest_sip(txns: pd.DataFrame, balances: pd.DataFrame, a: Assumptions,
+                as_of: pd.Timestamp | None = None, mode: str = "household",
+                min_good_months: int = 4, min_sip: float = 500) -> SipPlan:
+    """How much can go into long-term investing every month, from the user's own cash flow.
+
+    Rule (simple enough to explain on one screen):
+      * the emergency money must already be in place;
+      * money must be left over in at least 4 of the last 6 months (a steady habit);
+      * invest a share of the *median* monthly surplus: half for households, 30% for
+        businesses because their income swings more. The rest keeps building cash.
+    Bad months are covered by the emergency money, and a SIP can be paused any time,
+    so the SIP itself does not need a second safety margin.
+    """
+    as_of = as_of or balances["date"].max()
+    cf = monthly_cashflow(txns, as_of)
+    median = float(cf["net"].median()) if len(cf) else 0.0
+    good = int((cf["net"] > 0).sum())
+    share = 0.3 if mode == "business" else 0.5
+    months = [{"month": str(m), "income": round(float(r.income)), "spend": round(float(r.spend)),
+               "net": round(float(r.net))} for m, r in cf.iterrows()]
+    plan = make_plan(txns, balances, a, as_of=as_of, mode=mode)
+    full = bool(plan.current_balance >= plan.buffer)
+
+    def out(sip: float, reason: str) -> SipPlan:
+        return SipPlan(months, median, good, share, full, sip, reason)
+
+    if not full:
+        return out(0.0, "build_buffer_first")
+    if good < min_good_months or median <= 0:
+        return out(0.0, "surplus_not_steady")
+    sip = float(np.floor(median * share / 100) * 100)
+    return out(sip, "ok") if sip >= min_sip else out(0.0, "surplus_too_small")
+
+
 def category_breakdown(txns: pd.DataFrame, as_of: pd.Timestamp, days: int = 90) -> pd.DataFrame:
     m = (txns["amount"] < 0) & (txns["date"] > as_of - pd.Timedelta(days=days))
     g = (-txns.loc[m].groupby("category")["amount"].sum() / (days / 30)).sort_values(ascending=False)
