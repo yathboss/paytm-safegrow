@@ -44,6 +44,12 @@ def _resolve(req: PlanRequest):
     return p, tx, bal, a
 
 
+@app.get("/api/health")
+def health():
+    """Used by the hosting platform to check the service is up."""
+    return {"status": "ok"}
+
+
 @app.get("/api/personas")
 def personas():
     return [asdict(p) for p in PERSONAS.values()]

@@ -36,3 +36,8 @@ def test_bad_input_is_rejected():
     assert client.post("/api/plan", json={"persona": "nobody"}).status_code == 404
     assert client.post("/api/plan", json={"persona": "student", "months_cover": 12}).status_code == 422
     assert client.post("/api/options", json={"sip_monthly": -5}).status_code == 422
+
+
+def test_health():
+    r = client.get("/api/health")
+    assert r.status_code == 200 and r.json() == {"status": "ok"}

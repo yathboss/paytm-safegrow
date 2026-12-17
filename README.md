@@ -93,7 +93,7 @@ Needs Python 3.11+ and Node 20+.
 # 1. backend
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # app + test tools
 
 # 2. frontend (build once)
 cd web
@@ -109,6 +109,23 @@ uvicorn api.main:app --port 8000
 For frontend development with hot reload, run `uvicorn api.main:app --port 8000` and, in `web/`, `npm run dev` (Vite proxies `/api` to port 8000).
 
 Tests: `pytest -q`. To refresh fund history: `python scripts/fetch_nav.py`.
+
+**Or with Docker** (same image as production):
+
+```bash
+docker build -t safegrow .
+docker run -p 10000:10000 safegrow
+# open http://localhost:10000
+```
+
+## Deploy (Render)
+
+`render.yaml` defines one free web service that builds the `Dockerfile` (React build stage + FastAPI runtime) in the Singapore region, with a health check at `/api/health`. Every push to `main` redeploys.
+
+1. Open https://dashboard.render.com/blueprint/new?repo=https://github.com/yathboss/paytm-safegrow
+2. Sign in, connect GitHub if asked, and click **Apply**.
+
+Free services sleep after 15 minutes without visitors and take about a minute to wake. Open the site a few minutes before a demo.
 
 ## How to use the demo
 
@@ -129,7 +146,9 @@ Switching person starts the journey again. Bank data is simulated and no real mo
 ## Project structure
 
 ```
-api/main.py          FastAPI: /api/personas, /api/plan, /api/options, /api/backtest; serves web/dist
+api/main.py          FastAPI: /api/health, /api/personas, /api/plan, /api/options, /api/backtest; serves web/dist
+Dockerfile           2-stage build: Node builds web/, Python runs the API
+render.yaml          Render Blueprint (free web service, Singapore)
 engine/data.py       simulated bank + UPI transactions for 3 profiles
 engine/forecast.py   spending forecast, emergency money, idle money, SIP sizing, backtest
 engine/options.py    investment options + analytics on real NAV history

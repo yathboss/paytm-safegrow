@@ -1,0 +1,10 @@
+# Render Blueprint: one web service that builds the Dockerfile
+# (React frontend + FastAPI backend). Spec: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: safegrow
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to India
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit  # redeploy on every push to the linked branch
