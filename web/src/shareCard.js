@@ -7,7 +7,7 @@ export const CARD_H = 1350;
 export const APP_URL = "safegrow.onrender.com";
 
 const C = {
-  navy: "#002e6e", deep: "#0b2a4a", teal: "#0b5a52", grow: "#12a150", growSoft: "#e7f7ee",
+  navy: "#002e6e", deep: "#0b2a4a", teal: "#0059c1", grow: "#12a150", growSoft: "#e7f7ee",
   rose: "#e5484d", roseSoft: "#fdecee", ink: "#1b2430", mute: "#6b7587", white: "#ffffff", amber: "#b45309",
 };
 const FONT = (w, px) => `${w} ${px}px Inter, "Segoe UI", system-ui, sans-serif`;
@@ -52,10 +52,10 @@ export async function drawCard(canvas, f, showAmounts) {
   circle(x, 960, 120, 260); circle(x, 80, 1260, 220);
 
   // brand line
-  x.fillStyle = C.grow; rr(x, 80, 80, 64, 64, 18); x.fill();
-  x.font = FONT(400, 38); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("🌱", 112, 114);
-  x.textAlign = "left"; x.textBaseline = "alphabetic";
-  x.fillStyle = C.white; x.font = FONT(800, 40); x.fillText("SafeGrow", 166, 125);
+  logoMark(x, 80, 80, 64);
+  x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = FONT(800, 42);
+  x.fillStyle = C.white; x.fillText("safe", 166, 126);
+  x.fillStyle = "#00baf2"; x.fillText("grow", 166 + x.measureText("safe").width, 126);
   x.fillStyle = "rgba(255,255,255,.65)"; x.font = FONT(600, 26); x.textAlign = "right"; x.fillText("Me vs my Calm Twin", CARD_W - 80, 122); x.textAlign = "left";
 
   // headline
@@ -110,6 +110,19 @@ export async function drawCard(canvas, f, showAmounts) {
 
 export const cardBlob = (canvas) => new Promise((res) => canvas.toBlob(res, "image/png"));
 
+/** SafeGrow mark (same drawing as components/Brand.jsx), as a white tile for the dark card. */
+function logoMark(x, l, t, size) {
+  const s = size / 40;
+  x.save(); x.translate(l, t); x.scale(s, s);
+  x.fillStyle = "#ffffff"; rr(x, 0, 0, 40, 40, 11); x.fill();
+  x.lineCap = "round"; x.lineJoin = "round";
+  x.strokeStyle = "rgba(0,46,110,.3)"; x.lineWidth = 2.4;
+  x.beginPath(); x.moveTo(9, 30.5); x.lineTo(31, 30.5); x.stroke();
+  x.strokeStyle = "#00baf2"; x.lineWidth = 3.6;
+  x.beginPath(); x.moveTo(9.5, 25); x.lineTo(16.5, 18.5); x.lineTo(21.5, 22.5); x.lineTo(30, 13.5); x.stroke();
+  x.beginPath(); x.moveTo(24.5, 12.5); x.lineTo(31, 12.5); x.lineTo(31, 19); x.stroke();
+  x.restore();
+}
 function rr(x, l, t, w, h, r) { x.beginPath(); x.roundRect(l, t, w, h, r); }
 function circle(x, cx, cy, r) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); }
 
