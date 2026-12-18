@@ -13,6 +13,7 @@ import Spare from "./screens/Spare";
 import { OptionDetail, Options, RiskCheck } from "./screens/Invest";
 import Done from "./screens/Done";
 import Twin from "./screens/Twin";
+import ShareSheet from "./components/ShareSheet";
 
 const DEFAULT_TRADING_VALUE = 20000; // only counts when trading was seen in the bank lines
 const FRESH = { stack: [{ name: "home" }], consented: false, risk: null, portfolio: { spare: 0, sip: null } };
@@ -30,6 +31,7 @@ export default function App() {
   const [sipAmount, setSipAmount] = useState(1000);
   const [judges, setJudges] = useState(false);
   const [twin, setTwin] = useState(null);
+  const [shareOpen, setShareOpen] = useState(false);
   const [tradingValue, setTradingValue] = useState(null); // what's left in the trading app, typed by the user
   const scrollRef = useRef(null);
 
@@ -48,7 +50,7 @@ export default function App() {
   }, [retry]);
 
   // switching person starts the journey again
-  useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); setTwin(null); setTradingValue(null); }, [personaKey]);
+  useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); setTwin(null); setTradingValue(null); setShareOpen(false); }, [personaKey]);
 
   // the plan follows the person and the assumptions
   useEffect(() => {
@@ -98,7 +100,7 @@ export default function App() {
         go("done", { kind: "sip", key, amount: sipAmount });
       }} />;
       case "twin": return <Twin {...ctx} tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}
-        onCatchUp={() => go(risk ? "options" : "risk")} />;
+        onCatchUp={() => go(risk ? "options" : "risk")} onShare={() => setShareOpen(true)} />;
       case "done": return <Done {...ctx} params={screen.params} onPlan={toPlan} onHome={toHome} />;
       default: return null;
     }
@@ -111,10 +113,11 @@ export default function App() {
           settings={settings} setSettings={setSettings} onJudges={() => setJudges(true)} />
       </div>
 
-      <PhoneFrame scrollRef={scrollRef} overlay={
+      <PhoneFrame scrollRef={scrollRef} overlay={<>
         <ConsentSheet open={consentOpen} onClose={() => setConsentOpen(false)}
           onAccept={() => { setConsentOpen(false); patch({ consented: true }); go("analyzing"); }} />
-      }>
+        <ShareSheet open={shareOpen && screen.name === "twin"} onClose={() => setShareOpen(false)} twin={twin} name={data?.persona.name} />
+      </>}>
         {error ? (
           <div className="flex h-full flex-col items-center justify-center px-8 text-center">
             <WifiOff size={40} className="text-mute" />

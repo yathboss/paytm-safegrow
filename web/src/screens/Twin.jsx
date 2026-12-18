@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ChartCandlestick, Check, Info, Medal, PauseCircle, ShieldCheck, Sprout, TrendingDown, X } from "lucide-react";
+import { ChartCandlestick, Check, Info, Medal, PauseCircle, Share2, ShieldCheck, Sprout, TrendingDown, X } from "lucide-react";
 import { Area, AreaChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Avatar, BottomCTA, Button, Card, Chip, Range, TopBar, TwinAvatar, useCountUp } from "../components/ui";
 import { inr, inrShort, monthSpan, ym } from "../lib";
@@ -7,7 +7,7 @@ import { inr, inrShort, monthSpan, ym } from "../lib";
 const LEVEL = 500; // gaps smaller than this are rounding, not a difference
 
 /** You vs your Calm Twin: same income and spending, but it never trades, never stops its SIP and keeps its emergency money. */
-export default function Twin({ data, twin, back, tradingValue, setTradingValue, onCatchUp }) {
+export default function Twin({ data, twin, back, tradingValue, setTradingValue, onCatchUp, onShare }) {
   if (!twin) {
     return (
       <div className="min-h-full">
@@ -24,7 +24,11 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
 
   return (
     <div className="min-h-full">
-      <TopBar title="You vs your Calm Twin" onBack={back} />
+      <TopBar title="You vs your Calm Twin" onBack={back} right={
+        <button onClick={onShare} aria-label="Share your Calm Twin card"
+          className="mr-1 flex items-center gap-1.5 rounded-full bg-grow px-3.5 py-2 text-[13px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(18,161,80,.9)]">
+          <Share2 size={15} /> Share
+        </button>} />
       <Hero data={data} twin={twin} behind={behind} ahead={ahead} />
 
       {behind || ahead ? (
