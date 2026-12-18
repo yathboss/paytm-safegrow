@@ -98,3 +98,32 @@ def test_calm_people_are_level_with_their_twin(k):
     r = calm_twin(t, bal, load_nav("index"), Assumptions(), trading_value=20_000, mode=p.mode)
     assert r["gap"] == 0 and r["level"]
     assert r["user_net"] == r["twin_net"]
+
+
+# ---------------------------------------------------------------- Future You ---
+from engine.future import habits, project, return_ranges
+
+
+def test_return_ranges_are_ordered_and_from_real_history():
+    r = return_ranges(load_nav("index"))
+    for y in (1, 5, 10, 15):
+        x = r[y]
+        assert x["conservative"] <= x["moderate"] <= x["optimistic"]
+        assert x["windows"] >= 24
+
+
+def test_projection_matches_the_annuity_formula():
+    # ₹1,000 a month for 10 years at 12% a year, compounded monthly
+    r = 1.12 ** (1 / 12) - 1
+    expected = 1000 * ((1 + r) ** 120 - 1) / r
+    assert project(1000, 10, 0.12)[-1] == pytest.approx(expected, rel=1e-9)
+    assert project(1000, 3, 0.0)[-1] == pytest.approx(36_000)
+
+
+def test_rohan_habits_come_from_his_bank_lines():
+    p, t, bal = _with_truth("trader")
+    h = habits(t, bal["date"].max())
+    assert h["current_sip"] == 5000            # restarted in Nov 2026
+    assert 7000 <= h["trading_monthly"] <= 10000
+    _, t2, bal2 = _with_truth("salaried")
+    assert habits(t2, bal2["date"].max()) == {"current_sip": 0, "trading_monthly": 0}

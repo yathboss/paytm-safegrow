@@ -13,6 +13,7 @@ import Spare from "./screens/Spare";
 import { OptionDetail, Options, RiskCheck } from "./screens/Invest";
 import Done from "./screens/Done";
 import Twin from "./screens/Twin";
+import FutureYou from "./screens/FutureYou";
 import ShareSheet from "./components/ShareSheet";
 import DesktopApp from "./desktop/DesktopApp";
 
@@ -32,6 +33,7 @@ export default function App() {
   const [sipAmount, setSipAmount] = useState(1000);
   const [judges, setJudges] = useState(false);
   const [twin, setTwin] = useState(null);
+  const [future, setFuture] = useState(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [tradingValue, setTradingValue] = useState(null); // what's left in the trading app, typed by the user
   const scrollRef = useRef(null);
@@ -53,7 +55,7 @@ export default function App() {
   }, [retry]);
 
   // switching person starts the journey again
-  useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); setTwin(null); setTradingValue(null); setShareOpen(false); }, [personaKey]);
+  useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); setTwin(null); setFuture(null); setTradingValue(null); setShareOpen(false); }, [personaKey]);
 
   // the plan follows the person and the assumptions
   useEffect(() => {
@@ -77,6 +79,13 @@ export default function App() {
     return () => { alive = false; clearTimeout(t); };
   }, [personaKey, settings, tradingValue, retry]);
 
+  // Future You: age, habits from the bank lines, and real return ranges
+  useEffect(() => {
+    let alive = true;
+    api.future(personaKey).then((d) => alive && setFuture(d)).catch(() => alive && setFuture(null));
+    return () => { alive = false; };
+  }, [personaKey, retry]);
+
   useEffect(() => { if (data) setSipAmount(data.sip.monthly_sip || 1000); }, [data?.persona.key, data?.sip.monthly_sip]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [stack.length, screen.name]);
@@ -86,7 +95,7 @@ export default function App() {
   const toPlan = () => patch({ stack: [{ name: "home" }, { name: "plan" }] });
   const toHome = () => patch({ stack: [{ name: "home" }] });
 
-  const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount, twin };
+  const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount, twin, future };
   const render = () => {
     switch (screen.name) {
       case "home": return <Home {...ctx} onStart={openPlan} />;
@@ -103,7 +112,9 @@ export default function App() {
         go("done", { kind: "sip", key, amount: sipAmount });
       }} />;
       case "twin": return <Twin {...ctx} tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}
-        onCatchUp={() => go(risk ? "options" : "risk")} onShare={() => setShareOpen(true)} />;
+        onCatchUp={() => go(risk ? "options" : "risk")} onShare={() => setShareOpen(true)} onFuture={() => go("future")} />;
+      case "future": return <FutureYou data={data} twin={twin} future={future} back={back} settings={settings}
+        onStart={() => go(risk ? "options" : "risk")} />;
       case "done": return <Done {...ctx} params={screen.params} onPlan={toPlan} onHome={toHome} />;
       default: return null;
     }
@@ -113,7 +124,7 @@ export default function App() {
     return (
       <>
         <DesktopApp personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} settings={settings} setSettings={setSettings}
-          data={data} twin={twin} options={options} error={error} onRetry={() => setRetry((r) => r + 1)}
+          data={data} twin={twin} future={future} options={options} error={error} onRetry={() => setRetry((r) => r + 1)}
           screen={screen} consented={consented} setConsented={() => patch({ consented: true })} risk={risk} portfolio={portfolio}
           go={go} replace={replace} setStack={(names) => patch({ stack: names.map((name) => ({ name })) })}
           tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}

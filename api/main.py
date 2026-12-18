@@ -21,6 +21,7 @@ from engine.forecast import (INSTANT_ACCESS_CAP, INSTANT_ACCESS_SHARE, Assumptio
                              backtest, backtest_summary, make_plan, suggest_sip)
 from engine.narration import add_narrations
 from engine.options import OPTIONS, load_nav, option_report
+from engine.future import AGES, habits, return_ranges
 from engine.twin import calm_twin, spending_only
 
 app = FastAPI(title="SafeGrow API", version="0.3.0")
@@ -136,6 +137,21 @@ def twin(req: TwinRequest):
     p, _, _, a = _resolve(req)
     return {"persona": asdict(p),
             **_twin(req.persona, tuple(asdict(a).values()), p.mode, round(req.trading_value, -2))}
+
+
+@lru_cache(maxsize=1)
+def _ranges():
+    return return_ranges(load_nav("index"))
+
+
+@app.get("/api/future/{persona}")
+def future(persona: str):
+    """Inputs for Future You: age, today's habits from the bank lines, and real N-year return ranges."""
+    if persona not in PERSONAS:
+        raise HTTPException(404, f"unknown persona {persona!r}")
+    _, tx, bal = _persona(persona)
+    return {"age": AGES.get(persona, 25), "habits": habits(tx, bal["date"].max()),
+            "fund": "Nifty 50 index fund", "returns": _ranges()}
 
 
 @app.get("/api/ai/{persona}")

@@ -30,3 +30,6 @@ body { @apply bg-canvas text-ink antialiased; }
 .range.blue { background: linear-gradient(to right, var(--color-brand) var(--p, 100%), #dfe5ee var(--p, 100%)); }
 .range.blue::-webkit-slider-thumb { border-color: var(--color-brand); }
 .range.blue::-moz-range-thumb { border-color: var(--color-brand); }
+.range.red { background: linear-gradient(to right, #e5484d var(--p, 100%), #dfe5ee var(--p, 100%)); }
+.range.red::-webkit-slider-thumb { border-color: #e5484d; }
+.range.red::-moz-range-thumb { border-color: #e5484d; }

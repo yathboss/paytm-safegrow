@@ -3,6 +3,7 @@ import { ArrowRight, Check, CircleHelp, Eye, Landmark, Receipt, ShieldCheck, Spr
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Accordion, Card, Chip, TopBar, TwinAvatar, useCountUp, useDesktop } from "../components/ui";
 import { inr, inrShort, monthsTxt, SIP_REASON } from "../lib";
+import { FutureFace } from "./FutureYou";
 
 const TONES = {
   navy: { bg: "bg-[#EEF2F8]", icon: "bg-navy text-white", text: "text-navy" },
@@ -193,6 +194,15 @@ export default function Plan(ctx) {
       </div>
 
       <TwinBanner twin={twin} personaKey={data.persona.key} onOpen={() => go("twin")} />
+      <motion.button onClick={() => go("future")} whileTap={{ scale: 0.98 }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}
+        className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#0b1f44] to-[#0e6b4f] p-4 text-left text-white">
+        <FutureFace mood={0.9} size={46} personaKey={data.persona.key} />
+        <div className="min-w-0 flex-1">
+          <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-300">New · Future You</p>
+          <p className="text-[15px] font-bold leading-snug">See what today's habits build in 10+ years</p>
+        </div>
+        <ArrowRight size={18} className="shrink-0" />
+      </motion.button>
 
       {pockets(ctx).map((pk) => <Pocket key={pk.n} {...pk} />)}
 

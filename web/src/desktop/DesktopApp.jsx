@@ -11,6 +11,7 @@ import ShareSheet from "../components/ShareSheet";
 import { SLIDERS } from "../components/DemoPanel";
 import { POINTS } from "../screens/Consent";
 import Analyzing from "../screens/Analyzing";
+import FutureYou, { FutureFace } from "../screens/FutureYou";
 import { BalanceChart, Pocket, PlanQuestions, pockets } from "../screens/Plan";
 import { Breakdown, biggestCrash, CrashCard, Emergency, GrowthChart, Hero, LEVEL_GAP } from "../screens/Twin";
 import { DEFAULT_SETTINGS, inr, inrShort, monthsTxt, ym } from "../lib";
@@ -30,6 +31,7 @@ export default function DesktopApp(props) {
   const routes = {
     plan: ["home", "plan"],
     twin: ["home", "plan", "twin"],
+    future: ["home", "plan", "future"],
     invest: ["home", "plan", risk ? "options" : "risk"],
   };
   const open = (target) => {
@@ -56,6 +58,7 @@ export default function DesktopApp(props) {
   );
   else if (screen.name === "plan") page = <DPlan {...props} open={open} />;
   else if (screen.name === "twin") page = <DTwin {...props} open={open} onShare={() => setShareOpen(true)} />;
+  else if (screen.name === "future") page = <DFuture {...props} open={open} />;
   else if (FLOWS.has(screen.name)) page = <DFlow {...props} open={open} />;
 
   return (
@@ -79,11 +82,12 @@ export default function DesktopApp(props) {
 /* ------------------------------------------------------------------ top bar --- */
 
 function NavBar({ screen, open, personas, personaKey, setPersonaKey, onJudges, onPhone, twin }) {
-  const at = { home: "home", plan: "plan", twin: "twin", analyzing: "plan" }[screen.name] ?? (FLOWS.has(screen.name) ? "invest" : "home");
+  const at = { home: "home", plan: "plan", twin: "twin", future: "future", analyzing: "plan" }[screen.name] ?? (FLOWS.has(screen.name) ? "invest" : "home");
   const links = [
     ["home", "Home"],
     ["plan", "My money plan"],
     ["twin", "Calm Twin", true],
+    ["future", "Future You", true],
     ["invest", "Invest"],
   ];
   return (
@@ -219,6 +223,8 @@ function DHome({ data, personas, personaKey, setPersonaKey, open, twin }) {
           art={<CrashArt />} tint="from-[#fff4d6] to-[#ffe9b8]" />
       </section>
 
+      <FutureBanner data={data} onOpen={() => open("future")} />
+
       {/* how it works, in four icons */}
       <section className={`${CARD} grid grid-cols-4 gap-6 px-12 py-9`}>
         {steps.map(([Icon, t, d], i) => (
@@ -297,6 +303,34 @@ function HeroArt({ data, twin }) {
         </motion.span>
       )}
     </div>
+  );
+}
+
+/** Home banner: the same person at three ages, getting happier as the plan gets better. */
+function FutureBanner({ data, onOpen }) {
+  return (
+    <section className="relative grid grid-cols-12 items-center gap-6 overflow-hidden rounded-[28px] bg-gradient-to-r from-[#0b1f44] via-[#0d3a63] to-[#0e6b4f] px-12 py-10 text-white">
+      <div className="col-span-5">
+        <p className="flex items-center gap-2 text-[14px] font-bold text-emerald-300"><span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5">NEW</span> Future You</p>
+        <h2 className="mt-3 text-[38px] font-bold leading-[1.08] tracking-[-0.01em]">Meet yourself,<br /><span className="text-emerald-300">years from now.</span></h2>
+        <p className="mt-3 max-w-[420px] text-[16px] leading-snug text-white/75">
+          Drag to the future and see what today's habits build. Change one habit and watch Future You smile.
+        </p>
+        <button onClick={onOpen} className="mt-6 flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-bold text-navy">
+          Meet Future You <ArrowRight size={17} />
+        </button>
+      </div>
+      <div className="relative col-span-7 h-[220px]">
+        <div className="absolute inset-x-6 bottom-9 h-1.5 rounded-full bg-gradient-to-r from-rose-400/70 via-slate-300/60 to-emerald-400" />
+        {[[-0.7, 0.06, 70, "Today"], [0.35, 0.42, 92, "+5 years"], [1, 0.8, 124, "+12 years"]].map(([m, x, sz, l], i) => (
+          <motion.div key={l} className="absolute bottom-12 -translate-x-1/2 text-center" style={{ left: `${x * 100}%` }}
+            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.25 }}>
+            <FutureFace mood={m} size={sz} personaKey={data.persona.key} />
+            <p className="mt-1.5 text-[13px] font-semibold text-white/80">{l}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -523,7 +557,9 @@ function DTwin({ data, twin, open, tradingValue, setTradingValue, onShare, go, r
           <button onClick={onShare} className="flex items-center gap-2 rounded-full bg-grow px-5 py-2.5 text-[14.5px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(18,161,80,.9)]">
             <Share2 size={16} /> Share my card
           </button>
-          <button onClick={() => open("plan")} className="rounded-full px-5 py-2.5 text-[14.5px] font-bold text-navy ring-1 ring-slate-200 hover:bg-white">Back to my plan</button>
+          <button onClick={() => open("future")} className="flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-[14.5px] font-bold text-white">
+            Meet Future You <ArrowRight size={16} />
+          </button>
         </div>
       )} />
   );
@@ -560,6 +596,21 @@ function DTwin({ data, twin, open, tradingValue, setTradingValue, onShare, go, r
         Your twin uses your real bank lines, as sorted by the AI reader. Fund prices are real (AMFI NAV, up to {ym(twin.as_of.slice(0, 7))}).
         We can't see inside a trading app, so you tell us what's left there.
       </p>
+    </>
+  );
+}
+
+/* ----------------------------------------------------------- Future You ----- */
+
+function DFuture({ data, twin, future, settings, open, go, risk }) {
+  return (
+    <>
+      <PageHead open={open} trail={[["Home", "home"], ["My money plan", "plan"], ["Future You"]]} title="Meet Future You"
+        right={<button onClick={() => open("twin")} className="rounded-full px-5 py-2.5 text-[14.5px] font-bold text-navy ring-1 ring-slate-200 hover:bg-white">See my Calm Twin</button>} />
+      <Layout.Provider value="desktop">
+        <FutureYou data={data} twin={twin} future={future} settings={settings} back={() => open("plan")}
+          onStart={() => go(risk ? "options" : "risk")} />
+      </Layout.Provider>
     </>
   );
 }

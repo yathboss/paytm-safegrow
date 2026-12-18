@@ -23,6 +23,7 @@ export const api = {
   backtest: (persona, s) => post("/api/backtest", { persona, ...s }),
   options: (sip_monthly, lumpsum) => post("/api/options", { sip_monthly, lumpsum }),
   twin: (persona, s, trading_value) => post("/api/twin", { persona, ...s, trading_value }),
+  future: (persona) => fetch(`/api/future/${persona}`).then((r) => { if (!r.ok) throw new Error(`/api/future failed (${r.status})`); return r.json(); }),
   ai: (persona) => fetch(`/api/ai/${persona}`).then((r) => { if (!r.ok) throw new Error(`/api/ai failed (${r.status})`); return r.json(); }),
 };
 

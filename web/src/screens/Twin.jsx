@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
-import { ChartCandlestick, Check, Info, Medal, PauseCircle, Share2, ShieldCheck, Sprout, TrendingDown, X } from "lucide-react";
+import { ArrowRight, ChartCandlestick, Check, Info, Medal, PauseCircle, Share2, ShieldCheck, Sprout, TrendingDown, X } from "lucide-react";
 import { Area, AreaChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { FutureFace } from "./FutureYou";
 import { Avatar, BottomCTA, Button, Card, Chip, Range, TopBar, TwinAvatar, useCountUp, useDesktop } from "../components/ui";
 import { inr, inrShort, monthSpan, ym } from "../lib";
 
@@ -10,7 +11,7 @@ const LEVEL = 500; // gaps smaller than this are rounding, not a difference
 export const LEVEL_GAP = LEVEL;
 export const biggestCrash = (t) => (t.crashes.length ? t.crashes.reduce((a, b) => (b.fall_pct < a.fall_pct ? b : a)) : null);
 
-export default function Twin({ data, twin, back, tradingValue, setTradingValue, onCatchUp, onShare }) {
+export default function Twin({ data, twin, back, tradingValue, setTradingValue, onCatchUp, onShare, onFuture }) {
   if (!twin) {
     return (
       <div className="min-h-full">
@@ -41,6 +42,18 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
       {behind && <GrowthChart twin={twin} crash={crash} />}
 
       <Emergency data={data} twin={twin} />
+
+      {onFuture && (
+        <motion.button onClick={onFuture} whileTap={{ scale: 0.98 }}
+          className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#0b1f44] to-[#0e6b4f] p-4 text-left text-white">
+          <FutureFace mood={0.9} size={50} personaKey={data.persona.key} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-300">Next: Future You</p>
+            <p className="text-[15px] font-bold leading-snug">Your twin is your past. Now meet your future.</p>
+          </div>
+          <ArrowRight size={18} className="shrink-0" />
+        </motion.button>
+      )}
 
       <p className="mx-6 mt-4 flex gap-2 text-[11.5px] leading-snug text-mute">
         <Info size={14} className="mt-px shrink-0" />
