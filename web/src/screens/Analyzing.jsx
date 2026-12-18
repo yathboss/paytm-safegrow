@@ -36,7 +36,7 @@ export default function Analyzing({ data, onDone }) {
       </div>
       <h2 className="mt-6 text-[21px] font-bold text-navy">{done < steps.length ? "Grow is making your plan…" : "Your plan is ready!"}</h2>
       <div className="mt-2 h-1.5 w-48 overflow-hidden rounded-full bg-slate-200">
-        <motion.div className="h-full rounded-full bg-grow" animate={{ width: `${(done / steps.length) * 100}%` }} />
+        <motion.div className="h-full rounded-full bg-brand" animate={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
 
       <ul className="mt-8 w-full space-y-1">

@@ -8,7 +8,7 @@ import { FutureFace } from "./FutureYou";
 const TONES = {
   navy: { bg: "bg-[#EEF2F8]", icon: "bg-navy text-white", text: "text-navy" },
   grow: { bg: "bg-grow-soft", icon: "bg-grow text-white", text: "text-grow" },
-  violet: { bg: "bg-violet-50", icon: "bg-violet-600 text-white", text: "text-violet-700" },
+  violet: { bg: "bg-brand-soft", icon: "bg-navy-2 text-white", text: "text-navy-2" },
 };
 
 export function Pocket({ n, Icon, tone, title, amount, suffix, desc, extra, cta, onClick, done }) {
@@ -197,10 +197,10 @@ export default function Plan(ctx) {
 
       <TwinBanner twin={twin} personaKey={data.persona.key} onOpen={() => go("twin")} />
       <motion.button onClick={() => go("future")} whileTap={{ scale: 0.98 }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}
-        className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#0b1f44] to-[#0e6b4f] p-4 text-left text-white">
+        className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#e4f4ff] to-[#bfeafc] p-4 text-left text-navy">
         <FutureFace mood={0.9} size={46} personaKey={data.persona.key} />
         <div className="min-w-0 flex-1">
-          <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-300">New · Future You</p>
+          <p className="text-[12px] font-bold uppercase tracking-wide text-navy-2">New · Future You</p>
           <p className="text-[15px] font-bold leading-snug">See what today's habits build in 10+ years</p>
         </div>
         <ArrowRight size={18} className="shrink-0" />

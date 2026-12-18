@@ -125,14 +125,14 @@ export default function ProfileBuilder({ open, initial, onClose, onSaved, wide }
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[60] flex items-end justify-center bg-[#0b1f44]/50 backdrop-blur-sm sm:items-center sm:p-6"
+        <motion.div className="fixed inset-0 z-[60] flex items-end justify-center bg-navy/40 backdrop-blur-sm sm:items-center sm:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
           <motion.div role="dialog" aria-modal="true" aria-label="Use my own numbers"
             className={`flex h-[100dvh] w-full flex-col overflow-hidden bg-canvas sm:h-[min(860px,94dvh)] sm:rounded-[28px] ${wide ? "sm:max-w-[1080px]" : "sm:max-w-[560px]"}`}
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ type: "spring", damping: 26, stiffness: 260 }}>
             {/* header */}
             <div className="flex items-center gap-3 border-b border-slate-200/70 bg-white px-5 py-4">
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white"><UserRound size={20} /></span>
+              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-navy-2 to-brand text-white"><UserRound size={20} /></span>
               <div className="min-w-0 flex-1">
                 <p className="text-[17px] font-bold text-navy">Use my own numbers</p>
                 <p className="text-[12.5px] text-mute">{p ? `Step ${step + 1} of ${STEPS.length} · ${STEPS[step]}` : "Pick a starting point, then change anything"}</p>
@@ -143,7 +143,7 @@ export default function ProfileBuilder({ open, initial, onClose, onSaved, wide }
               <div className="flex gap-1.5 bg-white px-5 pb-3">
                 {STEPS.map((s, i) => (
                   <button key={s} onClick={() => i < step && setStep(i)} aria-label={s}
-                    className={`h-1.5 flex-1 rounded-full transition ${i <= step ? "bg-violet-500" : "bg-slate-200"}`} />
+                    className={`h-1.5 flex-1 rounded-full transition ${i <= step ? "bg-brand" : "bg-slate-200"}`} />
                 ))}
               </div>
             )}
@@ -205,13 +205,13 @@ function Start({ onPick }) {
           const s = summarise(fromTemplate(t));
           return (
             <button key={key} onClick={() => onPick(t)}
-              className="rounded-2xl bg-white p-4 text-left ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-violet-400">
+              className="rounded-2xl bg-white p-4 text-left ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-brand">
               <p className="text-[16px] font-bold text-navy">{label}</p>
               <p className="mt-1 text-[12.5px] text-mute">{inr(s.income)} in · {inr(s.out)} out a month</p>
             </button>
           );
         })}
-        <button onClick={() => onPick({})} className="rounded-2xl border-2 border-dashed border-slate-300 p-4 text-left hover:border-violet-400 sm:col-span-2">
+        <button onClick={() => onPick({})} className="rounded-2xl border-2 border-dashed border-slate-300 p-4 text-left hover:border-brand sm:col-span-2">
           <p className="flex items-center gap-2 text-[16px] font-bold text-navy"><Plus size={17} /> Start blank</p>
           <p className="mt-1 text-[12.5px] text-mute">Every number starts at zero.</p>
         </button>
@@ -224,7 +224,7 @@ function Start({ onPick }) {
 function Privacy() {
   return (
     <p className="mt-6 flex gap-2 rounded-2xl bg-white/70 p-3.5 text-[12.5px] leading-snug text-mute">
-      <Info size={15} className="mt-px shrink-0 text-violet-500" />
+      <Info size={15} className="mt-px shrink-0 text-brand" />
       <span>Your answers are saved only in this browser. The SafeGrow server uses them to work out your plan and keeps them in memory, not on disk. They are never sent to any AI model. Don't enter account numbers or passwords: we never ask for them.</span>
     </p>
   );
@@ -416,7 +416,7 @@ function MiniSummary({ sum }) {
 
 /* ------------------------------------------------------------ small parts --- */
 
-const INPUT = "w-full rounded-xl bg-white px-3.5 py-3 text-[15px] font-semibold text-ink ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-violet-400";
+const INPUT = "w-full rounded-xl bg-white px-3.5 py-3 text-[15px] font-semibold text-ink ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-brand";
 
 function Title({ t, s }) {
   return (<div><h2 className="text-[22px] font-bold leading-tight text-navy">{t}</h2><p className="mt-1 text-[14px] text-ink/75">{s}</p></div>);
@@ -429,7 +429,7 @@ function Field({ label, children, className = "" }) {
 const nf = new Intl.NumberFormat("en-IN");
 function Money({ value, onChange, small }) {
   return (
-    <div className={`flex items-center rounded-xl bg-white ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-violet-400 ${small ? "px-3 py-2" : "px-3.5 py-3"}`}>
+    <div className={`flex items-center rounded-xl bg-white ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-brand ${small ? "px-3 py-2" : "px-3.5 py-3"}`}>
       <span className="mr-1 font-semibold text-mute">₹</span>
       <input inputMode="numeric" value={+value ? nf.format(value) : ""} placeholder="0"
         onChange={(e) => onChange(Math.min(99999999, +e.target.value.replace(/[^\d]/g, "") || 0))}
@@ -468,7 +468,7 @@ function KindPicker({ kinds, value, onChange }) {
     <div ref={ref} className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
       {Object.entries(kinds).map(([k, [label, Icon]]) => (
         <button key={k} type="button" data-on={value === k} onClick={() => onChange(k)}
-          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition ${value === k ? "bg-violet-600 text-white" : "bg-canvas text-ink/80 hover:bg-violet-50"}`}>
+          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition ${value === k ? "bg-navy-2 text-white" : "bg-canvas text-ink/80 hover:bg-brand-soft"}`}>
           <Icon size={14} /> {label}
         </button>
       ))}
@@ -487,7 +487,7 @@ function Row({ children, onRemove }) {
 
 function AddButton({ onClick, children }) {
   return (
-    <button onClick={onClick} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 py-3 text-[14px] font-bold text-navy hover:border-violet-400">
+    <button onClick={onClick} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 py-3 text-[14px] font-bold text-navy hover:border-brand">
       <Plus size={16} /> {children}
     </button>
   );
@@ -496,7 +496,7 @@ function AddButton({ onClick, children }) {
 function Toggle({ on, onChange, children }) {
   return (
     <button type="button" onClick={() => onChange(!on)} className="flex items-center gap-3 text-[14px] font-semibold">
-      <span className={`relative h-6 w-11 rounded-full transition ${on ? "bg-violet-600" : "bg-slate-300"}`}>
+      <span className={`relative h-6 w-11 rounded-full transition ${on ? "bg-navy-2" : "bg-slate-300"}`}>
         <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${on ? "left-[22px]" : "left-0.5"}`} />
       </span>
       {children}

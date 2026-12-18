@@ -7,9 +7,9 @@ export const PERSONA_STYLE = {
   salaried: { Icon: Briefcase, grad: "from-indigo-500 to-sky-400" },
   shop: { Icon: Store, grad: "from-amber-500 to-yellow-400" },
   trader: { Icon: ChartCandlestick, grad: "from-rose-500 to-red-400" },
-  custom: { Icon: UserRound, grad: "from-violet-500 to-fuchsia-500" },
+  custom: { Icon: UserRound, grad: "from-navy-2 to-brand" },
 };
-/** Style for any persona key; a custom account ("custom-…") gets its own violet look. */
+/** Style for any persona key; a custom account ("custom-…") gets its own Paytm-blue look. */
 export const styleOf = (key) =>
   PERSONA_STYLE[key] ?? (String(key).startsWith("custom-") ? PERSONA_STYLE.custom : PERSONA_STYLE.student);
 
@@ -132,7 +132,7 @@ export function TopBar({ title, onBack, right }) {
 
 const BTN = {
   primary: "bg-brand text-white shadow-[0_10px_24px_-10px_rgba(0,186,242,.9)]",
-  grow: "bg-grow text-white shadow-[0_10px_24px_-10px_rgba(18,161,80,.9)]",
+  grow: "bg-navy-2 text-white shadow-[0_10px_24px_-10px_rgba(0,89,193,.9)]",
   navy: "bg-navy text-white",
   ghost: "bg-white text-navy ring-1 ring-slate-200",
 };

@@ -5,6 +5,8 @@ import {
   RefreshCw, RotateCcw, Search, Share2, ShieldCheck, Smartphone, Sprout, Trash2, TrendingUp, Users, WifiOff,
 } from "lucide-react";
 import { Avatar, Button, Layout, Range, TwinAvatar, useCountUp } from "../components/ui";
+import Logo, { LogoMark } from "../components/Brand";
+import SiteFooter from "../components/AboutFaq";
 import AiOrb, { AiSays } from "../components/AiOrb";
 import Instructions from "../components/Instructions";
 import ShareSheet from "../components/ShareSheet";
@@ -72,6 +74,7 @@ export default function DesktopApp(props) {
           </motion.div>
         </AnimatePresence>
       </main>
+      <SiteFooter />
       <ConsentModal open={!!consentFor} onClose={() => setConsentFor(null)} onAccept={accept} />
       <ShareSheet desktop open={shareOpen && screen.name === "twin"} onClose={() => setShareOpen(false)}
         twin={props.twin} name={data?.persona.name} />
@@ -92,18 +95,14 @@ function NavBar({ screen, open, personas, personaKey, setPersonaKey, onJudges, o
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/95 shadow-[0_1px_0_rgba(0,46,110,.08)] backdrop-blur">
-      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center gap-8 px-8">
-        <button onClick={() => open("home")} className="flex items-center gap-2.5">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-grow to-emerald-400 text-white"><Sprout size={22} /></span>
-          <span className="text-left leading-none">
-            <span className="block text-[22px] font-extrabold tracking-tight text-navy">SafeGrow</span>
-            <span className="text-[11px] font-semibold text-mute">concept for Paytm</span>
-          </span>
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center gap-6 px-8">
+        <button onClick={() => open("home")} aria-label="SafeGrow home">
+          <Logo size={40} sub="concept for Paytm" />
         </button>
         <nav className="flex items-center gap-1">
           {links.map(([k, label, isNew]) => (
             <button key={k} onClick={() => open(k)}
-              className={`relative rounded-full px-4 py-2 text-[15px] font-semibold transition ${at === k ? "bg-brand-soft text-navy" : "text-ink hover:bg-canvas"}`}>
+              className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-semibold transition ${at === k ? "bg-brand-soft text-navy" : "text-ink hover:bg-canvas"}`}>
               {label}
               {isNew && <span className="ml-1.5 rounded-full bg-[#FF3B5C] px-1.5 py-0.5 align-middle text-[9.5px] font-bold text-white">NEW</span>}
               {k === "twin" && twin && twin.gap >= LEVEL_GAP && <span className="absolute right-1 top-1 size-2 rounded-full bg-rose-500" />}
@@ -111,10 +110,10 @@ function NavBar({ screen, open, personas, personaKey, setPersonaKey, onJudges, o
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-3">
-          <button onClick={onJudges} className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-semibold text-navy hover:bg-canvas">
+          <button onClick={onJudges} className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-semibold text-navy hover:bg-canvas">
             <FlaskConical size={16} /> How we tested it
           </button>
-          <button onClick={onPhone} title="Show the phone app" className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-semibold text-navy hover:bg-canvas">
+          <button onClick={onPhone} title="Show the phone app" className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-semibold text-navy hover:bg-canvas">
             <Smartphone size={16} /> Phone view
           </button>
           <PersonaMenu personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} {...customTools} />
@@ -158,7 +157,7 @@ function PersonaMenu({ personas, personaKey, setPersonaKey, custom, onCustomNew,
             ))}
             <p className="px-3 pb-1 pt-3 text-[11.5px] font-bold uppercase tracking-wider text-mute">Your own numbers</p>
             {custom ? (
-              <div className={`rounded-2xl p-3 ${custom.key === personaKey ? "bg-violet-50" : ""}`}>
+              <div className={`rounded-2xl p-3 ${custom.key === personaKey ? "bg-brand-soft" : ""}`}>
                 <button role="menuitem" onClick={() => { setPersonaKey(custom.key); setShow(false); }} className="flex w-full items-start gap-3 text-left">
                   <Avatar personaKey={custom.key} size={38} />
                   <span className="min-w-0">
@@ -173,8 +172,8 @@ function PersonaMenu({ personas, personaKey, setPersonaKey, custom, onCustomNew,
               </div>
             ) : (
               <button role="menuitem" onClick={() => { setShow(false); onCustomNew(); }}
-                className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-violet-50">
-                <span className="grid size-[38px] place-items-center rounded-full bg-violet-100 text-violet-700"><Plus size={19} /></span>
+                className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-brand-soft">
+                <span className="grid size-[38px] place-items-center rounded-full bg-brand-soft text-navy-2"><Plus size={19} /></span>
                 <span>
                   <span className="block text-[14.5px] font-bold text-navy">Use my own numbers</span>
                   <span className="text-[12.5px] text-mute">Income, bills, savings, habits · 5 steps</span>
@@ -204,7 +203,7 @@ function DHome({ data, personas, personaKey, setPersonaKey, open, twin, custom, 
       <section className={`${CARD} grid grid-cols-12 items-center gap-6 overflow-hidden px-14 py-12`}>
         <div className="col-span-6">
           <span className="inline-flex items-center gap-2 text-[15px] font-bold text-navy">
-            <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-grow to-emerald-400 text-white"><Sprout size={16} /></span>
+            <LogoMark size={28} />
             SafeGrow <span className="rounded-full bg-[#FF3B5C] px-2 py-0.5 text-[10px] text-white">NEW</span>
           </span>
           <h1 className="mt-5 text-[56px] font-bold leading-[1.06] tracking-[-0.02em] text-[#101828]">
@@ -231,7 +230,7 @@ function DHome({ data, personas, personaKey, setPersonaKey, open, twin, custom, 
               </button>
             ))}
             {!custom && (
-              <button onClick={onCustomNew} className="flex items-center gap-1.5 rounded-full border-2 border-dashed border-violet-300 px-3 py-1 text-[13px] font-bold text-violet-700 hover:border-violet-500">
+              <button onClick={onCustomNew} className="flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-dashed border-brand/50 px-3 py-1 text-[13px] font-bold text-navy-2 hover:border-brand">
                 <Plus size={15} /> My own numbers
               </button>
             )}
@@ -247,7 +246,7 @@ function DHome({ data, personas, personaKey, setPersonaKey, open, twin, custom, 
           cta="Grow it" onClick={() => open("plan")} art={<CoinsArt />} />
         <Tile Icon={Users} label="Calm Twin" a="Meet the" b="calmer you."
           sub="Same salary. No F&O. No panic selling." cta="See my twin" onClick={() => open("twin")}
-          art={<TwinArt data={data} twin={twin} />} tint="from-[#dff7ec] to-[#c9f0e3]" />
+          art={<TwinArt data={data} twin={twin} />} tint="from-[#eaf2ff] to-[#d3e4ff]" />
         <Tile Icon={TrendingUp} label="Monthly SIP" a="SIP jo" b="ruke nahi."
           sub="Keep investing when markets fall. Earn the badge." cta="Start a SIP" onClick={() => open("invest")}
           art={<CrashArt />} tint="from-[#fff4d6] to-[#ffe9b8]" />
@@ -339,24 +338,25 @@ function HeroArt({ data, twin }) {
 /** Home banner: the same person at three ages, getting happier as the plan gets better. */
 function FutureBanner({ data, onOpen }) {
   return (
-    <section className="relative grid grid-cols-12 items-center gap-6 overflow-hidden rounded-[28px] bg-gradient-to-r from-[#0b1f44] via-[#0d3a63] to-[#0e6b4f] px-12 py-10 text-white">
-      <div className="col-span-5">
-        <p className="flex items-center gap-2 text-[14px] font-bold text-emerald-300"><span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5">NEW</span> Future You</p>
-        <h2 className="mt-3 text-[38px] font-bold leading-[1.08] tracking-[-0.01em]">Meet yourself,<br /><span className="text-emerald-300">years from now.</span></h2>
-        <p className="mt-3 max-w-[420px] text-[16px] leading-snug text-white/75">
+    <section className="relative grid grid-cols-12 items-center gap-6 overflow-hidden rounded-[28px] bg-gradient-to-r from-[#e4f4ff] to-[#bfeafc] px-12 py-10">
+      <span className="absolute -bottom-24 -right-16 size-72 rounded-full bg-white/35" />
+      <div className="relative col-span-5">
+        <p className="flex items-center gap-2 text-[14px] font-bold text-ink"><span className="rounded-full bg-[#FF3B5C] px-2 py-0.5 text-[10px] text-white">NEW</span> Future You</p>
+        <h2 className="mt-3 text-[38px] font-bold leading-[1.08] tracking-[-0.01em] text-navy">Meet yourself,<br /><span className="text-navy-2">years from now.</span></h2>
+        <p className="mt-3 max-w-[420px] text-[16px] leading-snug text-navy/80">
           Drag to the future and see what today's habits build. Change one habit and watch Future You smile.
         </p>
-        <button onClick={onOpen} className="mt-6 flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-bold text-navy">
+        <button onClick={onOpen} className="mt-6 flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-[15px] font-bold text-white">
           Meet Future You <ArrowRight size={17} />
         </button>
       </div>
       <div className="relative col-span-7 h-[220px]">
-        <div className="absolute inset-x-6 bottom-9 h-1.5 rounded-full bg-gradient-to-r from-rose-400/70 via-slate-300/60 to-emerald-400" />
+        <div className="absolute inset-x-6 bottom-9 h-1.5 rounded-full bg-gradient-to-r from-rose-300 via-white to-emerald-400" />
         {[[-0.7, 0.06, 70, "Today"], [0.35, 0.42, 92, "+5 years"], [1, 0.8, 124, "+12 years"]].map(([m, x, sz, l], i) => (
           <motion.div key={l} className="absolute bottom-12 -translate-x-1/2 text-center" style={{ left: `${x * 100}%` }}
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.25 }}>
             <FutureFace mood={m} size={sz} personaKey={data.persona.key} />
-            <p className="mt-1.5 text-[13px] font-semibold text-white/80">{l}</p>
+            <p className="mt-1.5 text-[13px] font-semibold text-navy/70">{l}</p>
           </motion.div>
         ))}
       </div>
@@ -391,7 +391,7 @@ function CoinsArt() {
           ))}
         </div>
       ))}
-      <motion.span className="absolute bottom-[118px] right-[52px] grid size-16 place-items-center rounded-full bg-grow text-white shadow-lg"
+      <motion.span className="absolute bottom-[118px] right-[52px] grid size-16 place-items-center rounded-full bg-navy-2 text-white shadow-lg"
         animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 2.6 }}><Sprout size={32} /></motion.span>
     </div>
   );
@@ -449,7 +449,7 @@ function TwinPromo({ data, twin, onOpen, className = "" }) {
         )}
       </div>
       <motion.button whileTap={{ scale: 0.97 }} onClick={onOpen}
-        className="relative mt-6 inline-flex items-center gap-2 rounded-full bg-[#111827] px-5 py-2.5 text-[14px] font-bold text-white">
+        className="relative mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-[14px] font-bold text-white">
         See my twin <ArrowRight size={16} />
       </motion.button>
     </div>
@@ -514,7 +514,7 @@ function DPlan(ctx) {
             {[
               ["Keep for emergencies", inr(keep), "bg-white"],
               ["Can grow", inr(p.safe_to_move), "bg-grow"],
-              ["Invest each month", data.sip.monthly_sip > 0 ? `${inr(data.sip.monthly_sip)}` : "Not yet", "bg-violet-400"],
+              ["Invest each month", data.sip.monthly_sip > 0 ? `${inr(data.sip.monthly_sip)}` : "Not yet", "bg-navy-2"],
             ].map(([l, v, dot]) => (
               <div key={l} className="rounded-2xl bg-white/10 p-4">
                 <p className="flex items-center gap-1.5 text-[12.5px] text-white/75"><i className={`size-2 rounded-full ${dot}`} /> {l}</p>
@@ -585,7 +585,7 @@ function DTwin({ data, twin, open, tradingValue, setTradingValue, onShare, go, r
     <PageHead open={open} trail={[["Home", "home"], ["My money plan", "plan"], ["Calm Twin"]]} title="You vs your Calm Twin"
       right={twin && (
         <div className="flex gap-3">
-          <button onClick={onShare} className="flex items-center gap-2 rounded-full bg-grow px-5 py-2.5 text-[14.5px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(18,161,80,.9)]">
+          <button onClick={onShare} className="flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[14.5px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(18,161,80,.9)]">
             <Share2 size={16} /> Share my card
           </button>
           <button onClick={() => open("future")} className="flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-[14.5px] font-bold text-white">

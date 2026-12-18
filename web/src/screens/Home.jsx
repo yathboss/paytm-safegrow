@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Bell, CreditCard, Landmark, Lightbulb, Receipt, ScanLine, Search, ShieldCheck, Smartphone, Sprout, TrendingUp, UserPlus, Wallet, Zap } from "lucide-react";
 import { Avatar, Card, Wordmark } from "../components/ui";
+import { FaqList } from "../components/AboutFaq";
 import { inr } from "../lib";
 
 const ACTIONS = [
@@ -52,7 +53,7 @@ export default function Home({ data, personaKey, portfolio, onStart, options, on
       {/* SafeGrow entry */}
       {invested ? (
         <motion.button onClick={onStart} whileTap={{ scale: 0.98 }}
-          className="relative mx-4 mt-4 block w-[calc(100%-2rem)] overflow-hidden rounded-3xl bg-gradient-to-br from-grow to-emerald-500 p-5 text-left text-white">
+          className="relative mx-4 mt-4 block w-[calc(100%-2rem)] overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-navy-2 p-5 text-left text-white">
           <span className="absolute -right-8 -top-10 size-40 rounded-full bg-white/10" />
           <p className="flex items-center gap-1.5 text-[13px] font-semibold text-white/90"><Sprout size={16} /> Your SafeGrow</p>
           {portfolio.spare > 0 && <p className="mt-2 text-[28px] font-extrabold leading-none">{inr(portfolio.spare)}<span className="ml-2 text-[14px] font-semibold text-white/85">growing</span></p>}
@@ -61,14 +62,14 @@ export default function Home({ data, personaKey, portfolio, onStart, options, on
               <TrendingUp size={16} /> {inr(portfolio.sip.monthly)}/month SIP in {options?.[portfolio.sip.key]?.name ?? "your fund"}
             </p>
           )}
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[14px] font-bold text-grow">See my plan <ArrowRight size={16} /></span>
+          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[14px] font-bold text-navy">See my plan <ArrowRight size={16} /></span>
         </motion.button>
       ) : (
         <motion.button onClick={onStart} whileTap={{ scale: 0.98 }}
           className="relative mx-4 mt-4 block w-[calc(100%-2rem)] overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-navy-2 p-5 text-left text-white">
           <span className="absolute -right-10 -top-12 size-44 rounded-full bg-white/[.07]" />
           <span className="absolute -bottom-16 right-6 size-36 rounded-full bg-brand/25" />
-          <motion.span className="absolute right-5 top-5 grid size-14 place-items-center rounded-2xl bg-grow text-white shadow-lg"
+          <motion.span className="absolute right-5 top-5 grid size-14 place-items-center rounded-2xl bg-brand text-white shadow-lg"
             animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}>
             <Sprout size={30} />
           </motion.span>
@@ -87,8 +88,8 @@ export default function Home({ data, personaKey, portfolio, onStart, options, on
 
       {onCustomNew && !custom && (
         <button onClick={onCustomNew}
-          className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl border-2 border-dashed border-violet-300 bg-white/70 p-4 text-left">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-violet-100 text-violet-700"><UserPlus size={19} /></span>
+          className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl border-2 border-dashed border-brand/50 bg-white/70 p-4 text-left">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft text-navy-2"><UserPlus size={19} /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-bold text-navy">Try it with your own numbers</span>
             <span className="text-[12.5px] text-mute">Income, bills, savings, habits · 5 short steps</span>
@@ -128,6 +129,11 @@ export default function Home({ data, personaKey, portfolio, onStart, options, on
             </div>
           ))}
         </div>
+      </Card>
+
+      <Card>
+        <h3 className="text-[16px] font-bold text-navy">About SafeGrow & FAQs</h3>
+        <div className="mt-1"><FaqList compact /></div>
       </Card>
 
       <div className="mx-4 mt-4 flex items-center justify-center gap-1.5 text-[11.5px] text-mute">

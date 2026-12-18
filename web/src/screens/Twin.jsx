@@ -30,7 +30,7 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
     <div className="min-h-full">
       <TopBar title="You vs your Calm Twin" onBack={back} right={
         <button onClick={onShare} aria-label="Share your Calm Twin card"
-          className="mr-1 flex items-center gap-1.5 rounded-full bg-grow px-3.5 py-2 text-[13px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(18,161,80,.9)]">
+          className="mr-1 flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-[13px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(0,186,242,.9)]">
           <Share2 size={15} /> Share
         </button>} />
       <Hero data={data} twin={twin} behind={behind} ahead={ahead} />
@@ -45,10 +45,10 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
 
       {onFuture && (
         <motion.button onClick={onFuture} whileTap={{ scale: 0.98 }}
-          className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#0b1f44] to-[#0e6b4f] p-4 text-left text-white">
+          className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#e4f4ff] to-[#bfeafc] p-4 text-left text-navy">
           <FutureFace mood={0.9} size={50} personaKey={data.persona.key} />
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-300">Next: Future You</p>
+            <p className="text-[12px] font-bold uppercase tracking-wide text-navy-2">Next: Future You</p>
             <p className="text-[15px] font-bold leading-snug">Your twin is your past. Now meet your future.</p>
           </div>
           <ArrowRight size={18} className="shrink-0" />

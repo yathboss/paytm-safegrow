@@ -10,7 +10,7 @@ import { inr, inrShort, monthYear, pct, recommend, SIP_REASON } from "../lib";
 
 export const OPTION_ICON = { liquid: Droplets, index: TrendingUp, balanced: Scale, gold: Coins };
 const OPTION_TINT = {
-  liquid: "bg-sky-100 text-sky-700", index: "bg-violet-100 text-violet-700",
+  liquid: "bg-sky-100 text-sky-700", index: "bg-brand-soft text-navy-2",
   balanced: "bg-teal-100 text-teal-700", gold: "bg-amber-100 text-amber-700",
 };
 const ORDER = ["index", "balanced", "gold", "liquid"];
@@ -89,7 +89,7 @@ export function Options({ data, options, risk, back, go, sipAmount, onRetake }) 
     <div className="pb-8">
       <TopBar title="Monthly investing" onBack={back} />
 
-      <div className="mx-4 mt-1 rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-500 p-5 text-white">
+      <div className="mx-4 mt-1 rounded-3xl bg-gradient-to-br from-navy to-navy-2 p-5 text-white">
         {s.monthly_sip > 0 ? (
           <>
             <p className="text-[13px] text-white/80">Based on what you save, you can invest about</p>
@@ -213,7 +213,7 @@ export function OptionDetail({ params, data, options, risk, back, sipAmount, set
             <button onClick={() => setSipAmount(suggested)} className="text-[12.5px] font-semibold text-brand">Use suggested {inr(suggested)}</button>
           )}
         </div>
-        <p className="mt-1 text-[34px] font-extrabold tracking-tight text-violet-700">{inr(sipAmount)}<span className="text-[15px] font-semibold text-mute"> / month</span></p>
+        <p className="mt-1 text-[34px] font-extrabold tracking-tight text-navy-2">{inr(sipAmount)}<span className="text-[15px] font-semibold text-mute"> / month</span></p>
         <div className="mt-2"><Range value={sipAmount} min={500} max={max} step={100} onChange={setSipAmount} tone="blue" label="Monthly amount" /></div>
         {suggested > 0 && <p className="mt-2 text-[12.5px] text-mute">Suggested for you: {inr(suggested)}, about {data.persona.mode === "business" ? "a third" : "half"} of what you usually save.</p>}
       </Card>
