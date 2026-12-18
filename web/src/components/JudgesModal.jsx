@@ -121,9 +121,9 @@ export default function JudgesModal({ personaKey, settings, data, options, onClo
 
 const METHOD_NAME = {
   rules: "Hand-written rules only",
-  qwen: "Small AI model alone",
-  gemini: "Gemini alone",
-  "hybrid-qwen": "Rules first, small AI model for the rest",
+  qwen: "Small laptop model alone (Qwen)",
+  gemini: "Gemini 2.5 Flash alone",
+  "hybrid-qwen": "Rules first, Qwen for the rest",
   "hybrid-gemini": "Rules first, Gemini for the rest",
 };
 const pc = (x) => (x == null ? "–" : `${(x * 100).toFixed(1)}%`);
@@ -137,9 +137,10 @@ function AiReader({ ai }) {
       <h3 className="mt-7 text-[16px] font-bold">4. How the AI reads bank statements</h3>
       <p className="mt-1 text-[14px] leading-relaxed text-ink/80">
         Bank lines look like <code className="rounded bg-canvas px-1 text-[12.5px]">UPI/DR/4128…/NEXTBILLION TECHNOLOGY/…/Add money to stocks</code>.
-        Each line is sorted into one of 23 categories; trading-app and SIP lines drive the Calm Twin. Rules handle the lines they recognise; a small
-        AI model (Qwen 2.5, 3B, runs on a laptop) handles the rest, and its answer is rejected if it contradicts the money's direction.
-        We scored every method on 160 held-out lines it had never seen.
+        Each line is sorted into one of 23 categories; trading-app and SIP lines drive the Calm Twin. We compared hand-written rules, a small
+        model that runs on a laptop (Qwen 2.5, 3B) and Google's Gemini 2.5 Flash, alone and behind the rules. Any AI answer that contradicts
+        the money's direction (e.g. "Salary" on money going out) is rejected. Every method was scored on 160 held-out lines it had never seen,
+        and the app uses the best one.
       </p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-left text-[13px]">
@@ -160,7 +161,9 @@ function AiReader({ ai }) {
         </table>
       </div>
       <p className="mt-2 text-[13px] leading-relaxed text-ink/75">
-        The small model alone is worse than plain rules; it only helps on lines the rules can't place. For this person, {ai.lines} bank lines were read
+        Gemini alone beats rules-first: once the model is strong, the rules become the weak link. The small laptop model alone is worse
+        than plain rules. Demo bank lines are simulated, so sending them to Gemini's free tier is fine; real statements would need a paid,
+        no-training agreement. For this person, {ai.lines} bank lines were read
         and {pc(ai.agreement)} match the true labels.
       </p>
       {ai.sample?.length > 0 && (

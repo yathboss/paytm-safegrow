@@ -178,12 +178,21 @@ def load_env() -> None:
 def _ask_gemini(prompt: str) -> str:
     from google import genai  # pip install google-genai (only needed to refresh labels)
     load_env()
+    import time
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    resp = client.models.generate_content(
-        model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt,
-        config={"response_mime_type": "application/json", "response_json_schema": _schema(),
-                "temperature": 0})
-    return resp.text
+    gap = float(os.environ.get("GEMINI_PAUSE", "7"))   # free tier allows only a few requests a minute
+    for attempt in range(4):
+        time.sleep(gap)
+        try:
+            resp = client.models.generate_content(
+                model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt,
+                config={"response_mime_type": "application/json", "response_json_schema": _schema(),
+                        "temperature": 0})
+            return resp.text
+        except Exception as e:  # back off on rate limits, give up on anything else
+            if attempt == 3 or not any(s in str(e) for s in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")):
+                raise
+            time.sleep(30 * (attempt + 1))
 
 
 _ASK = {"qwen": _ask_qwen, "gemini": _ask_gemini}
@@ -247,10 +256,17 @@ def model_of(method: str) -> str | None:
 
 
 def best_method() -> str:
-    """The method the app uses: env SAFEGROW_AI, else the hybrid with the strongest saved model."""
+    """The method the app uses: env SAFEGROW_AI, else the one with the best measured test accuracy
+    among those whose saved labels exist (see data/eval/results.json)."""
     m = os.environ.get("SAFEGROW_AI")
     if m in METHODS:
         return m
+    results = ROOT / "data" / "eval" / "results.json"
+    if results.exists():
+        scores = json.loads(results.read_text(encoding="utf-8"))
+        usable = [k for k in scores if k in METHODS and (model_of(k) is None or cache_path(model_of(k)).exists())]
+        if usable:
+            return max(usable, key=lambda k: scores[k]["test"]["accuracy"])
     for m in ("gemini", "qwen"):
         if cache_path(m).exists():
             return f"hybrid-{m}"

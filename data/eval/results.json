@@ -1371,5 +1371,636 @@
     "said": "Family support"
    }
   ]
+ },
+ "gemini": {
+  "method": "gemini",
+  "test": {
+   "accuracy": 0.9875,
+   "macro_f1": 0.9876,
+   "n": 160,
+   "per_category": {
+    "Salary": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857,
+     "n": 8
+    },
+    "Family money in": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Refund / cashback": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Family support": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Bills & recharge": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Subscriptions": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Food & dining": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 8
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Travel": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 8
+    },
+    "Education": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Health": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Staff wages": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Shop upkeep": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Loan EMI": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 8
+    },
+    "Cash withdrawal": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 14
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    }
+   }
+  },
+  "test_by_difficulty": {
+   "easy": 1.0,
+   "hard": 1.0,
+   "medium": 0.9722
+  },
+  "demo": {
+   "accuracy": 0.9429,
+   "macro_f1": 0.9643,
+   "n": 3448,
+   "per_category": {
+    "Salary": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 36
+    },
+    "Family money in": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 18
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 540
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 54
+    },
+    "Family support": {
+     "precision": 1.0,
+     "recall": 0.87,
+     "f1": 0.931,
+     "n": 54
+    },
+    "Bills & recharge": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 108
+    },
+    "Subscriptions": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 52
+    },
+    "Food & dining": {
+     "precision": 0.986,
+     "recall": 0.919,
+     "f1": 0.951,
+     "n": 1426
+    },
+    "Groceries": {
+     "precision": 0.572,
+     "recall": 1.0,
+     "f1": 0.728,
+     "n": 154
+    },
+    "Travel": {
+     "precision": 1.0,
+     "recall": 0.911,
+     "f1": 0.953,
+     "n": 627
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 80
+    },
+    "Education": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 3
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.736,
+     "f1": 0.848,
+     "n": 72
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Staff wages": {
+     "precision": 0.9,
+     "recall": 1.0,
+     "f1": 0.947,
+     "n": 18
+    },
+    "Shop upkeep": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 32
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    }
+   }
+  },
+  "timing": {
+   "lines": 348,
+   "seconds": 1943.6
+  },
+  "model_share_test": 0.9875,
+  "model_share_demo": 0.9968,
+  "mistakes": [
+   {
+    "line": "IMPS/P2A/811466421267/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "IMPS/P2A/914629453009/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   }
+  ]
+ },
+ "hybrid-gemini": {
+  "method": "hybrid-gemini",
+  "test": {
+   "accuracy": 0.925,
+   "macro_f1": 0.92,
+   "n": 160,
+   "per_category": {
+    "Salary": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857,
+     "n": 8
+    },
+    "Family money in": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Refund / cashback": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Family support": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Bills & recharge": {
+     "precision": 0.714,
+     "recall": 1.0,
+     "f1": 0.833,
+     "n": 10
+    },
+    "Subscriptions": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Food & dining": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 8
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Travel": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8,
+     "n": 10
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 8
+    },
+    "Education": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Health": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Staff wages": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Shop upkeep": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667,
+     "n": 4
+    },
+    "Loan EMI": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 8
+    },
+    "Cash withdrawal": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 14
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    }
+   }
+  },
+  "test_by_difficulty": {
+   "easy": 0.9615,
+   "hard": 1.0,
+   "medium": 0.8611
+  },
+  "demo": {
+   "accuracy": 0.9159,
+   "macro_f1": 0.8436,
+   "n": 3448,
+   "per_category": {
+    "Salary": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 36
+    },
+    "Family money in": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 18
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 540
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 54
+    },
+    "Family support": {
+     "precision": 1.0,
+     "recall": 0.87,
+     "f1": 0.931,
+     "n": 54
+    },
+    "Bills & recharge": {
+     "precision": 0.37,
+     "recall": 1.0,
+     "f1": 0.54,
+     "n": 108
+    },
+    "Subscriptions": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 52
+    },
+    "Food & dining": {
+     "precision": 0.987,
+     "recall": 1.0,
+     "f1": 0.993,
+     "n": 1426
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Travel": {
+     "precision": 1.0,
+     "recall": 0.628,
+     "f1": 0.772,
+     "n": 627
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 80
+    },
+    "Education": {
+     "precision": 0.167,
+     "recall": 1.0,
+     "f1": 0.286,
+     "n": 3
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.528,
+     "f1": 0.691,
+     "n": 72
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Staff wages": {
+     "precision": 0.818,
+     "recall": 0.5,
+     "f1": 0.621,
+     "n": 18
+    },
+    "Shop upkeep": {
+     "precision": 1.0,
+     "recall": 0.3,
+     "f1": 0.462,
+     "n": 10
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 32
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    }
+   }
+  },
+  "timing": null,
+  "model_share_test": 0.225,
+  "model_share_demo": 0.0777,
+  "mistakes": [
+   {
+    "line": "FASTAG RECHARGE/183599693881/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "FASTAG RECHARGE/538626759465/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "IMPS/P2A/811466421267/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "UPI/DR/693646540741/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "UPI/DR/675123627000/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "IMPS/P2A/914629453009/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "UPI/DR/382300067407/RAJ ELECTRICALS/SBIN/q386811069@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/646132942930/VALVE STEAM/ICIC/steam.pay@icici/Purchase",
+    "truth": "Entertainment",
+    "said": "Food & dining"
+   },
+   {
+    "line": "UPI/DR/160942924558/VALVE STEAM/ICIC/steam.pay@icici/Purchase",
+    "truth": "Entertainment",
+    "said": "Food & dining"
+   },
+   {
+    "line": "UPI/DR/696865028191/RAJ ELECTRICALS/SBIN/q169753216@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 479890",
+    "truth": "Stock for shop",
+    "said": "Travel"
+   },
+   {
+    "line": "NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 175518",
+    "truth": "Stock for shop",
+    "said": "Travel"
+   }
+  ]
  }
 }
