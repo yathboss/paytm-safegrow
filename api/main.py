@@ -150,7 +150,7 @@ def future(persona: str):
     if persona not in PERSONAS:
         raise HTTPException(404, f"unknown persona {persona!r}")
     _, tx, bal = _persona(persona)
-    return {"age": AGES.get(persona, 25), "habits": habits(tx, bal["date"].max()),
+    return {"age": AGES.get(persona, 25), "habits": habits(tx, bal),
             "fund": "Nifty 50 index fund", "returns": _ranges()}
 
 

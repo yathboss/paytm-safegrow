@@ -33,8 +33,13 @@ def return_ranges(nav: pd.Series, max_years: int = 25) -> dict[int, dict]:
     return out
 
 
-def habits(tx: pd.DataFrame, as_of: pd.Timestamp) -> dict:
-    """Today's monthly habits, read from the AI-labelled bank lines."""
+def habits(tx: pd.DataFrame, bal: pd.DataFrame) -> dict:
+    """Today's monthly habits, read from the AI-labelled bank lines.
+
+    bank_saving is what actually stayed in the account each month over the last year (after spending,
+    SIP and trading), so "today's habits" can show that money too, growing at the savings rate.
+    """
+    as_of = bal["date"].max()
     sip = tx[(tx["ai_category"] == SIP) & (tx["amount"] < 0)].sort_values("date")
     active = len(sip) and sip["date"].max() >= as_of - pd.Timedelta(days=45)
     current_sip = float(-sip["amount"].tail(3).median()) if active else 0.0
@@ -44,7 +49,13 @@ def habits(tx: pd.DataFrame, as_of: pd.Timestamp) -> dict:
     if len(trade):
         months = max((as_of - trade["date"].min()).days / 30.44, 1.0)
         trading_monthly = max(0.0, float(-trade["amount"].sum()) / months)
-    return {"current_sip": round(current_sip / 100) * 100, "trading_monthly": round(trading_monthly / 500) * 500}
+    b = bal.set_index("date")["balance"].sort_index()
+    start = max(b.index[0], as_of - pd.Timedelta(days=365))
+    months = max((as_of - start).days / 30.44, 1.0)
+    then = float(b[b.index <= start].iloc[-1]) if (b.index <= start).any() else float(b.iloc[0])
+    bank_saving = max(0.0, (float(b.iloc[-1]) - then) / months)
+    return {"current_sip": round(current_sip / 100) * 100, "trading_monthly": round(trading_monthly / 500) * 500,
+            "bank_saving": round(bank_saving / 100) * 100}
 
 
 def project(monthly: float, years: int, rate: float, step_up: float = 0.0) -> list[float]:

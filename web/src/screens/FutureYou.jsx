@@ -22,10 +22,15 @@ function curve(monthly, years, rate, stepUp) {
   return out;
 }
 
-/** What a path of habits adds up to: invested money grows, trading money mostly doesn't come back. */
-function path({ sip, trading }, years, rate, stepUp, kept) {
+/**
+ * What a path of habits adds up to, from one pot of monthly money (what leaves the account today + what stays):
+ * invested money grows at the fund's rate, trading money mostly doesn't come back,
+ * and whatever the plan doesn't use stays in the bank at the savings rate.
+ */
+function path({ sip, trading }, pot, years, rate, bankRate, stepUp, kept) {
   const inv = curve(sip, years, rate, stepUp);
-  return inv.map((v, y) => v + trading * 12 * y * kept);
+  const bank = curve(Math.max(0, pot - sip - trading), years, bankRate, stepUp);
+  return inv.map((v, y) => v + bank[y] + trading * 12 * y * kept);
 }
 
 /** Future You: today's habits vs better habits, from the person's own bank lines and real index history. */
@@ -45,9 +50,13 @@ export default function FutureYou({ data, twin, future, back, onStart, settings 
 function Inner({ data, twin, future, back, onStart, settings, desk }) {
   const age = future.age;
   const now = future.habits;
-  // better habits: the same money leaves the account each month, but goes to the index fund instead of trading
-  const better = { sip: Math.max(data.sip.monthly_sip, now.current_sip + now.trading_monthly, 500), trading: 0 };
   const current = { sip: now.current_sip, trading: now.trading_monthly };
+  // the monthly pot: what leaves the account today (SIP + trading) plus what stayed in the bank over the last year
+  const outNow = current.sip + current.trading;
+  const pot = outNow + (now.bank_saving ?? 0);
+  // better habits: trading money goes to the index fund instead; at least the app's suggested SIP, never more than the pot
+  const target = Math.max(data.sip.monthly_sip, outNow);
+  const better = { sip: Math.round((pot > 0 ? Math.min(target, pot) : target) / 100) * 100, trading: 0 };
 
   const [years, setYears] = useState(age < 33 ? 35 - age : 10);
   const [plan, setPlan] = useState(better);
@@ -65,7 +74,7 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
   const defl = (y) => (todayMoney ? (1 + settings.inflation) ** -y : 1);
 
   const rows = useMemo(() => {
-    const at = (p, s) => path(p, years, range[s], stepUp, kept);
+    const at = (p, s) => path(p, pot, years, range[s], settings.savings_rate, stepUp, kept);
     const cur = at(current, scen), mine = at(plan, scen), lo = at(plan, "conservative"), hi = at(plan, "optimistic");
     const curLo = at(current, "conservative"), curHi = at(current, "optimistic");
     return Array.from({ length: years + 1 }, (_, y) => ({
@@ -73,16 +82,20 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
       current: cur[y] * defl(y), mine: mine[y] * defl(y), band: [lo[y] * defl(y), hi[y] * defl(y)],
       curLo: curLo[y] * defl(y), curHi: curHi[y] * defl(y), lo: lo[y] * defl(y), hi: hi[y] * defl(y),
     }));
-  }, [years, plan, scen, stepUp, kept, range, todayMoney]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [years, plan, scen, stepUp, kept, range, todayMoney, pot, settings.savings_rate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const end = rows[rows.length - 1];
-  const bestEnd = path(better, years, range[scen], stepUp, kept)[years] * defl(years);
+  const bestEnd = path(better, pot, years, range[scen], settings.savings_rate, stepUp, kept)[years] * defl(years);
   // how good the chosen plan is: -1 = today's habits or worse (worried), 1 = "better habits" or more (delighted)
   const clamp = (x) => Math.max(-1, Math.min(1, x));
   const spread = bestEnd - end.current;
-  const quality = spread > 1000
+  const outPlan = plan.sip + plan.trading;
+  const over = Math.max(0, outPlan - pot);                      // more than the person has spare each month
+  const fit = spread > 1000
     ? clamp((2 * (end.mine - end.current)) / spread - 1)
     : clamp((end.mine / Math.max(end.current, 1)) * 4 - 3);   // already on good habits: stay happy unless they cut back
+  // a plan the money can't cover isn't a happy future: a SIP that's too big is the one that stops
+  const quality = over > 0 ? Math.min(fit, -0.4) : fit;
   // always inside [0, years]: animation frames can land a hair before the start time
   const t = Math.max(0, Math.min(years, Number.isFinite(tRaw) ? tRaw : 0));
   const progress = years ? t / years : 0;
@@ -157,21 +170,29 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
     </Card>
   );
 
-  const outNow = current.sip + current.trading, outPlan = plan.sip + plan.trading;
-  const tip = preset === "better" && current.trading > 0
-    ? `Same ${inr(outNow)} leaves your account every month. It just goes into the index fund instead of trading.`
-    : preset === "better"
-      ? `${inr(plan.sip)} a month is what your spare money allows, after your emergency money is kept safe.`
-      : quality < -0.3
-        ? "Future You looks worried. Try moving the trading money into monthly investing."
-        : outPlan > outNow * 1.15 && outNow > 0
-          ? `This plan needs ${inr(outPlan - outNow)} more each month than you spend now. Check it fits.`
-          : "Nice. Drag the time track to watch this plan grow.";
+  const tip = over > 0
+    ? `This needs ${inr(over)} a month more than you have spare (${inr(pot)}). A SIP that's too big is the one that stops. Try a smaller amount.`
+    : preset === "better" && current.trading > 0
+      ? `Same ${inr(outNow)} leaves your account every month. It just goes into the index fund instead of trading.`
+      : preset === "better"
+        ? `${inr(plan.sip)} a month fits the ${inr(pot)} you have spare. The rest stays in your bank.`
+        : plan.trading > 0 && quality < 0.5
+          ? "Future You looks worried. Try moving the trading money into monthly investing."
+          : quality < -0.3
+            ? `Your spare ${inr(pot)} a month mostly sits in the bank at ${(settings.savings_rate * 100).toFixed(1)}%. Try investing part of it.`
+            : "Nice. Drag the time track to watch this plan grow.";
 
   const result = (
     <Card className={desk ? "!p-8" : ""}>
       <p className="text-[13px] text-mute">At {age + years}, {SCEN.find(([k]) => k === scen)[1].toLowerCase()} markets{todayMoney ? ", in today's money" : ""}</p>
-      {Math.abs(diff) < 1000 ? (
+      {over > 0 ? (
+        <>
+          <p className="text-[30px] font-extrabold leading-tight tracking-tight text-amber-600">Doesn't fit yet</p>
+          <p className="text-[13.5px] text-ink/75">
+            This plan needs {inr(outPlan)} a month, but you have about {inr(pot)} spare. The numbers below assume money you don't have.
+          </p>
+        </>
+      ) : Math.abs(diff) < 1000 ? (
         <>
           <p className="text-[34px] font-extrabold leading-tight tracking-tight text-navy">{inrShort(end.mine)}</p>
           <p className="text-[13.5px] text-ink/75">Same as today's habits. Change one habit below.</p>
@@ -194,7 +215,8 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
           <tbody className="divide-y divide-slate-100">
             <tr><td className="px-3 py-2">Invest each month</td><td className="px-3 text-right">{inr(current.sip)}</td><td className="px-3 text-right font-bold text-grow">{inr(plan.sip)}</td></tr>
             <tr><td className="px-3 py-2">Trading each month</td><td className="px-3 text-right text-rose-600">{inr(current.trading)}</td><td className="px-3 text-right font-bold">{inr(plan.trading)}</td></tr>
-            <tr><td className="px-3 py-2 font-semibold">At {age + years}</td><td className="px-3 text-right font-bold">{inrShort(end.current)}</td><td className="px-3 text-right font-extrabold text-grow">{inrShort(end.mine)}</td></tr>
+            <tr><td className="px-3 py-2">Stays in your bank</td><td className="px-3 text-right">{inr(Math.max(0, pot - outNow))}</td><td className={`px-3 text-right font-bold ${over > 0 ? "text-amber-600" : ""}`}>{over > 0 ? `${inr(over)} short` : inr(pot - outPlan)}</td></tr>
+            <tr><td className="px-3 py-2 font-semibold">At {age + years}</td><td className="px-3 text-right font-bold">{inrShort(end.current)}</td><td className={`px-3 text-right font-extrabold ${quality >= 0 ? "text-grow" : "text-rose-600"}`}>{inrShort(end.mine)}</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,6 +262,9 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
     </Card>
   );
 
+  const sliderStep = pot < 5000 ? 100 : 500;
+  const sliderMax = Math.ceil(Math.max(pot * 1.5, outNow, better.sip, 3000) / sliderStep) * sliderStep;
+
   const controls = (
     <Card className={desk ? "!p-8" : ""}>
       <div className="flex items-center justify-between">
@@ -251,9 +276,10 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
         </div>
       </div>
       <div className="mt-4 space-y-4">
-        <Slider label="Invest every month" value={plan.sip} min={0} max={Math.max(20000, better.sip * 2)} step={500} fmt={inr} tone=""
+        <PotBar pot={pot} sip={plan.sip} trading={plan.trading} />
+        <Slider label="Invest every month" value={plan.sip} min={0} max={sliderMax} step={sliderStep} fmt={inr} tone=""
           onChange={(v) => setPlan((p) => ({ ...p, sip: v }))} />
-        <Slider label="Trading every month" value={plan.trading} min={0} max={Math.max(15000, current.trading * 2)} step={500} fmt={inr} tone="red"
+        <Slider label="Trading every month" value={plan.trading} min={0} max={sliderMax} step={sliderStep} fmt={inr} tone="red"
           onChange={(v) => setPlan((p) => ({ ...p, trading: v }))} />
         <Slider label="Years" value={years} min={1} max={25} step={1} fmt={(v) => `${v} years · age ${age + v}`} tone="blue" onChange={setYears} />
       </div>
@@ -283,7 +309,8 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
         A projection, not a promise. Market ranges are what the {future.fund} actually did over every {range.measured_years}-year period
         from {range.from} to {range.to} ({range.windows} periods): careful {(range.conservative * 100).toFixed(1)}%,
         typical {(range.moderate * 100).toFixed(1)}%, good {(range.optimistic * 100).toFixed(1)}% a year.
-        {current.trading > 0 && <> Trading assumes you keep {Math.round(kept * 100)}% of what you put in, like your own history.</>}
+        {(current.trading > 0 || plan.trading > 0) && <> Trading assumes you keep {Math.round(kept * 100)}% of what you put in{tr?.net_sent > 0 ? ", like your own history" : ""}.</>}
+        {" "}Spare money is what stayed in your bank each month over the last year, plus any SIP and trading; what a plan doesn't use stays in the bank at {(settings.savings_rate * 100).toFixed(1)}%.
         {" "}Your habits come from your bank lines. Money you already have, tax and fees are left out.
       </span>
     </p>
@@ -312,6 +339,30 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
       {controls}
       {note}
       <BottomCTA><Button variant="grow" onClick={onStart}><Sprout size={19} /> Start my new plan</Button></BottomCTA>
+    </div>
+  );
+}
+
+/** Where the spare money goes each month: invest, trading, bank, or more than there is. */
+function PotBar({ pot, sip, trading }) {
+  const total = Math.max(pot, sip + trading, 1);
+  const bank = Math.max(0, pot - sip - trading), over = Math.max(0, sip + trading - pot);
+  const w = (x) => `${(x / total) * 100}%`;
+  return (
+    <div>
+      <div className="mb-1.5 flex justify-between text-[13px]"><span>Spare money each month</span><b className="text-navy">{inr(pot)}</b></div>
+      <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">
+        <span className="bg-grow transition-all" style={{ width: w(Math.min(sip, pot)) }} />
+        <span className="bg-rose-500 transition-all" style={{ width: w(Math.max(0, Math.min(trading, pot - sip))) }} />
+        <span className="bg-slate-300 transition-all" style={{ width: w(bank) }} />
+        <span className="bg-[repeating-linear-gradient(45deg,#f59e0b_0_6px,#fcd34d_6px_12px)] transition-all" style={{ width: w(over) }} />
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] text-mute">
+        <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-grow" /> Invest</span>
+        <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-rose-500" /> Trading</span>
+        <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-slate-300" /> Stays in bank</span>
+        {over > 0 && <span className="flex items-center gap-1 font-semibold text-amber-600"><i className="size-2 rounded-full bg-amber-500" /> {inr(over)} more than you have</span>}
+      </div>
     </div>
   );
 }

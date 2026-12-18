@@ -122,8 +122,19 @@ def test_projection_matches_the_annuity_formula():
 
 def test_rohan_habits_come_from_his_bank_lines():
     p, t, bal = _with_truth("trader")
-    h = habits(t, bal["date"].max())
+    h = habits(t, bal)
     assert h["current_sip"] == 5000            # restarted in Nov 2026
     assert 7000 <= h["trading_monthly"] <= 10000
     _, t2, bal2 = _with_truth("salaried")
-    assert habits(t2, bal2["date"].max()) == {"current_sip": 0, "trading_monthly": 0}
+    h2 = habits(t2, bal2)
+    assert (h2["current_sip"], h2["trading_monthly"]) == (0, 0)
+
+
+def test_saving_in_the_bank_is_measured_from_the_balance():
+    _, t, bal = _with_truth("student")
+    b = bal.set_index("date")["balance"]
+    year_ago = b[b.index <= b.index.max() - pd.Timedelta(days=365)].iloc[-1]
+    h = habits(t, bal)
+    assert (h["current_sip"], h["trading_monthly"]) == (0, 0)
+    assert abs(h["bank_saving"] - (b.iloc[-1] - year_ago) / (365 / 30.44)) <= 100
+    assert h["bank_saving"] > 0                 # Riya does save, it just sits in the bank
