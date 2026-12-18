@@ -14,8 +14,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import json
+from collections import OrderedDict
+from typing import Literal, Optional
 
 from engine.categorise import best_method, direction_of, label
+from engine.custom import BILLS, INCOME, build_account, profile_key
 from engine.data import PERSONAS, load_persona
 from engine.forecast import (INSTANT_ACCESS_CAP, INSTANT_ACCESS_SHARE, Assumptions,
                              backtest, backtest_summary, make_plan, suggest_sip)
@@ -36,8 +39,104 @@ class PlanRequest(BaseModel):
     liquid_rate: float = Field(0.065, ge=0, le=0.15)
 
 
-@lru_cache(maxsize=None)
+# ---- custom accounts: the user's own answers, held in memory only (never written to disk) ----
+
+MONTH = r"^20\d\d-(0[1-9]|1[0-2])$"
+
+
+class Income(BaseModel):
+    kind: Literal[tuple(INCOME)]
+    label: str = Field("", max_length=40)
+    amount: float = Field(..., ge=0, le=1_00_00_000)
+    day: Optional[int] = Field(1, ge=1, le=28)
+
+
+class Bill(BaseModel):
+    kind: Literal[tuple(BILLS)]
+    label: str = Field("", max_length=40)
+    amount: float = Field(..., ge=0, le=1_00_00_000)
+    day: Optional[int] = Field(1, ge=1, le=28)
+
+
+class Holdings(BaseModel):
+    bank: float = Field(..., ge=0, le=10_00_00_000)
+    fd: float = Field(0, ge=0, le=10_00_00_000)
+    gold: float = Field(0, ge=0, le=10_00_00_000)
+    pf: float = Field(0, ge=0, le=10_00_00_000)
+    mutual_funds: float = Field(0, ge=0, le=10_00_00_000)
+    cash: float = Field(0, ge=0, le=10_00_00_000)
+    trading: float = Field(0, ge=0, le=10_00_00_000)
+
+
+class SipHabit(BaseModel):
+    amount: float = Field(0, ge=0, le=10_00_000)
+    day: int = Field(7, ge=1, le=28)
+    paused_from: Optional[str] = Field(None, pattern=MONTH)
+    restarted: Optional[str] = Field(None, pattern=MONTH)
+
+
+class TradingHabit(BaseModel):
+    monthly: float = Field(0, ge=0, le=10_00_000)
+    since: Optional[str] = Field(None, pattern=MONTH)
+    got_back: float = Field(0.2, ge=0, le=1)
+
+
+class Profile(BaseModel):
+    name: str = Field("Me", min_length=1, max_length=30)
+    age: int = Field(25, ge=15, le=80)
+    city: str = Field("", max_length=40)
+    incomes: list[Income] = Field(..., min_length=1, max_length=8)
+    bills: list[Bill] = Field(default_factory=list, max_length=15)
+    everyday: float = Field(0, ge=0, le=50_00_000)
+    holdings: Holdings
+    sip: SipHabit = Field(default_factory=SipHabit)
+    trading: TradingHabit = Field(default_factory=TradingHabit)
+
+
+CUSTOM: "OrderedDict[str, dict]" = OrderedDict()   # key -> answers; the oldest are dropped first
+CUSTOM_MAX = 500
+
+
+@lru_cache(maxsize=64)
+def _custom(key: str):
+    return build_account(CUSTOM[key], key)
+
+
+def _known(key: str):
+    """404 for a name we never had; 410 for a custom account the server no longer holds
+    (it restarted): the browser still has the answers and simply sends them again."""
+    if key in PERSONAS or key in CUSTOM:
+        return
+    if key.startswith("custom-"):
+        raise HTTPException(410, "custom account expired: send the answers again")
+    raise HTTPException(404, f"Unknown persona '{key}'")
+
+
+@app.post("/api/custom")
+def custom(profile: Profile):
+    """Register a custom account built from the user's own answers. Returns its key, which every
+    other endpoint accepts in place of a demo person's name."""
+    data = profile.model_dump()
+    if sum(i["amount"] for i in data["incomes"]) <= 0:
+        raise HTTPException(422, "Add at least one source of money coming in.")
+    key = profile_key(data)
+    CUSTOM[key] = data
+    CUSTOM.move_to_end(key)
+    while len(CUSTOM) > CUSTOM_MAX:
+        CUSTOM.popitem(last=False)
+    acc = _custom(key)
+    return {"key": key, "persona": asdict(acc.persona), "notes": acc.notes, "holdings": acc.holdings, "age": acc.age}
+
+
 def _persona(key: str):
+    if key in PERSONAS:
+        return _demo(key)
+    acc = _custom(key)
+    return acc.persona, acc.tx, acc.balance
+
+
+@lru_cache(maxsize=None)
+def _demo(key: str):
     """Persona with bank-style lines and the transaction reader's categories.
     The engine only ever uses `ai_category`; `category` (the simulator's label) is for grading."""
     p, tx, bal = load_persona(key)
@@ -55,8 +154,7 @@ def category_breakdown(tx: pd.DataFrame, as_of: pd.Timestamp, days: int = 90) ->
 
 
 def _resolve(req: PlanRequest):
-    if req.persona not in PERSONAS:
-        raise HTTPException(404, f"Unknown persona '{req.persona}'")
+    _known(req.persona)
     p, tx, bal = _persona(req.persona)
     a = Assumptions(months_cover=req.months_cover, inflation=req.inflation,
                     savings_rate=req.savings_rate, liquid_rate=req.liquid_rate)
@@ -94,6 +192,8 @@ def plan(req: PlanRequest):
         "categories": [{"category": c, "per_month": round(float(v))}
                        for c, v in zip(cats["category"], cats["per_month"])],
         "instant_access": {"cap": INSTANT_ACCESS_CAP, "share": INSTANT_ACCESS_SHARE},
+        "custom": ({"holdings": _custom(req.persona).holdings, "notes": _custom(req.persona).notes}
+                   if req.persona in CUSTOM else None),
     }
 
 
@@ -147,10 +247,10 @@ def _ranges():
 @app.get("/api/future/{persona}")
 def future(persona: str):
     """Inputs for Future You: age, today's habits from the bank lines, and real N-year return ranges."""
-    if persona not in PERSONAS:
-        raise HTTPException(404, f"unknown persona {persona!r}")
+    _known(persona)
     _, tx, bal = _persona(persona)
-    return {"age": AGES.get(persona, 25), "habits": habits(tx, bal),
+    age = _custom(persona).age if persona in CUSTOM else AGES.get(persona, 25)
+    return {"age": age, "habits": habits(tx, bal),
             "fund": "Nifty 50 index fund", "returns": _ranges()}
 
 
@@ -158,10 +258,12 @@ def future(persona: str):
 def ai_reader(persona: str):
     """How the transaction reader did: test results for every method, and sample lines
     from this person's statement with the category the app used."""
-    if persona not in PERSONAS:
-        raise HTTPException(404, f"Unknown persona '{persona}'")
+    _known(persona)
     _, tx, _ = _persona(persona)
     results = json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.exists() else {}
+    if persona in CUSTOM:     # the person told us every line's category: nothing for the AI to read
+        return {"method": "your answers", "custom": True, "lines": int(len(tx)), "agreement": None, "sample": [],
+                "results": {m: {k: v for k, v in r.items() if k != "mistakes"} for m, r in results.items()}}
     pick = tx.drop_duplicates("ai_category").head(8)
     focus = tx[tx["ai_category"].isin(["Trading app", "Mutual fund / SIP"])].head(4)
     sample = pd.concat([focus, pick]).drop_duplicates("narration").head(10)

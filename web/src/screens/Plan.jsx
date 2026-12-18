@@ -193,6 +193,8 @@ export default function Plan(ctx) {
         </div>
       </div>
 
+      {data.custom && <Card><AllMoney data={data} /></Card>}
+
       <TwinBanner twin={twin} personaKey={data.persona.key} onOpen={() => go("twin")} />
       <motion.button onClick={() => go("future")} whileTap={{ scale: 0.98 }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}
         className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl bg-gradient-to-r from-[#0b1f44] to-[#0e6b4f] p-4 text-left text-white">
@@ -210,6 +212,43 @@ export default function Plan(ctx) {
         <h3 className="mb-1 flex items-center gap-2 text-[16px] font-bold text-navy"><CircleHelp size={18} /> Questions you might have</h3>
         <PlanQuestions data={data} />
       </Card>
+    </div>
+  );
+}
+
+const HOLD_NAMES = [["bank", "Bank account", "bg-navy"], ["fd", "Fixed deposits", "bg-sky-400"], ["gold", "Gold", "bg-amber-400"],
+  ["pf", "PF / EPF / PPF", "bg-indigo-400"], ["mutual_funds", "Mutual funds / stocks", "bg-grow"], ["cash", "Cash at home", "bg-slate-400"],
+  ["trading", "Trading app", "bg-rose-500"]];
+
+/** Custom accounts: everything the person owns, and anything we had to assume from their answers. */
+export function AllMoney({ data }) {
+  const h = data.custom.holdings, notes = data.custom.notes;
+  const rows = HOLD_NAMES.filter(([k]) => h[k] > 0);
+  const total = rows.reduce((a, [k]) => a + h[k], 0) || 1;
+  return (
+    <div>
+      <p className="text-[12px] font-bold uppercase tracking-wider text-mute">All your money</p>
+      <p className="text-[26px] font-extrabold text-navy">{inr(total)}</p>
+      <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-canvas">
+        {rows.map(([k, , c]) => <span key={k} className={c} style={{ width: `${(h[k] / total) * 100}%` }} />)}
+      </div>
+      <div className="mt-3 space-y-1.5">
+        {rows.map(([k, label, c]) => (
+          <div key={k} className="flex items-center gap-2 text-[13.5px]">
+            <i className={`size-2.5 rounded-full ${c}`} /><span className="flex-1">{label}</span>
+            <span className="text-mute">{Math.round((h[k] / total) * 100)}%</span><b className="w-[90px] text-right">{inr(h[k])}</b>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[12px] leading-snug text-mute">
+        SafeGrow plans only your bank account: the rest is shown so you see everything in one place.
+      </p>
+      {notes.moved_to_savings > 0 && (
+        <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[12px] leading-snug text-amber-800">
+          Your answers leave about {inr(notes.moved_to_savings)} a month unexplained, so we assumed it goes to savings or an FD.
+          Edit your numbers if that's not right.
+        </p>
+      )}
     </div>
   );
 }

@@ -31,13 +31,14 @@ from engine.options import nav_on
 TRADING = "Trading app"
 SIP = "Mutual fund / SIP"
 INVESTMENT = (TRADING, SIP)
+SAVINGS = "Savings / FD"             # custom accounts: money moved out to save is not spending either
 CRASH_THRESHOLD = -0.10
 
 
 def spending_only(tx: pd.DataFrame, col: str = "ai_category") -> pd.DataFrame:
     """Transactions minus investments: a SIP or a transfer to a trading account is not spending,
     so it must not inflate the emergency money."""
-    return tx[~tx[col].isin(INVESTMENT)]
+    return tx[~tx[col].isin((*INVESTMENT, SAVINGS))]
 
 
 def crash_events(nav: pd.Series, start: pd.Timestamp, end: pd.Timestamp,

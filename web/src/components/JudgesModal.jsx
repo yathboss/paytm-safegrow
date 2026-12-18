@@ -163,8 +163,9 @@ function AiReader({ ai }) {
       <p className="mt-2 text-[13px] leading-relaxed text-ink/75">
         Gemini alone beats rules-first: once the model is strong, the rules become the weak link. The small laptop model alone is worse
         than plain rules. Demo bank lines are simulated, so sending them to Gemini's free tier is fine; real statements would need a paid,
-        no-training agreement. For this person, {ai.lines} bank lines were read
-        and {pc(ai.agreement)} match the true labels.
+        no-training agreement. {ai.custom
+          ? <>This is a custom account: the person told us what each of its {ai.lines} lines is, so the AI reader isn't used and nothing is sent to any model.</>
+          : <>For this person, {ai.lines} bank lines were read and {pc(ai.agreement)} match the true labels.</>}
       </p>
       {ai.sample?.length > 0 && (
         <ul className="mt-2 space-y-1 rounded-2xl bg-canvas p-3 text-[12px]">

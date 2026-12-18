@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRight, ChartCandlestick, Check, ChevronDown, ChevronRight, FlaskConical, Info, Landmark, Lock, PauseCircle,
-  RefreshCw, RotateCcw, Search, Share2, ShieldCheck, Smartphone, Sprout, TrendingUp, Users, WifiOff,
+  ArrowRight, ChartCandlestick, Check, ChevronDown, ChevronRight, FlaskConical, Info, Landmark, Lock, PauseCircle, Pencil, Plus,
+  RefreshCw, RotateCcw, Search, Share2, ShieldCheck, Smartphone, Sprout, Trash2, TrendingUp, Users, WifiOff,
 } from "lucide-react";
 import { Avatar, Button, Layout, Range, TwinAvatar, useCountUp } from "../components/ui";
 import AiOrb, { AiSays } from "../components/AiOrb";
@@ -12,7 +12,7 @@ import { SLIDERS } from "../components/DemoPanel";
 import { POINTS } from "../screens/Consent";
 import Analyzing from "../screens/Analyzing";
 import FutureYou, { FutureFace } from "../screens/FutureYou";
-import { BalanceChart, Pocket, PlanQuestions, pockets } from "../screens/Plan";
+import { AllMoney, BalanceChart, Pocket, PlanQuestions, pockets } from "../screens/Plan";
 import { Breakdown, biggestCrash, CrashCard, Emergency, GrowthChart, Hero, LEVEL_GAP } from "../screens/Twin";
 import { DEFAULT_SETTINGS, inr, inrShort, monthsTxt, ym } from "../lib";
 
@@ -81,7 +81,7 @@ export default function DesktopApp(props) {
 
 /* ------------------------------------------------------------------ top bar --- */
 
-function NavBar({ screen, open, personas, personaKey, setPersonaKey, onJudges, onPhone, twin }) {
+function NavBar({ screen, open, personas, personaKey, setPersonaKey, onJudges, onPhone, twin, ...customTools }) {
   const at = { home: "home", plan: "plan", twin: "twin", future: "future", analyzing: "plan" }[screen.name] ?? (FLOWS.has(screen.name) ? "invest" : "home");
   const links = [
     ["home", "Home"],
@@ -117,14 +117,14 @@ function NavBar({ screen, open, personas, personaKey, setPersonaKey, onJudges, o
           <button onClick={onPhone} title="Show the phone app" className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-semibold text-navy hover:bg-canvas">
             <Smartphone size={16} /> Phone view
           </button>
-          <PersonaMenu personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} />
+          <PersonaMenu personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} {...customTools} />
         </div>
       </div>
     </header>
   );
 }
 
-function PersonaMenu({ personas, personaKey, setPersonaKey }) {
+function PersonaMenu({ personas, personaKey, setPersonaKey, custom, onCustomNew, onCustomEdit, onCustomDelete }) {
   const [show, setShow] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -146,7 +146,7 @@ function PersonaMenu({ personas, personaKey, setPersonaKey }) {
           <motion.div role="menu" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
             className="absolute right-0 top-[52px] w-[340px] rounded-3xl bg-white p-2 shadow-[0_20px_50px_-15px_rgba(0,46,110,.4)] ring-1 ring-slate-100">
             <p className="px-3 pb-1 pt-2 text-[11.5px] font-bold uppercase tracking-wider text-mute">Try it as</p>
-            {personas.map((p) => (
+            {personas.filter((p) => !p.custom).map((p) => (
               <button key={p.key} role="menuitem" onClick={() => { setPersonaKey(p.key); setShow(false); }}
                 className={`flex w-full items-start gap-3 rounded-2xl p-3 text-left transition hover:bg-canvas ${p.key === personaKey ? "bg-brand-soft" : ""}`}>
                 <Avatar personaKey={p.key} size={38} />
@@ -156,6 +156,31 @@ function PersonaMenu({ personas, personaKey, setPersonaKey }) {
                 </span>
               </button>
             ))}
+            <p className="px-3 pb-1 pt-3 text-[11.5px] font-bold uppercase tracking-wider text-mute">Your own numbers</p>
+            {custom ? (
+              <div className={`rounded-2xl p-3 ${custom.key === personaKey ? "bg-violet-50" : ""}`}>
+                <button role="menuitem" onClick={() => { setPersonaKey(custom.key); setShow(false); }} className="flex w-full items-start gap-3 text-left">
+                  <Avatar personaKey={custom.key} size={38} />
+                  <span className="min-w-0">
+                    <span className="block text-[14.5px] font-bold">{custom.persona.name} <span className="font-medium text-mute">· {custom.persona.role}</span></span>
+                    <span className="text-[12.5px] text-mute">Built from your answers</span>
+                  </span>
+                </button>
+                <div className="mt-2 flex gap-2 pl-[50px]">
+                  <button onClick={() => { setShow(false); onCustomEdit(); }} className="flex items-center gap-1 rounded-full bg-canvas px-3 py-1.5 text-[12px] font-bold text-navy"><Pencil size={12} /> Edit numbers</button>
+                  <button onClick={() => { setShow(false); onCustomDelete(); }} className="flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-bold text-rose-600 hover:bg-rose-50"><Trash2 size={12} /> Delete</button>
+                </div>
+              </div>
+            ) : (
+              <button role="menuitem" onClick={() => { setShow(false); onCustomNew(); }}
+                className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-violet-50">
+                <span className="grid size-[38px] place-items-center rounded-full bg-violet-100 text-violet-700"><Plus size={19} /></span>
+                <span>
+                  <span className="block text-[14.5px] font-bold text-navy">Use my own numbers</span>
+                  <span className="text-[12.5px] text-mute">Income, bills, savings, habits · 5 steps</span>
+                </span>
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -165,7 +190,7 @@ function PersonaMenu({ personas, personaKey, setPersonaKey }) {
 
 /* --------------------------------------------------------------------- home --- */
 
-function DHome({ data, personas, personaKey, setPersonaKey, open, twin }) {
+function DHome({ data, personas, personaKey, setPersonaKey, open, twin, custom, onCustomNew }) {
   const p = data.plan;
   const steps = [
     [Search, "Read your bank history", "Read-only"],
@@ -205,6 +230,11 @@ function DHome({ data, personas, personaKey, setPersonaKey, open, twin }) {
                 <Avatar personaKey={x.key} size={28} /> {x.name}
               </button>
             ))}
+            {!custom && (
+              <button onClick={onCustomNew} className="flex items-center gap-1.5 rounded-full border-2 border-dashed border-violet-300 px-3 py-1 text-[13px] font-bold text-violet-700 hover:border-violet-500">
+                <Plus size={15} /> My own numbers
+              </button>
+            )}
           </div>
         </div>
         <div className="col-span-6"><HeroArt data={data} twin={twin} /></div>
@@ -516,6 +546,7 @@ function DPlan(ctx) {
         </div>
 
         <div className="col-span-4 space-y-6">
+          {data.custom && <div className={`${CARD} p-7`}><AllMoney data={data} /></div>}
           <div className={`${CARD} p-7`}>
             <div className="flex items-center justify-between">
               <h3 className="text-[16px] font-bold text-navy">Assumptions</h3>

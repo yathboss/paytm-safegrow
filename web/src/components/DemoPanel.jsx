@@ -1,4 +1,4 @@
-import { FlaskConical, Monitor, RotateCcw, Sprout } from "lucide-react";
+import { FlaskConical, Monitor, Pencil, Plus, RotateCcw, Sprout, Trash2, UserRound } from "lucide-react";
 import { Avatar, Range } from "./ui";
 import Instructions from "./Instructions";
 import { DEFAULT_SETTINGS, monthsTxt } from "../lib";
@@ -11,7 +11,7 @@ export const SLIDERS = [
 ];
 
 /** Left-hand panel on desktop: who to demo as, and the assumptions behind the numbers. */
-export default function DemoPanel({ personas, personaKey, setPersonaKey, settings, setSettings, onJudges, onDesktop }) {
+export default function DemoPanel({ personas, personaKey, setPersonaKey, settings, setSettings, onJudges, onDesktop, custom, onCustomNew, onCustomEdit, onCustomDelete }) {
   return (
     <aside className="no-scrollbar w-full max-w-[400px] px-5 py-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:px-1 lg:py-1">
       <div className="flex items-center gap-3">
@@ -35,7 +35,7 @@ export default function DemoPanel({ personas, personaKey, setPersonaKey, setting
 
       <h2 className="mt-7 text-[12px] font-bold uppercase tracking-wider text-mute">Try it as</h2>
       <div className="mt-2.5 space-y-2">
-        {personas.map((p) => {
+        {personas.filter((p) => !p.custom).map((p) => {
           const on = p.key === personaKey;
           return (
             <button key={p.key} onClick={() => setPersonaKey(p.key)}
@@ -49,6 +49,32 @@ export default function DemoPanel({ personas, personaKey, setPersonaKey, setting
           );
         })}
       </div>
+
+      <h2 className="mt-6 text-[12px] font-bold uppercase tracking-wider text-mute">Or use your own numbers</h2>
+      {custom ? (
+        <div className={`mt-2.5 rounded-2xl p-3 transition ${personaKey === custom.key ? "bg-white shadow-[0_6px_20px_-10px_rgba(0,46,110,.35)] ring-2 ring-violet-500" : "bg-white/50"}`}>
+          <button onClick={() => setPersonaKey(custom.key)} className="flex w-full items-start gap-3 text-left">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white"><UserRound size={20} /></span>
+            <div className="min-w-0">
+              <p className="text-[15px] font-bold">{custom.persona.name} <span className="font-medium text-mute">· {custom.persona.role}</span></p>
+              <p className="text-[12.5px] text-mute">Built from your answers · saved in this browser</p>
+            </div>
+          </button>
+          <div className="mt-2.5 flex gap-2 pl-[52px]">
+            <button onClick={onCustomEdit} className="flex items-center gap-1 rounded-full bg-canvas px-3 py-1.5 text-[12px] font-bold text-navy"><Pencil size={12} /> Edit numbers</button>
+            <button onClick={onCustomDelete} className="flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-bold text-rose-600 hover:bg-rose-50"><Trash2 size={12} /> Delete</button>
+          </div>
+        </div>
+      ) : (
+        <button onClick={onCustomNew}
+          className="mt-2.5 flex w-full items-center gap-3 rounded-2xl border-2 border-dashed border-violet-300 bg-white/50 p-3 text-left hover:border-violet-500 hover:bg-white">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-violet-100 text-violet-700"><Plus size={20} /></span>
+          <div>
+            <p className="text-[15px] font-bold text-navy">Use my own numbers</p>
+            <p className="text-[12.5px] text-mute">Your income, bills, savings and habits in 5 short steps</p>
+          </div>
+        </button>
+      )}
 
       <div className="mt-7 flex items-center justify-between">
         <h2 className="text-[12px] font-bold uppercase tracking-wider text-mute">Assumptions</h2>

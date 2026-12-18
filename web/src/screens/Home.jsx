@@ -1,8 +1,5 @@
 import { motion } from "motion/react";
-import {
-  ArrowRight, Bell, CreditCard, Landmark, Lightbulb, Receipt, ScanLine, Search, ShieldCheck,
-  Smartphone, Sprout, TrendingUp, Wallet, Zap,
-} from "lucide-react";
+import { ArrowRight, Bell, CreditCard, Landmark, Lightbulb, Receipt, ScanLine, Search, ShieldCheck, Smartphone, Sprout, TrendingUp, UserPlus, Wallet, Zap } from "lucide-react";
 import { Avatar, Card, Wordmark } from "../components/ui";
 import { inr } from "../lib";
 
@@ -19,7 +16,7 @@ const MORE = [
   { Icon: Receipt, label: "All bills" },
 ];
 
-export default function Home({ data, personaKey, portfolio, onStart, options }) {
+export default function Home({ data, personaKey, portfolio, onStart, options, onCustomNew, custom }) {
   const persona = data.persona;
   const biz = persona.mode === "business";
   const invested = portfolio.spare > 0 || portfolio.sip;
@@ -86,6 +83,18 @@ export default function Home({ data, personaKey, portfolio, onStart, options }) 
             Check my money <ArrowRight size={16} />
           </span>
         </motion.button>
+      )}
+
+      {onCustomNew && !custom && (
+        <button onClick={onCustomNew}
+          className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl border-2 border-dashed border-violet-300 bg-white/70 p-4 text-left">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-violet-100 text-violet-700"><UserPlus size={19} /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-bold text-navy">Try it with your own numbers</span>
+            <span className="text-[12.5px] text-mute">Income, bills, savings, habits · 5 short steps</span>
+          </span>
+          <ArrowRight size={17} className="shrink-0 text-navy" />
+        </button>
       )}
 
       <Card>

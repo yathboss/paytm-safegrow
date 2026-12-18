@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { RefreshCw, WifiOff } from "lucide-react";
-import { api, DEFAULT_SETTINGS } from "./lib";
+import { api, clearCustom, DEFAULT_SETTINGS, isCustom, loadCustom, saveCustom } from "./lib";
 import { PhoneFrame } from "./components/ui";
 import DemoPanel from "./components/DemoPanel";
 import JudgesModal from "./components/JudgesModal";
@@ -16,12 +16,16 @@ import Twin from "./screens/Twin";
 import FutureYou from "./screens/FutureYou";
 import ShareSheet from "./components/ShareSheet";
 import DesktopApp from "./desktop/DesktopApp";
+import ProfileBuilder from "./components/ProfileBuilder";
 
 const DEFAULT_TRADING_VALUE = 20000; // only counts when trading was seen in the bank lines
 const FRESH = { stack: [{ name: "home" }], consented: false, risk: null, portfolio: { spare: 0, sip: null } };
 
 export default function App() {
-  const [personas, setPersonas] = useState([]);
+  const [demoPersonas, setPersonas] = useState([]);
+  const [customProfile, setCustomProfile] = useState(loadCustom);   // the user's own answers (this browser only)
+  const [custom, setCustom] = useState(null);                       // what the server made of them: key, persona, holdings
+  const [builder, setBuilder] = useState(null);                     // null = closed, else the answers to start from
   const [personaKey, setPersonaKey] = useState("student");
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [data, setData] = useState(null);
@@ -40,6 +44,10 @@ export default function App() {
   const wide = useWide();
   const [view, setView] = useState("desktop"); // on a laptop: the full website, or the phone mock-up
 
+  const personas = custom ? [...demoPersonas, { ...custom.persona, custom: true }] : demoPersonas;
+  const defaultTrading = isCustom(personaKey) ? custom?.holdings.trading ?? 0 : DEFAULT_TRADING_VALUE;
+  const openAfterSwitch = useRef(false);
+
   const { stack, consented, risk, portfolio } = journey;
   const screen = stack[stack.length - 1];
   const patch = (p) => setJourney((j) => ({ ...j, ...p }));
@@ -54,8 +62,42 @@ export default function App() {
       .catch((e) => setError(e.message));
   }, [retry]);
 
+  // a saved custom account: register it with the server (it may have restarted since last time)
+  useEffect(() => {
+    if (!customProfile) return;
+    api.custom(customProfile).then(setCustom).catch(() => { setCustom(null); });
+  }, [customProfile, retry]);
+
   // switching person starts the journey again
   useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); setTwin(null); setFuture(null); setTradingValue(null); setShareOpen(false); }, [personaKey]);
+  // ...unless the user just built their own numbers: then go straight to reading them
+  useEffect(() => {
+    if (!openAfterSwitch.current) return;
+    openAfterSwitch.current = false;
+    setJourney({ ...FRESH, consented: true, stack: [{ name: "home" }, { name: "analyzing", params: { next: "plan" } }] });
+  }, [personaKey]);
+
+  const customSaved = (profile, res) => {
+    saveCustom(profile);
+    setCustomProfile(profile);
+    setCustom(res);
+    setBuilder(null);
+    if (res.key === personaKey) {           // same answers as before: just show the plan again
+      setJourney({ ...FRESH, consented: true, stack: [{ name: "home" }, { name: "analyzing", params: { next: "plan" } }] });
+    } else {
+      openAfterSwitch.current = true;
+      setPersonaKey(res.key);
+    }
+  };
+  const customDelete = () => {
+    clearCustom();
+    setCustomProfile(null);
+    setCustom(null);
+    if (isCustom(personaKey)) setPersonaKey("student");
+  };
+  const customTools = {
+    custom, onCustomNew: () => setBuilder({}), onCustomEdit: () => setBuilder(customProfile ?? {}), onCustomDelete: customDelete,
+  };
 
   // the plan follows the person and the assumptions
   useEffect(() => {
@@ -72,12 +114,12 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     const t = setTimeout(() => {
-      api.twin(personaKey, settings, tradingValue ?? DEFAULT_TRADING_VALUE)
+      api.twin(personaKey, settings, tradingValue ?? defaultTrading)
         .then((d) => alive && setTwin(d))
         .catch(() => alive && setTwin(null)); // the plan still works without it
     }, 250);
     return () => { alive = false; clearTimeout(t); };
-  }, [personaKey, settings, tradingValue, retry]);
+  }, [personaKey, settings, tradingValue, defaultTrading, retry]);
 
   // Future You: age, habits from the bank lines, and real return ranges
   useEffect(() => {
@@ -98,7 +140,7 @@ export default function App() {
   const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount, twin, future };
   const render = () => {
     switch (screen.name) {
-      case "home": return <Home {...ctx} onStart={openPlan} />;
+      case "home": return <Home {...ctx} onStart={openPlan} custom={custom} onCustomNew={() => setBuilder({})} />;
       case "analyzing": return <Analyzing data={data} onDone={analyzed} />;
       case "plan": return <Plan {...ctx} />;
       case "spare": return <Spare {...ctx} onInvest={(amount) => {
@@ -111,7 +153,7 @@ export default function App() {
         patch({ portfolio: { ...portfolio, sip: { key, monthly: sipAmount } } });
         go("done", { kind: "sip", key, amount: sipAmount });
       }} />;
-      case "twin": return <Twin {...ctx} tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}
+      case "twin": return <Twin {...ctx} tradingValue={tradingValue ?? defaultTrading} setTradingValue={setTradingValue}
         onCatchUp={() => go(risk ? "options" : "risk")} onShare={() => setShareOpen(true)} onFuture={() => go("future")} />;
       case "future": return <FutureYou data={data} twin={twin} future={future} back={back} settings={settings}
         onStart={() => go(risk ? "options" : "risk")} />;
@@ -123,15 +165,17 @@ export default function App() {
   if (wide && view === "desktop") {
     return (
       <>
-        <DesktopApp personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} settings={settings} setSettings={setSettings}
+        <DesktopApp {...customTools} personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} settings={settings} setSettings={setSettings}
           data={data} twin={twin} future={future} options={options} error={error} onRetry={() => setRetry((r) => r + 1)}
           screen={screen} consented={consented} setConsented={() => patch({ consented: true })} risk={risk} portfolio={portfolio}
           go={go} replace={replace} setStack={(names) => patch({ stack: names.map((name) => ({ name })) })}
-          tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}
+          tradingValue={tradingValue ?? defaultTrading} setTradingValue={setTradingValue}
           renderFlow={render} onJudges={() => setJudges(true)} onPhone={() => setView("phone")} />
         <AnimatePresence>
           {judges && data && <JudgesModal personaKey={personaKey} settings={settings} data={data} options={options} onClose={() => setJudges(false)} />}
         </AnimatePresence>
+        <ProfileBuilder open={!!builder} initial={builder && Object.keys(builder).length ? builder : null} wide={wide}
+          onClose={() => setBuilder(null)} onSaved={customSaved} />
       </>
     );
   }
@@ -139,7 +183,7 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-[radial-gradient(1200px_600px_at_0%_0%,#dff3fd_0%,transparent_60%),radial-gradient(900px_600px_at_100%_100%,#e3f6ea_0%,transparent_55%)] lg:flex lg:items-center lg:justify-center lg:gap-16 lg:px-10 lg:py-8">
       <div className="hidden lg:block">
-        <DemoPanel personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey}
+        <DemoPanel {...customTools} personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey}
           settings={settings} setSettings={setSettings} onJudges={() => setJudges(true)} onDesktop={() => setView("desktop")} />
       </div>
 
@@ -169,13 +213,15 @@ export default function App() {
 
       {/* on a real phone the demo controls sit below the app */}
       <div className="lg:hidden">
-        <DemoPanel personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey}
+        <DemoPanel {...customTools} personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey}
           settings={settings} setSettings={setSettings} onJudges={() => setJudges(true)} />
       </div>
 
       <AnimatePresence>
         {judges && data && <JudgesModal personaKey={personaKey} settings={settings} data={data} options={options} onClose={() => setJudges(false)} />}
       </AnimatePresence>
+      <ProfileBuilder open={!!builder} initial={builder && Object.keys(builder).length ? builder : null} wide={false}
+        onClose={() => setBuilder(null)} onSaved={customSaved} />
     </div>
   );
 }

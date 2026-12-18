@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from engine.twin import SIP, TRADING
+from engine.twin import SAVINGS, SIP, TRADING
 
 AGES = {"student": 20, "salaried": 23, "shop": 38, "trader": 24}
 MIN_WINDOWS = 24          # need at least two years of start months for a percentile to mean much
@@ -54,8 +54,11 @@ def habits(tx: pd.DataFrame, bal: pd.DataFrame) -> dict:
     months = max((as_of - start).days / 30.44, 1.0)
     then = float(b[b.index <= start].iloc[-1]) if (b.index <= start).any() else float(b.iloc[0])
     bank_saving = max(0.0, (float(b.iloc[-1]) - then) / months)
+    # custom accounts: money moved to an FD / savings every month is saving too
+    moved = tx[(tx["ai_category"] == SAVINGS) & (tx["date"] > as_of - pd.Timedelta(days=365))]
+    saved_elsewhere = float(-moved["amount"].sum()) / 12 if len(moved) else 0.0
     return {"current_sip": round(current_sip / 100) * 100, "trading_monthly": round(trading_monthly / 500) * 500,
-            "bank_saving": round(bank_saving / 100) * 100}
+            "bank_saving": round((bank_saving + saved_elsewhere) / 100) * 100}
 
 
 def project(monthly: float, years: int, rate: float, step_up: float = 0.0) -> list[float]:

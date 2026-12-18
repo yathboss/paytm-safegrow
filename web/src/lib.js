@@ -11,20 +11,44 @@ export const monthsTxt = (m) => `${m} month${m === 1 ? "" : "s"}`;
 
 export const DEFAULT_SETTINGS = { months_cover: 2, inflation: 0.04, savings_rate: 0.027, liquid_rate: 0.065 };
 
-async function post(path, body) {
-  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(`${path} failed (${r.status})`);
-  return r.json();
+/* ---- custom account: the user's own answers live in this browser only ---- */
+const CUSTOM_STORE = "safegrow.custom.v1";
+export const loadCustom = () => { try { return JSON.parse(localStorage.getItem(CUSTOM_STORE)) ?? null; } catch { return null; } };
+export const saveCustom = (profile) => localStorage.setItem(CUSTOM_STORE, JSON.stringify(profile));
+export const clearCustom = () => localStorage.removeItem(CUSTOM_STORE);
+export const isCustom = (key) => typeof key === "string" && key.startsWith("custom-");
+
+async function registerCustom(profile) {
+  const r = await fetch("/api/custom", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const msg = Array.isArray(body.detail) ? body.detail.map((d) => `${d.loc?.slice(1).join(" › ")}: ${d.msg}`).join("; ") : body.detail;
+    throw new Error(msg || `Could not save your numbers (${r.status})`);
+  }
+  return body;
 }
 
+/** fetch + JSON; if the server restarted and forgot a custom account (410), send the saved answers again once. */
+async function call(path, init) {
+  let r = await fetch(path, init);
+  if (r.status === 410 && loadCustom()) {
+    await registerCustom(loadCustom());
+    r = await fetch(path, init);
+  }
+  if (!r.ok) throw new Error(`${path.split("/").slice(0, 3).join("/")} failed (${r.status})`);
+  return r.json();
+}
+const post = (path, body) => call(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
 export const api = {
-  personas: () => fetch("/api/personas").then((r) => r.json()),
+  personas: () => call("/api/personas"),
   plan: (persona, s) => post("/api/plan", { persona, ...s }),
   backtest: (persona, s) => post("/api/backtest", { persona, ...s }),
   options: (sip_monthly, lumpsum) => post("/api/options", { sip_monthly, lumpsum }),
   twin: (persona, s, trading_value) => post("/api/twin", { persona, ...s, trading_value }),
-  future: (persona) => fetch(`/api/future/${persona}`).then((r) => { if (!r.ok) throw new Error(`/api/future failed (${r.status})`); return r.json(); }),
-  ai: (persona) => fetch(`/api/ai/${persona}`).then((r) => { if (!r.ok) throw new Error(`/api/ai failed (${r.status})`); return r.json(); }),
+  future: (persona) => call(`/api/future/${persona}`),
+  ai: (persona) => call(`/api/ai/${persona}`),
+  custom: registerCustom,
 };
 
 /** "2026-03" -> "Mar 2026"; a list of months -> "Mar–Oct 2026" when they run in a row. */

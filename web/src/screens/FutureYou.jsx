@@ -4,7 +4,7 @@ import { Info, Pause, Play, SlidersHorizontal, Sprout } from "lucide-react";
 import { Area, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BottomCTA, Button, Card, Range, TopBar, useDesktop } from "../components/ui";
 import { AiSays } from "../components/AiOrb";
-import { PERSONA_STYLE } from "../components/ui";
+import { styleOf } from "../components/ui";
 import { inr, inrShort } from "../lib";
 
 const SCEN = [["conservative", "Careful"], ["moderate", "Typical"], ["optimistic", "Good"]];
@@ -215,7 +215,7 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
           <tbody className="divide-y divide-slate-100">
             <tr><td className="px-3 py-2">Invest each month</td><td className="px-3 text-right">{inr(current.sip)}</td><td className="px-3 text-right font-bold text-grow">{inr(plan.sip)}</td></tr>
             <tr><td className="px-3 py-2">Trading each month</td><td className="px-3 text-right text-rose-600">{inr(current.trading)}</td><td className="px-3 text-right font-bold">{inr(plan.trading)}</td></tr>
-            <tr><td className="px-3 py-2">Stays in your bank</td><td className="px-3 text-right">{inr(Math.max(0, pot - outNow))}</td><td className={`px-3 text-right font-bold ${over > 0 ? "text-amber-600" : ""}`}>{over > 0 ? `${inr(over)} short` : inr(pot - outPlan)}</td></tr>
+            <tr><td className="px-3 py-2">Saved (bank / FD)</td><td className="px-3 text-right">{inr(Math.max(0, pot - outNow))}</td><td className={`px-3 text-right font-bold ${over > 0 ? "text-amber-600" : ""}`}>{over > 0 ? `${inr(over)} short` : inr(pot - outPlan)}</td></tr>
             <tr><td className="px-3 py-2 font-semibold">At {age + years}</td><td className="px-3 text-right font-bold">{inrShort(end.current)}</td><td className={`px-3 text-right font-extrabold ${quality >= 0 ? "text-grow" : "text-rose-600"}`}>{inrShort(end.mine)}</td></tr>
           </tbody>
         </table>
@@ -360,7 +360,7 @@ function PotBar({ pot, sip, trading }) {
       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] text-mute">
         <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-grow" /> Invest</span>
         <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-rose-500" /> Trading</span>
-        <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-slate-300" /> Stays in bank</span>
+        <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-slate-300" /> Saved (bank / FD)</span>
         {over > 0 && <span className="flex items-center gap-1 font-semibold text-amber-600"><i className="size-2 rounded-full bg-amber-500" /> {inr(over)} more than you have</span>}
       </div>
     </div>
@@ -390,7 +390,7 @@ export function FutureFace({ mood = 0, size = 96, personaKey }) {
   const top = m >= 0 ? mix("#94a3b8", "#34d399", m) : mix("#94a3b8", "#fb7185", -m);
   const bottom = m >= 0 ? mix("#64748b", "#0e9f6e", m) : mix("#64748b", "#e11d48", -m);
   const mouthY = 64 + m * 12;                         // smile below, frown above the corners
-  const Icon = (PERSONA_STYLE[personaKey] ?? PERSONA_STYLE.student).Icon;
+  const Icon = styleOf(personaKey).Icon;
   const happy = m > 0.78;
   const gid = `ff${useId().replace(/:/g, "")}`;
 

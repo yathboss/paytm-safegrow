@@ -1,16 +1,20 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Briefcase, ChartCandlestick, ChevronDown, GraduationCap, Sprout, Store } from "lucide-react";
+import { ArrowLeft, Briefcase, ChartCandlestick, ChevronDown, GraduationCap, Sprout, Store, UserRound } from "lucide-react";
 
 export const PERSONA_STYLE = {
   student: { Icon: GraduationCap, grad: "from-pink-500 to-orange-400" },
   salaried: { Icon: Briefcase, grad: "from-indigo-500 to-sky-400" },
   shop: { Icon: Store, grad: "from-amber-500 to-yellow-400" },
   trader: { Icon: ChartCandlestick, grad: "from-rose-500 to-red-400" },
+  custom: { Icon: UserRound, grad: "from-violet-500 to-fuchsia-500" },
 };
+/** Style for any persona key; a custom account ("custom-…") gets its own violet look. */
+export const styleOf = (key) =>
+  PERSONA_STYLE[key] ?? (String(key).startsWith("custom-") ? PERSONA_STYLE.custom : PERSONA_STYLE.student);
 
 export function Avatar({ personaKey, size = 36 }) {
-  const { Icon, grad } = PERSONA_STYLE[personaKey] ?? PERSONA_STYLE.student;
+  const { Icon, grad } = styleOf(personaKey);
   return (
     <span className={`grid shrink-0 place-items-center rounded-full bg-gradient-to-br ${grad} text-white ring-2 ring-white/70`}
       style={{ width: size, height: size }}>
@@ -21,7 +25,7 @@ export function Avatar({ personaKey, size = 36 }) {
 
 /** The same person, calmer: same icon, green-teal colours and a small sprout badge. */
 export function TwinAvatar({ personaKey, size = 36 }) {
-  const { Icon } = PERSONA_STYLE[personaKey] ?? PERSONA_STYLE.student;
+  const { Icon } = styleOf(personaKey);
   return (
     <span className="relative grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-400 text-white ring-2 ring-white/70"
       style={{ width: size, height: size }}>
