@@ -13,13 +13,18 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+import json
+
+from engine.categorise import best_method, direction_of, label
 from engine.data import PERSONAS, load_persona
 from engine.forecast import (INSTANT_ACCESS_CAP, INSTANT_ACCESS_SHARE, Assumptions,
-                             backtest, backtest_summary, category_breakdown, make_plan,
-                             suggest_sip)
-from engine.options import OPTIONS, option_report
+                             backtest, backtest_summary, make_plan, suggest_sip)
+from engine.narration import add_narrations
+from engine.options import OPTIONS, load_nav, option_report
+from engine.twin import calm_twin, spending_only
 
-app = FastAPI(title="SafeGrow API", version="0.2.0")
+app = FastAPI(title="SafeGrow API", version="0.3.0")
+RESULTS = Path(__file__).resolve().parent.parent / "data" / "eval" / "results.json"
 
 
 class PlanRequest(BaseModel):
@@ -32,7 +37,20 @@ class PlanRequest(BaseModel):
 
 @lru_cache(maxsize=None)
 def _persona(key: str):
-    return load_persona(key)
+    """Persona with bank-style lines and the transaction reader's categories.
+    The engine only ever uses `ai_category`; `category` (the simulator's label) is for grading."""
+    p, tx, bal = load_persona(key)
+    tx = add_narrations(key, tx)
+    lab = label(tx["narration"], tx["amount"].map(direction_of))
+    tx["ai_category"], tx["ai_source"] = lab["category"], lab["source"]
+    return p, tx, bal
+
+
+def category_breakdown(tx: pd.DataFrame, as_of: pd.Timestamp, days: int = 90) -> pd.DataFrame:
+    """Monthly spend per category over the last 90 days, from the AI's categories."""
+    m = (tx["amount"] < 0) & (tx["date"] > as_of - pd.Timedelta(days=days))
+    g = (-tx.loc[m].groupby("ai_category")["amount"].sum() / (days / 30)).sort_values(ascending=False)
+    return g.rename("per_month").reset_index().rename(columns={"ai_category": "category"})
 
 
 def _resolve(req: PlanRequest):
@@ -58,10 +76,11 @@ def personas():
 @app.post("/api/plan")
 def plan(req: PlanRequest):
     p, tx, bal, a = _resolve(req)
-    pl = make_plan(tx, bal, a, mode=p.mode)
-    sip = suggest_sip(tx, bal, a, mode=p.mode)
+    spend = spending_only(tx)           # a SIP or a trading transfer is not spending
+    pl = make_plan(spend, bal, a, mode=p.mode)
+    sip = suggest_sip(spend, bal, a, mode=p.mode)
     recent = bal[bal["date"] > bal["date"].max() - pd.Timedelta(days=180)]
-    cats = category_breakdown(tx, bal["date"].max()).head(6)
+    cats = category_breakdown(spend, bal["date"].max()).head(6)
     return {
         "persona": asdict(p),
         "assumptions": asdict(a),
@@ -80,7 +99,7 @@ def plan(req: PlanRequest):
 @lru_cache(maxsize=64)
 def _backtest(key: str, a_values: tuple, mode: str):
     _, tx, _ = _persona(key)
-    bt = backtest(tx, Assumptions(*a_values), mode)
+    bt = backtest(spending_only(tx), Assumptions(*a_values), mode)
     return bt, backtest_summary(bt)
 
 
@@ -96,6 +115,48 @@ def run_backtest(req: PlanRequest):
         "series": [{"date": r.origin.strftime("%Y-%m-%d"), "actual": round(r.actual),
                     "safegrow": round(r.safegrow), "last_month": round(r.last_month)}
                    for r in bt.itertuples()],
+    }
+
+
+class TwinRequest(PlanRequest):
+    trading_value: float = Field(0, ge=0, le=1_00_00_000,
+                                 description="What is still in the user's trading account today (typed in)")
+
+
+@lru_cache(maxsize=256)
+def _twin(key: str, a_values: tuple, mode: str, trading_value: float):
+    _, tx, bal = _persona(key)
+    return calm_twin(tx, bal, load_nav("index"), Assumptions(*a_values), trading_value, mode=mode)
+
+
+@app.post("/api/twin")
+def twin(req: TwinRequest):
+    """You vs your Calm Twin: same income and spending, but never trades, never stops its SIP,
+    and keeps its emergency money. Built from the AI-read bank lines and real NAVs."""
+    p, _, _, a = _resolve(req)
+    return {"persona": asdict(p),
+            **_twin(req.persona, tuple(asdict(a).values()), p.mode, round(req.trading_value, -2))}
+
+
+@app.get("/api/ai/{persona}")
+def ai_reader(persona: str):
+    """How the transaction reader did: test results for every method, and sample lines
+    from this person's statement with the category the app used."""
+    if persona not in PERSONAS:
+        raise HTTPException(404, f"Unknown persona '{persona}'")
+    _, tx, _ = _persona(persona)
+    results = json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.exists() else {}
+    pick = tx.drop_duplicates("ai_category").head(8)
+    focus = tx[tx["ai_category"].isin(["Trading app", "Mutual fund / SIP"])].head(4)
+    sample = pd.concat([focus, pick]).drop_duplicates("narration").head(10)
+    return {
+        "method": best_method(),
+        "lines": int(len(tx)),
+        "agreement": round(float((tx["ai_category"] == tx["true_category"]).mean()), 4),
+        "sample": [{"date": r.date.strftime("%Y-%m-%d"), "line": r.narration, "amount": round(r.amount),
+                    "category": r.ai_category, "correct": r.ai_category == r.true_category}
+                   for r in sample.itertuples()],
+        "results": {m: {k: v for k, v in r.items() if k != "mistakes"} for m, r in results.items()},
     }
 
 

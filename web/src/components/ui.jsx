@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Briefcase, ChevronDown, GraduationCap, Store } from "lucide-react";
+import { ArrowLeft, Briefcase, ChartCandlestick, ChevronDown, GraduationCap, Sprout, Store } from "lucide-react";
 
 export const PERSONA_STYLE = {
   student: { Icon: GraduationCap, grad: "from-pink-500 to-orange-400" },
   salaried: { Icon: Briefcase, grad: "from-indigo-500 to-sky-400" },
   shop: { Icon: Store, grad: "from-amber-500 to-yellow-400" },
+  trader: { Icon: ChartCandlestick, grad: "from-rose-500 to-red-400" },
 };
 
 export function Avatar({ personaKey, size = 36 }) {
@@ -14,6 +15,21 @@ export function Avatar({ personaKey, size = 36 }) {
     <span className={`grid shrink-0 place-items-center rounded-full bg-gradient-to-br ${grad} text-white ring-2 ring-white/70`}
       style={{ width: size, height: size }}>
       <Icon size={size * 0.5} strokeWidth={2.2} />
+    </span>
+  );
+}
+
+/** The same person, calmer: same icon, green-teal colours and a small sprout badge. */
+export function TwinAvatar({ personaKey, size = 36 }) {
+  const { Icon } = PERSONA_STYLE[personaKey] ?? PERSONA_STYLE.student;
+  return (
+    <span className="relative grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-400 text-white ring-2 ring-white/70"
+      style={{ width: size, height: size }}>
+      <Icon size={size * 0.5} strokeWidth={2.2} />
+      <span className="absolute -bottom-0.5 -right-0.5 grid place-items-center rounded-full bg-white text-grow"
+        style={{ width: size * 0.42, height: size * 0.42 }}>
+        <Sprout size={size * 0.28} strokeWidth={2.6} />
+      </span>
     </span>
   );
 }

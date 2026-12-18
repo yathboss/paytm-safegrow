@@ -12,7 +12,9 @@ def test_plan_invariants(key):
     plan = make_plan(tx, bal, Assumptions(), mode=p.mode)
     # never suggest more than the money that sat idle, nor dip into the buffer
     assert 0 <= plan.safe_to_move <= plan.idle_floor + 1e-6
-    assert plan.current_balance - plan.safe_to_move >= plan.buffer - 1e-6
+    # either nothing is suggested (e.g. the emergency money isn't full yet), or what stays
+    # in the bank still covers the emergency money
+    assert plan.safe_to_move == 0 or plan.current_balance - plan.safe_to_move >= plan.buffer - 1e-6
     assert plan.safe_to_move % 500 == 0
     assert plan.instant_access_today <= 50_000
 

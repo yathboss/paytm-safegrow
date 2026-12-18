@@ -8,10 +8,10 @@ client = TestClient(app)
 
 def test_personas():
     r = client.get("/api/personas")
-    assert r.status_code == 200 and {p["key"] for p in r.json()} == {"student", "salaried", "shop"}
+    assert r.status_code == 200 and {p["key"] for p in r.json()} == {"student", "salaried", "shop", "trader"}
 
 
-@pytest.mark.parametrize("key", ["student", "salaried", "shop"])
+@pytest.mark.parametrize("key", ["student", "salaried", "shop", "trader"])
 def test_plan_is_consistent(key):
     d = client.post("/api/plan", json={"persona": key}).json()
     p = d["plan"]
@@ -41,3 +41,17 @@ def test_bad_input_is_rejected():
 def test_health():
     r = client.get("/api/health")
     assert r.status_code == 200 and r.json() == {"status": "ok"}
+
+
+def test_twin_endpoint():
+    d = client.post("/api/twin", json={"persona": "trader", "trading_value": 20000}).json()
+    assert d["persona"]["key"] == "trader" and d["gap"] > 0
+    assert d["parts"]["trading"]["net_sent"] > 0
+    level = client.post("/api/twin", json={"persona": "salaried"}).json()
+    assert level["level"] is True
+
+
+def test_ai_reader_endpoint():
+    d = client.get("/api/ai/trader").json()
+    assert d["lines"] > 0 and d["sample"] and 0 <= d["agreement"] <= 1
+    assert client.get("/api/ai/nobody").status_code == 404

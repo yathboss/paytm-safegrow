@@ -1,0 +1,161 @@
+id,narration,direction,category,difficulty
+0,UPI/DR/474913866083/RELIANCE RETAIL JIOMART/SBIN/jiomart@sbi/Order,out,Groceries,medium
+1,IMPS/P2A/598854285124/SELF/XX2290/to own account,out,Other,hard
+2,BBPS/DR/387407623511/TATA POWER DDL/Electricity bill,out,Bills & recharge,easy
+3,UPI/DR/719915235141/RAISE SECURITIES PVT LTD/HDFC/dhan.fund@hdfcbank/Fund transfer,out,Trading app,medium
+4,UPI/DR/923010509892/NEXTBILLION TECHNOLOGY/YESB/groww.mf@yesbank/SIP instalment,out,Mutual fund / SIP,hard
+5,UPI/DR/893067561414/PAPPU YADAV/PUNB/pappu@okpnb/staff payment nov,out,Staff wages,hard
+6,UPI/DR/814627954697/HALDIRAMS/KKBK/q474643578@ybl/Payment,out,Food & dining,easy
+7,BY TRANSFER-NEFT*ICIC0000104*INFOSYS LIMITED*SALARY*433450474397,in,Salary,easy
+8,UPI/DR/607621477478/Meesho/YESB/meesho.pay@ybl/Payment,out,Shopping,easy
+9,UPI/DR/952355874980/REDBUS INDIA/ICIC/redbus@icici/Bus ticket,out,Travel,easy
+10,UPI/DR/121269185804/REDBUS INDIA/ICIC/redbus@icici/Bus ticket,out,Travel,easy
+11,UPI/CR/259617872640/SURESH VERMA/SBIN/sureshv@oksbi/pocket money,in,Family money in,easy
+12,UPI/DR/926557172083/NYKAA E RETAIL/HDFC/nykaa@hdfcbank/Order,out,Shopping,medium
+13,UPI/DR/810828444947/SHRI SIDDHIVINAYAK TRUST/SBIN/q214890748@ybl/donation,out,Other,medium
+14,UPI/DR/757058120037/AVENUE SUPERMARTS LTD/HDFC/dmart@hdfcbank/DMart,out,Groceries,easy
+15,UPI/DR/796790941867/BALAJI GENERAL STORE/PUNB/q152861695@ybl/atta dal,out,Groceries,hard
+16,BBPS/DR/622025607718/ACT FIBERNET/Broadband,out,Bills & recharge,medium
+17,IMPS/P2A/502931711384/RAISE SECURITIES (DHAN)/withdrawal,in,Trading app,hard
+18,BBPS/DR/910404639103/TATA POWER DDL/Electricity bill,out,Bills & recharge,easy
+19,BBPS/DR/270015728279/ACT FIBERNET/Broadband,out,Bills & recharge,medium
+20,UPI/DR/708075300564/DOMINOS PIZZA JUBILANT/HDFC/dominos@hdfcbank/Order,out,Food & dining,easy
+21,NWD-512345XXXXXX7362-HDFC ATM-NOIDA,out,Cash withdrawal,easy
+22,FASTAG RECHARGE/183599693881/NHAI/ICICI FASTAG,out,Travel,medium
+23,UPI/DR/369992353370/SANJAY GUPTA/HDFC/sanjay.g@okhdfcbank/PG rent,out,Rent,medium
+24,UPI/DR/887161651472/MOHAN LAL/SBIN/mohan77@oksbi/kamre ka kiraya,out,Rent,hard
+25,UPI/DR/643884172096/JUSPAY NAMMA YATRI/AXIS/nammayatri@axisbank/Ride,out,Travel,hard
+26,PHONEPE MERCHANT SETTLEMENT 64375677 DT 23/11,in,Shop sales,easy
+27,UPI/DR/690216450329/TATA 1MG/ICIC/1mg@icici/Order,out,Health,medium
+28,UPI/DR/789432707319/TIMEZONE ENTERTAINMENT/HDFC/timezone@hdfcbank/Games,out,Entertainment,medium
+29,POS SETTLEMENT PINE LABS TID 51412095,in,Shop sales,medium
+30,UPI/DR/215509961297/DR SHARMA CLINIC/SBIN/q404337558@ybl/consultation,out,Health,hard
+31,UPI/DR/419554913129/PAPPU YADAV/PUNB/pappu@okpnb/staff payment nov,out,Staff wages,hard
+32,UPI/DR/643960545222/RAISE SECURITIES PVT LTD/HDFC/dhan.fund@hdfcbank/Fund transfer,out,Trading app,medium
+33,CASHBACK CREDIT - PAYTM SCRATCH CARD,in,Refund / cashback,medium
+34,UPI/DR/522973821165/Culver Max Entertainment/ICIC/sonyliv@icici/Autopay,out,Subscriptions,medium
+35,REV-UPI/573235159010/FLIPKART INTERNET/order cancelled,in,Refund / cashback,medium
+36,UPI/DR/382814318096/AVENUE SUPERMARTS LTD/HDFC/dmart@hdfcbank/DMart,out,Groceries,easy
+37,UPI/DR/275857839884/NOBROKER TECHNOLOGIES/ICIC/nobroker.rent@icici/Rent payment,out,Rent,easy
+38,UPI/DR/221285306459/BIG TREE ENTERTAINMENT/ICIC/bms@icici/Concert tickets,out,Entertainment,easy
+39,ACH C- ACCENTURE SOLUTIONS PVT LTD-41942560,in,Salary,medium
+40,UPI/DR/389203925908/TATA 1MG/ICIC/1mg@icici/Order,out,Health,medium
+41,ACH D- GOOGLE YOUTUBE PREMIUM-65935293,out,Subscriptions,easy
+42,UPI/DR/129446540377/UDAAN B2B/ICIC/udaan@icici/Order,out,Stock for shop,medium
+43,FASTAG RECHARGE/538626759465/NHAI/ICICI FASTAG,out,Travel,medium
+44,LIC PREMIUM/701181931/POLICY 231551591,out,Other,medium
+45,UPI/DR/422408096732/SHARMA JI/SBIN/q417587805@ybl/chai samosa,out,Food & dining,hard
+46,UPI/DR/808953963690/LENSKART SOLUTIONS/HDFC/lenskart@hdfcbank/Specs,out,Shopping,medium
+47,UPI/DR/567445799029/CHAAYOS/UTIB/chaayos@axisbank/UPI,out,Food & dining,medium
+48,IMPS/P2A/607039637052/MOTHER/XX7781/monthly,out,Family support,hard
+49,ACH D- BAJAJ FINANCE LTD-602467657,out,Loan EMI,easy
+50,UPI/DR/386903873301/NEXTBILLION TECHNOLOGY/YESB/groww.mf@yesbank/SIP instalment,out,Mutual fund / SIP,hard
+51,NEFT CR-ICIC0000103-ANGEL ONE LIMITED-PAYOUT-696862558425,in,Trading app,medium
+52,UPI/DR/191517181373/5PAISA CAPITAL/YESB/5paisa@ybl/Pay-in,out,Trading app,medium
+53,UPI/DR/646038709016/KAMLA DEVI/SBIN/kamla.d@oksbi/ghar bheja,out,Family support,medium
+54,NACH DR SBI MUTUAL FUND SIP 65743146,out,Mutual fund / SIP,easy
+55,NEFT CR-ICIC0000103-ANGEL ONE LIMITED-PAYOUT-111556434130,in,Trading app,medium
+56,IMPS/P2A/811466421267/BLUESTONE RETAIL PVT LTD/Oct payout staff,in,Salary,medium
+57,LIC PREMIUM/340479038/POLICY 708518045,out,Other,medium
+58,UPI/DR/967136273308/PAYTM MONEY LTD/YESB/paytmmoney.stocks@ybl/Add funds to trade,out,Trading app,hard
+59,IMPS/P2A/428662721019/RAISE SECURITIES (DHAN)/withdrawal,in,Trading app,hard
+60,UPI/DR/468424930440/5PAISA CAPITAL/YESB/5paisa@ybl/Pay-in,out,Trading app,medium
+61,CASHBACK CREDIT - PAYTM SCRATCH CARD,in,Refund / cashback,medium
+62,UPI/DR/434929885117/APPLE MEDIA SERVICES/HDFC/apple.services@hdfcbank/Mandate execute,out,Subscriptions,medium
+63,UPI/DR/599292657834/GUPTA AGENCIES HUL DISTRIBUTOR/PUNB/gupta.agency@okpnb/maal bill,out,Stock for shop,hard
+64,UPI/DR/758116592522/Vodafone Idea Ltd/YESB/vi.recharge@ybl/Recharge 349,out,Bills & recharge,medium
+65,BIL/ONL/335397741680/BESCOM/7307568005,out,Bills & recharge,easy
+66,UPI/DR/111572098970/JUSPAY NAMMA YATRI/AXIS/nammayatri@axisbank/Ride,out,Travel,hard
+67,UPI/DR/619459754046/DOMINOS PIZZA JUBILANT/HDFC/dominos@hdfcbank/Order,out,Food & dining,easy
+68,UPI/DR/308528399253/GUPTA AGENCIES HUL DISTRIBUTOR/PUNB/gupta.agency@okpnb/maal bill,out,Stock for shop,hard
+69,NEFT DR-ICIC0000001-ICICI SECURITIES LTD-MARGIN-202274194229,out,Trading app,hard
+70,ATW-512345XXXXXX5109-S1ANPN02-PUNE,out,Cash withdrawal,easy
+71,UPI/CR/970265980146/ANITA RAWAT/PUNB/anita.r@okpnb/from mummy,in,Family money in,medium
+72,UPI/DR/693646540741/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus,out,Education,easy
+73,UPI/DR/817716083969/KAMLA DEVI/SBIN/kamla.d@oksbi/ghar bheja,out,Family support,medium
+74,UPI/DR/288474509112/MOHAN LAL/SBIN/mohan77@oksbi/kamre ka kiraya,out,Rent,hard
+75,ACH D- HDFC MUTUAL FUND-HDFCMF6917876SIP,out,Mutual fund / SIP,easy
+76,UPI/DR/417743590404/PAYTM MONEY LTD/YESB/paytmmoney.stocks@ybl/Add funds to trade,out,Trading app,hard
+77,UPI/CR/303699751159/Amazon Pay India/YESB/amazon.refund@apl/Refund,in,Refund / cashback,easy
+78,IMPS/P2A/489486465657/MOTHER/XX7781/monthly,out,Family support,hard
+79,UPI/DR/101622118246/HALDIRAMS/KKBK/q943780973@ybl/Payment,out,Food & dining,easy
+80,POS SETTLEMENT PINE LABS TID 40493120,in,Shop sales,medium
+81,UPI/DR/543799290686/INDANE GAS/SBIN/indane.booking@sbi/Cylinder,out,Bills & recharge,medium
+82,UPI/DR/947908782523/LENSKART SOLUTIONS/HDFC/lenskart@hdfcbank/Specs,out,Shopping,medium
+83,UPI/CR/672283723730/MANOJ JOSHI/BARB/manoj55@okbizaxis/kharcha,in,Family money in,hard
+84,UPI/DR/871370820987/APOLLO PHARMACY/HDFC/apollopharmacy@hdfcbank/Medicines,out,Health,easy
+85,ACH D- HDFC MUTUAL FUND-HDFCMF7456550SIP,out,Mutual fund / SIP,easy
+86,UPI/DR/665513076126/APOLLO PHARMACY/HDFC/apollopharmacy@hdfcbank/Medicines,out,Health,easy
+87,REV-UPI/487820854615/FLIPKART INTERNET/order cancelled,in,Refund / cashback,medium
+88,UPI/DR/305102781016/INDANE GAS/SBIN/indane.booking@sbi/Cylinder,out,Bills & recharge,medium
+89,UPI/DR/675123627000/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus,out,Education,easy
+90,BIL/ONL/726395383120/BESCOM/3824382945,out,Bills & recharge,easy
+91,UPI/DR/653957446922/BIG TREE ENTERTAINMENT/ICIC/bms@icici/Concert tickets,out,Entertainment,easy
+92,IMPS/P2A/914629453009/BLUESTONE RETAIL PVT LTD/Oct payout staff,in,Salary,medium
+93,UPI/DR/901413197469/Meesho/YESB/meesho.pay@ybl/Payment,out,Shopping,easy
+94,UPI/DR/610344782528/RELIANCE RETAIL JIOMART/SBIN/jiomart@sbi/Order,out,Groceries,medium
+95,PHONEPE MERCHANT SETTLEMENT 20621463 DT 19/11,in,Shop sales,easy
+96,ACH C- ACCENTURE SOLUTIONS PVT LTD-67910599,in,Salary,medium
+97,UPI/DR/351992569776/UDAAN B2B/ICIC/udaan@icici/Order,out,Stock for shop,medium
+98,UPI/DR/491781840355/SANJAY GUPTA/HDFC/sanjay.g@okhdfcbank/PG rent,out,Rent,medium
+99,UPI/DR/382300067407/RAJ ELECTRICALS/SBIN/q386811069@ybl/shop wiring repair,out,Shop upkeep,medium
+100,ACH D- TVS CREDIT SERVICES-729023654,out,Loan EMI,medium
+101,IMPS/P2A/782424609083/SELF/XX2290/to own account,out,Other,hard
+102,UPI/DR/900548521574/KREDITBEE/ICIC/kreditbee.repay@icici/Repayment,out,Loan EMI,hard
+103,UPI/DR/409406991401/ANGEL ONE LIMITED/ICIC/angelone.fund@icici/Add funds,out,Trading app,easy
+104,UPI/DR/952137811881/RAMESH NEGI/PUNB/rameshn@okpnb/for papa,out,Family support,medium
+105,UPI/DR/639384393042/TARGET POINT CLASSES/PUNB/q990730598@ybl/tuition fees,out,Education,hard
+106,UPI/DR/269431444992/NYKAA E RETAIL/HDFC/nykaa@hdfcbank/Order,out,Shopping,medium
+107,UPI/CR/687506322416/SURESH VERMA/SBIN/sureshv@oksbi/pocket money,in,Family money in,easy
+108,ACH D- TVS CREDIT SERVICES-577658534,out,Loan EMI,medium
+109,UPI/DR/646132942930/VALVE STEAM/ICIC/steam.pay@icici/Purchase,out,Entertainment,medium
+110,UPI/DR/265294348382/SHRI SIDDHIVINAYAK TRUST/SBIN/q339889047@ybl/donation,out,Other,medium
+111,UPI/DR/160942924558/VALVE STEAM/ICIC/steam.pay@icici/Purchase,out,Entertainment,medium
+112,NWD-512345XXXXXX6851-HDFC ATM-NOIDA,out,Cash withdrawal,easy
+113,UPI/DR/837689123293/VIJAY PAINTER/SBIN/vijay.p@oksbi/dukaan paint,out,Shop upkeep,hard
+114,UPI/DR/693612579765/SHYAM LAL/SBIN/shyam9@oksbi/majdoori,out,Staff wages,medium
+115,UPI/DR/701733509569/DR SHARMA CLINIC/SBIN/q640538004@ybl/consultation,out,Health,hard
+116,UPI/DR/462550127976/TIMEZONE ENTERTAINMENT/HDFC/timezone@hdfcbank/Games,out,Entertainment,medium
+117,UPI/DR/832818755684/TARGET POINT CLASSES/PUNB/q309936885@ybl/tuition fees,out,Education,hard
+118,UPI/DR/314870301599/ZERODHA BROKING (COIN)/HDFC/zerodha.coin@hdfcbank/MF SIP,out,Mutual fund / SIP,hard
+119,ACH D- BSE LTD-MF SIP-190882712,out,Mutual fund / SIP,medium
+120,UPI/CR/368472490620/ANITA RAWAT/PUNB/anita.r@okpnb/from mummy,in,Family money in,medium
+121,NEFT DR-ICIC0000001-ICICI SECURITIES LTD-MARGIN-294871151451,out,Trading app,hard
+122,UPI/DR/635379283905/NOBROKER TECHNOLOGIES/ICIC/nobroker.rent@icici/Rent payment,out,Rent,easy
+123,UPI/DR/593634758162/Vodafone Idea Ltd/YESB/vi.recharge@ybl/Recharge 349,out,Bills & recharge,medium
+124,NACH DR SBI MUTUAL FUND SIP 43091148,out,Mutual fund / SIP,easy
+125,NEFT CR-YESB0000001-RESILIENT INNOVATIONS (BHARATPE)-STLMT-503542490860,in,Shop sales,medium
+126,NACH DR HDFC BANK LTD LOAN EMI 27013866,out,Loan EMI,easy
+127,ATW-512345XXXXXX7705-S1ANPN02-PUNE,out,Cash withdrawal,easy
+128,UPI/DR/542334999106/AJIO RELIANCE RETAIL/ICIC/ajio@icici/Order,out,Shopping,easy
+129,BY TRANSFER-NEFT*ICIC0000104*INFOSYS LIMITED*SALARY*520541561029,in,Salary,easy
+130,NEFT CR-SBIN0001234-TATA CONSULTANCY SERVICES LTD-SAL NOV26-675921849143,in,Salary,easy
+131,UPI/DR/393890197430/CHAAYOS/UTIB/chaayos@axisbank/UPI,out,Food & dining,medium
+132,UPI/CR/927865144483/MANOJ JOSHI/BARB/manoj55@okbizaxis/kharcha,in,Family money in,hard
+133,UPI/DR/696865028191/RAJ ELECTRICALS/SBIN/q169753216@ybl/shop wiring repair,out,Shop upkeep,medium
+134,ACH D- GOOGLE YOUTUBE PREMIUM-50571967,out,Subscriptions,easy
+135,UPI/DR/899555883685/BALAJI GENERAL STORE/PUNB/q962617960@ybl/atta dal,out,Groceries,hard
+136,NEFT CR-YESB0000001-RESILIENT INNOVATIONS (BHARATPE)-STLMT-843305732538,in,Shop sales,medium
+137,UPI/DR/658841918680/IRCTC/SBIN/irctc.pay@sbi/Ticket booking,out,Travel,easy
+138,UPI/DR/244246881401/IRCTC/SBIN/irctc.pay@sbi/Ticket booking,out,Travel,easy
+139,UPI/DR/545346710125/Culver Max Entertainment/ICIC/sonyliv@icici/Autopay,out,Subscriptions,medium
+140,UPI/DR/858005136751/ANGEL ONE LIMITED/ICIC/angelone.fund@icici/Add funds,out,Trading app,easy
+141,UPI/DR/525704374776/VIJAY PAINTER/SBIN/vijay.p@oksbi/dukaan paint,out,Shop upkeep,hard
+142,NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 479890,out,Stock for shop,medium
+143,NACH DR HDFC BANK LTD LOAN EMI 96263210,out,Loan EMI,easy
+144,UPI/DR/641243909206/AJIO RELIANCE RETAIL/ICIC/ajio@icici/Order,out,Shopping,easy
+145,UPI/DR/704643383550/INDIAN OIL PETROL PUMP/SBIN/q367938510@ybl/Fuel,out,Travel,medium
+146,NEFT CR-SBIN0001234-TATA CONSULTANCY SERVICES LTD-SAL NOV26-261041332307,in,Salary,easy
+147,UPI/DR/990762550826/SHARMA JI/SBIN/q914233665@ybl/chai samosa,out,Food & dining,hard
+148,NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 175518,out,Stock for shop,medium
+149,UPI/DR/627300563092/ZERODHA BROKING (COIN)/HDFC/zerodha.coin@hdfcbank/MF SIP,out,Mutual fund / SIP,hard
+150,NEFT DR-SBIN0004567-UNIVERSITY FEE ACCOUNT-SEM FEE-591454206910,out,Education,medium
+151,UPI/DR/478173933928/APPLE MEDIA SERVICES/HDFC/apple.services@hdfcbank/Mandate execute,out,Subscriptions,medium
+152,UPI/DR/564474328873/SHYAM LAL/SBIN/shyam9@oksbi/majdoori,out,Staff wages,medium
+153,UPI/DR/353452143790/INDIAN OIL PETROL PUMP/SBIN/q133783761@ybl/Fuel,out,Travel,medium
+154,NEFT DR-SBIN0004567-UNIVERSITY FEE ACCOUNT-SEM FEE-925536969678,out,Education,medium
+155,UPI/CR/350109293950/Amazon Pay India/YESB/amazon.refund@apl/Refund,in,Refund / cashback,easy
+156,UPI/DR/294211518475/KREDITBEE/ICIC/kreditbee.repay@icici/Repayment,out,Loan EMI,hard
+157,ACH D- BAJAJ FINANCE LTD-402347368,out,Loan EMI,easy
+158,ACH D- BSE LTD-MF SIP-786627272,out,Mutual fund / SIP,medium
+159,UPI/DR/410590520800/RAMESH NEGI/PUNB/rameshn@okpnb/for papa,out,Family support,medium

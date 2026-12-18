@@ -1,0 +1,1375 @@
+{
+ "rules": {
+  "method": "rules",
+  "test": {
+   "accuracy": 0.775,
+   "macro_f1": 0.7285,
+   "n": 160,
+   "per_category": {
+    "Salary": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667,
+     "n": 8
+    },
+    "Family money in": {
+     "precision": 0.6,
+     "recall": 1.0,
+     "f1": 0.75,
+     "n": 6
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Refund / cashback": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Family support": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 6
+    },
+    "Bills & recharge": {
+     "precision": 0.714,
+     "recall": 1.0,
+     "f1": 0.833,
+     "n": 10
+    },
+    "Subscriptions": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Food & dining": {
+     "precision": 0.667,
+     "recall": 0.5,
+     "f1": 0.571,
+     "n": 8
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Travel": {
+     "precision": 0.75,
+     "recall": 0.6,
+     "f1": 0.667,
+     "n": 10
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857,
+     "n": 8
+    },
+    "Education": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Health": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Staff wages": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 4
+    },
+    "Shop upkeep": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 4
+    },
+    "Loan EMI": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 8
+    },
+    "Cash withdrawal": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 14
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.214,
+     "recall": 1.0,
+     "f1": 0.353,
+     "n": 6
+    }
+   }
+  },
+  "test_by_difficulty": {
+   "easy": 0.9231,
+   "hard": 0.7222,
+   "medium": 0.6944
+  },
+  "demo": {
+   "accuracy": 0.8585,
+   "macro_f1": 0.7092,
+   "n": 3448,
+   "per_category": {
+    "Salary": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 36
+    },
+    "Family money in": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 18
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 540
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 0.778,
+     "f1": 0.875,
+     "n": 54
+    },
+    "Family support": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 54
+    },
+    "Bills & recharge": {
+     "precision": 0.37,
+     "recall": 1.0,
+     "f1": 0.54,
+     "n": 108
+    },
+    "Subscriptions": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 52
+    },
+    "Food & dining": {
+     "precision": 0.986,
+     "recall": 0.924,
+     "f1": 0.954,
+     "n": 1426
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Travel": {
+     "precision": 1.0,
+     "recall": 0.625,
+     "f1": 0.769,
+     "n": 627
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 80
+    },
+    "Education": {
+     "precision": 0.167,
+     "recall": 1.0,
+     "f1": 0.286,
+     "n": 3
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.292,
+     "f1": 0.452,
+     "n": 72
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Staff wages": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 18
+    },
+    "Shop upkeep": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 10
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 32
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    }
+   }
+  },
+  "timing": null,
+  "mistakes": [
+   {
+    "line": "UPI/DR/893067561414/PAPPU YADAV/PUNB/pappu@okpnb/staff payment nov",
+    "truth": "Staff wages",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/814627954697/HALDIRAMS/KKBK/q474643578@ybl/Payment",
+    "truth": "Food & dining",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/796790941867/BALAJI GENERAL STORE/PUNB/q152861695@ybl/atta dal",
+    "truth": "Groceries",
+    "said": "Other"
+   },
+   {
+    "line": "FASTAG RECHARGE/183599693881/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/643884172096/JUSPAY NAMMA YATRI/AXIS/nammayatri@axisbank/Ride",
+    "truth": "Travel",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/419554913129/PAPPU YADAV/PUNB/pappu@okpnb/staff payment nov",
+    "truth": "Staff wages",
+    "said": "Other"
+   },
+   {
+    "line": "ACH C- ACCENTURE SOLUTIONS PVT LTD-41942560",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "FASTAG RECHARGE/538626759465/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/808953963690/LENSKART SOLUTIONS/HDFC/lenskart@hdfcbank/Specs",
+    "truth": "Shopping",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/567445799029/CHAAYOS/UTIB/chaayos@axisbank/UPI",
+    "truth": "Food & dining",
+    "said": "Other"
+   },
+   {
+    "line": "IMPS/P2A/607039637052/MOTHER/XX7781/monthly",
+    "truth": "Family support",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/646038709016/KAMLA DEVI/SBIN/kamla.d@oksbi/ghar bheja",
+    "truth": "Family support",
+    "said": "Other"
+   },
+   {
+    "line": "IMPS/P2A/811466421267/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "UPI/DR/111572098970/JUSPAY NAMMA YATRI/AXIS/nammayatri@axisbank/Ride",
+    "truth": "Travel",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/693646540741/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "UPI/DR/817716083969/KAMLA DEVI/SBIN/kamla.d@oksbi/ghar bheja",
+    "truth": "Family support",
+    "said": "Other"
+   },
+   {
+    "line": "IMPS/P2A/489486465657/MOTHER/XX7781/monthly",
+    "truth": "Family support",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/101622118246/HALDIRAMS/KKBK/q943780973@ybl/Payment",
+    "truth": "Food & dining",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/947908782523/LENSKART SOLUTIONS/HDFC/lenskart@hdfcbank/Specs",
+    "truth": "Shopping",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/675123627000/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "IMPS/P2A/914629453009/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "ACH C- ACCENTURE SOLUTIONS PVT LTD-67910599",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "UPI/DR/382300067407/RAJ ELECTRICALS/SBIN/q386811069@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/952137811881/RAMESH NEGI/PUNB/rameshn@okpnb/for papa",
+    "truth": "Family support",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/646132942930/VALVE STEAM/ICIC/steam.pay@icici/Purchase",
+    "truth": "Entertainment",
+    "said": "Food & dining"
+   },
+   {
+    "line": "UPI/DR/160942924558/VALVE STEAM/ICIC/steam.pay@icici/Purchase",
+    "truth": "Entertainment",
+    "said": "Food & dining"
+   },
+   {
+    "line": "UPI/DR/837689123293/VIJAY PAINTER/SBIN/vijay.p@oksbi/dukaan paint",
+    "truth": "Shop upkeep",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/693612579765/SHYAM LAL/SBIN/shyam9@oksbi/majdoori",
+    "truth": "Staff wages",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/393890197430/CHAAYOS/UTIB/chaayos@axisbank/UPI",
+    "truth": "Food & dining",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/696865028191/RAJ ELECTRICALS/SBIN/q169753216@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/899555883685/BALAJI GENERAL STORE/PUNB/q962617960@ybl/atta dal",
+    "truth": "Groceries",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/525704374776/VIJAY PAINTER/SBIN/vijay.p@oksbi/dukaan paint",
+    "truth": "Shop upkeep",
+    "said": "Other"
+   },
+   {
+    "line": "NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 479890",
+    "truth": "Stock for shop",
+    "said": "Travel"
+   },
+   {
+    "line": "NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 175518",
+    "truth": "Stock for shop",
+    "said": "Travel"
+   },
+   {
+    "line": "UPI/DR/564474328873/SHYAM LAL/SBIN/shyam9@oksbi/majdoori",
+    "truth": "Staff wages",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/410590520800/RAMESH NEGI/PUNB/rameshn@okpnb/for papa",
+    "truth": "Family support",
+    "said": "Other"
+   }
+  ]
+ },
+ "qwen": {
+  "method": "qwen",
+  "test": {
+   "accuracy": 0.6,
+   "macro_f1": 0.578,
+   "n": 160,
+   "per_category": {
+    "Salary": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5,
+     "n": 8
+    },
+    "Family money in": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Shop sales": {
+     "precision": 0.667,
+     "recall": 0.667,
+     "f1": 0.667,
+     "n": 6
+    },
+    "Refund / cashback": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 0.333,
+     "f1": 0.5,
+     "n": 6
+    },
+    "Family support": {
+     "precision": 0.3,
+     "recall": 1.0,
+     "f1": 0.462,
+     "n": 6
+    },
+    "Bills & recharge": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.667,
+     "n": 10
+    },
+    "Subscriptions": {
+     "precision": 0.333,
+     "recall": 0.333,
+     "f1": 0.333,
+     "n": 6
+    },
+    "Food & dining": {
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4,
+     "n": 8
+    },
+    "Groceries": {
+     "precision": 0.5,
+     "recall": 0.333,
+     "f1": 0.4,
+     "n": 6
+    },
+    "Travel": {
+     "precision": 0.667,
+     "recall": 0.4,
+     "f1": 0.5,
+     "n": 10
+    },
+    "Shopping": {
+     "precision": 0.6,
+     "recall": 0.75,
+     "f1": 0.667,
+     "n": 8
+    },
+    "Education": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Health": {
+     "precision": 0.667,
+     "recall": 0.667,
+     "f1": 0.667,
+     "n": 6
+    },
+    "Stock for shop": {
+     "precision": 0.5,
+     "recall": 0.667,
+     "f1": 0.571,
+     "n": 6
+    },
+    "Staff wages": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667,
+     "n": 4
+    },
+    "Shop upkeep": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 4
+    },
+    "Loan EMI": {
+     "precision": 0.6,
+     "recall": 0.75,
+     "f1": 0.667,
+     "n": 8
+    },
+    "Cash withdrawal": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.667,
+     "n": 4
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 0.286,
+     "f1": 0.444,
+     "n": 14
+    },
+    "Mutual fund / SIP": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.5,
+     "recall": 0.333,
+     "f1": 0.4,
+     "n": 6
+    }
+   }
+  },
+  "test_by_difficulty": {
+   "easy": 0.6923,
+   "hard": 0.6667,
+   "medium": 0.5
+  },
+  "demo": {
+   "accuracy": 0.6276,
+   "macro_f1": 0.4499,
+   "n": 3448,
+   "per_category": {
+    "Salary": {
+     "precision": 0.714,
+     "recall": 0.972,
+     "f1": 0.824,
+     "n": 36
+    },
+    "Family money in": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 18
+    },
+    "Shop sales": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 540
+    },
+    "Rent": {
+     "precision": 0.853,
+     "recall": 0.537,
+     "f1": 0.659,
+     "n": 54
+    },
+    "Family support": {
+     "precision": 0.167,
+     "recall": 0.333,
+     "f1": 0.222,
+     "n": 54
+    },
+    "Bills & recharge": {
+     "precision": 0.193,
+     "recall": 0.667,
+     "f1": 0.299,
+     "n": 108
+    },
+    "Subscriptions": {
+     "precision": 0.643,
+     "recall": 0.346,
+     "f1": 0.45,
+     "n": 52
+    },
+    "Food & dining": {
+     "precision": 0.946,
+     "recall": 0.966,
+     "f1": 0.956,
+     "n": 1426
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 0.468,
+     "f1": 0.637,
+     "n": 154
+    },
+    "Travel": {
+     "precision": 0.948,
+     "recall": 0.518,
+     "f1": 0.67,
+     "n": 627
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 80
+    },
+    "Education": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 3
+    },
+    "Entertainment": {
+     "precision": 0.425,
+     "recall": 0.236,
+     "f1": 0.304,
+     "n": 72
+    },
+    "Stock for shop": {
+     "precision": 0.85,
+     "recall": 0.623,
+     "f1": 0.719,
+     "n": 154
+    },
+    "Staff wages": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 18
+    },
+    "Shop upkeep": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 10
+    },
+    "Loan EMI": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    },
+    "Cash withdrawal": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 0.219,
+     "f1": 0.359,
+     "n": 32
+    },
+    "Mutual fund / SIP": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    }
+   }
+  },
+  "timing": null,
+  "model_share_test": 0.7875,
+  "model_share_demo": 0.705,
+  "mistakes": [
+   {
+    "line": "UPI/DR/474913866083/RELIANCE RETAIL JIOMART/SBIN/jiomart@sbi/Order",
+    "truth": "Groceries",
+    "said": "Stock for shop"
+   },
+   {
+    "line": "IMPS/P2A/598854285124/SELF/XX2290/to own account",
+    "truth": "Other",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/719915235141/RAISE SECURITIES PVT LTD/HDFC/dhan.fund@hdfcbank/Fund transfer",
+    "truth": "Trading app",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "UPI/DR/814627954697/HALDIRAMS/KKBK/q474643578@ybl/Payment",
+    "truth": "Food & dining",
+    "said": "Groceries"
+   },
+   {
+    "line": "UPI/DR/607621477478/Meesho/YESB/meesho.pay@ybl/Payment",
+    "truth": "Shopping",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/796790941867/BALAJI GENERAL STORE/PUNB/q152861695@ybl/atta dal",
+    "truth": "Groceries",
+    "said": "Other"
+   },
+   {
+    "line": "IMPS/P2A/502931711384/RAISE SECURITIES (DHAN)/withdrawal",
+    "truth": "Trading app",
+    "said": "Refund / cashback"
+   },
+   {
+    "line": "FASTAG RECHARGE/183599693881/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Cash withdrawal"
+   },
+   {
+    "line": "UPI/DR/887161651472/MOHAN LAL/SBIN/mohan77@oksbi/kamre ka kiraya",
+    "truth": "Rent",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/643960545222/RAISE SECURITIES PVT LTD/HDFC/dhan.fund@hdfcbank/Fund transfer",
+    "truth": "Trading app",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "UPI/DR/275857839884/NOBROKER TECHNOLOGIES/ICIC/nobroker.rent@icici/Rent payment",
+    "truth": "Rent",
+    "said": "Family support"
+   },
+   {
+    "line": "ACH C- ACCENTURE SOLUTIONS PVT LTD-41942560",
+    "truth": "Salary",
+    "said": "Shop sales"
+   },
+   {
+    "line": "ACH D- GOOGLE YOUTUBE PREMIUM-65935293",
+    "truth": "Subscriptions",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "FASTAG RECHARGE/538626759465/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Cash withdrawal"
+   },
+   {
+    "line": "LIC PREMIUM/701181931/POLICY 231551591",
+    "truth": "Other",
+    "said": "Loan EMI"
+   },
+   {
+    "line": "UPI/DR/422408096732/SHARMA JI/SBIN/q417587805@ybl/chai samosa",
+    "truth": "Food & dining",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/567445799029/CHAAYOS/UTIB/chaayos@axisbank/UPI",
+    "truth": "Food & dining",
+    "said": "Shopping"
+   },
+   {
+    "line": "NEFT CR-ICIC0000103-ANGEL ONE LIMITED-PAYOUT-696862558425",
+    "truth": "Trading app",
+    "said": "Salary"
+   },
+   {
+    "line": "UPI/DR/191517181373/5PAISA CAPITAL/YESB/5paisa@ybl/Pay-in",
+    "truth": "Trading app",
+    "said": "Family support"
+   },
+   {
+    "line": "NEFT CR-ICIC0000103-ANGEL ONE LIMITED-PAYOUT-111556434130",
+    "truth": "Trading app",
+    "said": "Salary"
+   },
+   {
+    "line": "IMPS/P2A/811466421267/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "LIC PREMIUM/340479038/POLICY 708518045",
+    "truth": "Other",
+    "said": "Loan EMI"
+   },
+   {
+    "line": "IMPS/P2A/428662721019/RAISE SECURITIES (DHAN)/withdrawal",
+    "truth": "Trading app",
+    "said": "Refund / cashback"
+   },
+   {
+    "line": "UPI/DR/468424930440/5PAISA CAPITAL/YESB/5paisa@ybl/Pay-in",
+    "truth": "Trading app",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/434929885117/APPLE MEDIA SERVICES/HDFC/apple.services@hdfcbank/Mandate execute",
+    "truth": "Subscriptions",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/693646540741/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "UPI/DR/288474509112/MOHAN LAL/SBIN/mohan77@oksbi/kamre ka kiraya",
+    "truth": "Rent",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/101622118246/HALDIRAMS/KKBK/q943780973@ybl/Payment",
+    "truth": "Food & dining",
+    "said": "Groceries"
+   },
+   {
+    "line": "UPI/DR/871370820987/APOLLO PHARMACY/HDFC/apollopharmacy@hdfcbank/Medicines",
+    "truth": "Health",
+    "said": "Stock for shop"
+   },
+   {
+    "line": "UPI/DR/665513076126/APOLLO PHARMACY/HDFC/apollopharmacy@hdfcbank/Medicines",
+    "truth": "Health",
+    "said": "Stock for shop"
+   },
+   {
+    "line": "UPI/DR/675123627000/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "IMPS/P2A/914629453009/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "UPI/DR/901413197469/Meesho/YESB/meesho.pay@ybl/Payment",
+    "truth": "Shopping",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/610344782528/RELIANCE RETAIL JIOMART/SBIN/jiomart@sbi/Order",
+    "truth": "Groceries",
+    "said": "Stock for shop"
+   },
+   {
+    "line": "ACH C- ACCENTURE SOLUTIONS PVT LTD-67910599",
+    "truth": "Salary",
+    "said": "Shop sales"
+   },
+   {
+    "line": "UPI/DR/382300067407/RAJ ELECTRICALS/SBIN/q386811069@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "ACH D- TVS CREDIT SERVICES-729023654",
+    "truth": "Loan EMI",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "IMPS/P2A/782424609083/SELF/XX2290/to own account",
+    "truth": "Other",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/409406991401/ANGEL ONE LIMITED/ICIC/angelone.fund@icici/Add funds",
+    "truth": "Trading app",
+    "said": "Mutual fund / SIP"
+   },
+   {
+    "line": "ACH D- TVS CREDIT SERVICES-577658534",
+    "truth": "Loan EMI",
+    "said": "Bills & recharge"
+   }
+  ]
+ },
+ "hybrid-qwen": {
+  "method": "hybrid-qwen",
+  "test": {
+   "accuracy": 0.825,
+   "macro_f1": 0.7833,
+   "n": 160,
+   "per_category": {
+    "Salary": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667,
+     "n": 8
+    },
+    "Family money in": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Shop sales": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Refund / cashback": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Rent": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Family support": {
+     "precision": 0.6,
+     "recall": 1.0,
+     "f1": 0.75,
+     "n": 6
+    },
+    "Bills & recharge": {
+     "precision": 0.714,
+     "recall": 1.0,
+     "f1": 0.833,
+     "n": 10
+    },
+    "Subscriptions": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.857,
+     "n": 6
+    },
+    "Food & dining": {
+     "precision": 0.667,
+     "recall": 0.5,
+     "f1": 0.571,
+     "n": 8
+    },
+    "Groceries": {
+     "precision": 0.667,
+     "recall": 0.667,
+     "f1": 0.667,
+     "n": 6
+    },
+    "Travel": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8,
+     "n": 10
+    },
+    "Shopping": {
+     "precision": 0.667,
+     "recall": 1.0,
+     "f1": 0.8,
+     "n": 8
+    },
+    "Education": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Entertainment": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Health": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 6
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 0.667,
+     "f1": 0.8,
+     "n": 6
+    },
+    "Staff wages": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667,
+     "n": 4
+    },
+    "Shop upkeep": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 4
+    },
+    "Loan EMI": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 8
+    },
+    "Cash withdrawal": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 4
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 14
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.5,
+     "recall": 0.333,
+     "f1": 0.4,
+     "n": 6
+    }
+   }
+  },
+  "test_by_difficulty": {
+   "easy": 0.9231,
+   "hard": 0.8333,
+   "medium": 0.75
+  },
+  "demo": {
+   "accuracy": 0.8883,
+   "macro_f1": 0.7453,
+   "n": 3448,
+   "per_category": {
+    "Salary": {
+     "precision": 0.8,
+     "recall": 1.0,
+     "f1": 0.889,
+     "n": 36
+    },
+    "Family money in": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 18
+    },
+    "Shop sales": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 540
+    },
+    "Rent": {
+     "precision": 0.906,
+     "recall": 0.889,
+     "f1": 0.897,
+     "n": 54
+    },
+    "Family support": {
+     "precision": 0.419,
+     "recall": 0.333,
+     "f1": 0.371,
+     "n": 54
+    },
+    "Bills & recharge": {
+     "precision": 0.369,
+     "recall": 1.0,
+     "f1": 0.539,
+     "n": 108
+    },
+    "Subscriptions": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 52
+    },
+    "Food & dining": {
+     "precision": 0.986,
+     "recall": 0.966,
+     "f1": 0.976,
+     "n": 1426
+    },
+    "Groceries": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Travel": {
+     "precision": 1.0,
+     "recall": 0.63,
+     "f1": 0.773,
+     "n": 627
+    },
+    "Shopping": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 80
+    },
+    "Education": {
+     "precision": 0.167,
+     "recall": 1.0,
+     "f1": 0.286,
+     "n": 3
+    },
+    "Entertainment": {
+     "precision": 0.974,
+     "recall": 0.528,
+     "f1": 0.685,
+     "n": 72
+    },
+    "Stock for shop": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 154
+    },
+    "Staff wages": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 18
+    },
+    "Shop upkeep": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 10
+    },
+    "Cash withdrawal": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    },
+    "Trading app": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 32
+    },
+    "Mutual fund / SIP": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n": 10
+    },
+    "Other": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n": 0
+    }
+   }
+  },
+  "timing": null,
+  "model_share_test": 0.1875,
+  "model_share_demo": 0.0641,
+  "mistakes": [
+   {
+    "line": "IMPS/P2A/598854285124/SELF/XX2290/to own account",
+    "truth": "Other",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/814627954697/HALDIRAMS/KKBK/q474643578@ybl/Payment",
+    "truth": "Food & dining",
+    "said": "Groceries"
+   },
+   {
+    "line": "UPI/DR/796790941867/BALAJI GENERAL STORE/PUNB/q152861695@ybl/atta dal",
+    "truth": "Groceries",
+    "said": "Other"
+   },
+   {
+    "line": "FASTAG RECHARGE/183599693881/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "ACH C- ACCENTURE SOLUTIONS PVT LTD-41942560",
+    "truth": "Salary",
+    "said": "Shop sales"
+   },
+   {
+    "line": "FASTAG RECHARGE/538626759465/NHAI/ICICI FASTAG",
+    "truth": "Travel",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "LIC PREMIUM/701181931/POLICY 231551591",
+    "truth": "Other",
+    "said": "Loan EMI"
+   },
+   {
+    "line": "UPI/DR/567445799029/CHAAYOS/UTIB/chaayos@axisbank/UPI",
+    "truth": "Food & dining",
+    "said": "Shopping"
+   },
+   {
+    "line": "IMPS/P2A/811466421267/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "LIC PREMIUM/340479038/POLICY 708518045",
+    "truth": "Other",
+    "said": "Loan EMI"
+   },
+   {
+    "line": "UPI/DR/693646540741/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "UPI/DR/101622118246/HALDIRAMS/KKBK/q943780973@ybl/Payment",
+    "truth": "Food & dining",
+    "said": "Groceries"
+   },
+   {
+    "line": "UPI/DR/675123627000/UNACADEMY SORTING HAT/ICIC/unacademy@icici/Subscription plus",
+    "truth": "Education",
+    "said": "Subscriptions"
+   },
+   {
+    "line": "IMPS/P2A/914629453009/BLUESTONE RETAIL PVT LTD/Oct payout staff",
+    "truth": "Salary",
+    "said": "Family money in"
+   },
+   {
+    "line": "ACH C- ACCENTURE SOLUTIONS PVT LTD-67910599",
+    "truth": "Salary",
+    "said": "Shop sales"
+   },
+   {
+    "line": "UPI/DR/382300067407/RAJ ELECTRICALS/SBIN/q386811069@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "IMPS/P2A/782424609083/SELF/XX2290/to own account",
+    "truth": "Other",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/646132942930/VALVE STEAM/ICIC/steam.pay@icici/Purchase",
+    "truth": "Entertainment",
+    "said": "Food & dining"
+   },
+   {
+    "line": "UPI/DR/160942924558/VALVE STEAM/ICIC/steam.pay@icici/Purchase",
+    "truth": "Entertainment",
+    "said": "Food & dining"
+   },
+   {
+    "line": "UPI/DR/837689123293/VIJAY PAINTER/SBIN/vijay.p@oksbi/dukaan paint",
+    "truth": "Shop upkeep",
+    "said": "Shopping"
+   },
+   {
+    "line": "UPI/DR/693612579765/SHYAM LAL/SBIN/shyam9@oksbi/majdoori",
+    "truth": "Staff wages",
+    "said": "Family support"
+   },
+   {
+    "line": "UPI/DR/393890197430/CHAAYOS/UTIB/chaayos@axisbank/UPI",
+    "truth": "Food & dining",
+    "said": "Shopping"
+   },
+   {
+    "line": "UPI/DR/696865028191/RAJ ELECTRICALS/SBIN/q169753216@ybl/shop wiring repair",
+    "truth": "Shop upkeep",
+    "said": "Bills & recharge"
+   },
+   {
+    "line": "UPI/DR/899555883685/BALAJI GENERAL STORE/PUNB/q962617960@ybl/atta dal",
+    "truth": "Groceries",
+    "said": "Other"
+   },
+   {
+    "line": "UPI/DR/525704374776/VIJAY PAINTER/SBIN/vijay.p@oksbi/dukaan paint",
+    "truth": "Shop upkeep",
+    "said": "Shopping"
+   },
+   {
+    "line": "NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 479890",
+    "truth": "Stock for shop",
+    "said": "Travel"
+   },
+   {
+    "line": "NEFT DR-HDFC0001111-METRO CASH AND CARRY-INV 175518",
+    "truth": "Stock for shop",
+    "said": "Travel"
+   },
+   {
+    "line": "UPI/DR/564474328873/SHYAM LAL/SBIN/shyam9@oksbi/majdoori",
+    "truth": "Staff wages",
+    "said": "Family support"
+   }
+  ]
+ }
+}

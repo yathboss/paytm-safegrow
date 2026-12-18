@@ -8,6 +8,8 @@ import { api, inr, inrShort } from "../lib";
 export default function JudgesModal({ personaKey, settings, data, options, onClose }) {
   const [bt, setBt] = useState(null);
   const [err, setErr] = useState(null);
+  const [ai, setAi] = useState(null);
+  useEffect(() => { api.ai(personaKey).then(setAi).catch(() => setAi(null)); }, [personaKey]);
   useEffect(() => {
     api.backtest(personaKey, settings).then(setBt).catch((e) => setErr(e.message));
   }, [personaKey, settings]);
@@ -102,14 +104,76 @@ export default function JudgesModal({ personaKey, settings, data, options, onClo
           </ul>
         )}
 
+        <AiReader ai={ai} />
+
         <h3 className="mt-7 text-[16px] font-bold">Honest limits</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-[14px] leading-relaxed text-ink/80">
           <li>Bank transactions are simulated by the same team that built the model, so the backtest is likely optimistic. The pilot re-runs it on real, consented Account Aggregator data.</li>
           <li>Real life has job losses and medical bills the simulation doesn't contain.</li>
+          <li>The 160 test bank lines were written by us, in formats and with merchants the demo data doesn't use. Real statements will be messier; the pilot measures accuracy on consented real lines.</li>
           <li>One example fund stands in for each category; other funds in the category will differ.</li>
           <li>SafeGrow suggests a category and an amount from the user's cash flow, not a specific scheme. Legal review of the SEBI Investment Adviser boundary is needed before launch.</li>
         </ul>
       </motion.div>
     </motion.div>
+  );
+}
+
+const METHOD_NAME = {
+  rules: "Hand-written rules only",
+  qwen: "Small AI model alone",
+  gemini: "Gemini alone",
+  "hybrid-qwen": "Rules first, small AI model for the rest",
+  "hybrid-gemini": "Rules first, Gemini for the rest",
+};
+const pc = (x) => (x == null ? "–" : `${(x * 100).toFixed(1)}%`);
+
+/** 4. How the bank lines were read: the measured accuracy of each method, and a sample for this person. */
+function AiReader({ ai }) {
+  if (!ai) return null;
+  const rows = Object.values(ai.results ?? {});
+  return (
+    <>
+      <h3 className="mt-7 text-[16px] font-bold">4. How the AI reads bank statements</h3>
+      <p className="mt-1 text-[14px] leading-relaxed text-ink/80">
+        Bank lines look like <code className="rounded bg-canvas px-1 text-[12.5px]">UPI/DR/4128…/NEXTBILLION TECHNOLOGY/…/Add money to stocks</code>.
+        Each line is sorted into one of 23 categories; trading-app and SIP lines drive the Calm Twin. Rules handle the lines they recognise; a small
+        AI model (Qwen 2.5, 3B, runs on a laptop) handles the rest, and its answer is rejected if it contradicts the money's direction.
+        We scored every method on 160 held-out lines it had never seen.
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-left text-[13px]">
+          <thead className="text-mute">
+            <tr><th className="py-1.5 pr-3 font-semibold">Method</th><th className="pr-3 font-semibold">Correct</th><th className="pr-3 font-semibold">Macro-F1</th><th className="pr-3 font-semibold">Hard lines</th><th className="font-semibold">Demo data</th></tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {rows.map((r) => (
+              <tr key={r.method} className={r.method === ai.method ? "bg-grow-soft/60 font-semibold" : ""}>
+                <td className="py-1.5 pr-3">{METHOD_NAME[r.method] ?? r.method}{r.method === ai.method && <span className="ml-1 text-grow">· used</span>}</td>
+                <td className="pr-3">{pc(r.test?.accuracy)}</td>
+                <td className="pr-3">{r.test?.macro_f1?.toFixed(2) ?? "–"}</td>
+                <td className="pr-3">{pc(r.test_by_difficulty?.hard)}</td>
+                <td>{pc(r.demo?.accuracy)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-[13px] leading-relaxed text-ink/75">
+        The small model alone is worse than plain rules; it only helps on lines the rules can't place. For this person, {ai.lines} bank lines were read
+        and {pc(ai.agreement)} match the true labels.
+      </p>
+      {ai.sample?.length > 0 && (
+        <ul className="mt-2 space-y-1 rounded-2xl bg-canvas p-3 text-[12px]">
+          {ai.sample.slice(0, 6).map((x, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <span className={x.correct ? "text-grow" : "text-rose-600"}>{x.correct ? "✓" : "✗"}</span>
+              <span className="min-w-0 flex-1 truncate font-mono text-ink/70" title={x.line}>{x.line}</span>
+              <span className="shrink-0 font-semibold">{x.category}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }

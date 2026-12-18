@@ -3,9 +3,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { BookOpen, ChevronDown } from "lucide-react";
 
 export const STEPS = [
-  ["Pick a person", "Riya, Arjun or Sunita, below. Each has different money habits, so the plan changes."],
+  ["Pick a person", "Riya, Arjun, Sunita or Rohan, below. Each has different money habits, so the plan changes. Rohan trades F&O: start with him for the Calm Twin."],
   ["Tap “Check my money”", "On the phone, then “Yes, allow” to let SafeGrow read the (simulated) bank history."],
   ["Read your money plan", "Three pockets: emergency money that stays, spare money that can grow, and a monthly amount to invest."],
+  ["Meet your Calm Twin", "On the plan, tap “Meet your Calm Twin”: the same person who never traded, never paused the SIP and kept emergency money. Move the trading-app slider to see the gap change."],
   ["Grow the spare money", "Tap “Grow my spare money”, pick an amount, and see what it could earn and what happened in the past."],
   ["Try monthly investing", "Tap “See where to invest”, answer 2 quick questions, then open any option to see its real past ups and downs."],
   ["Change the assumptions", "Move the sliders below. Every number on the phone updates straight away."],

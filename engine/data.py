@@ -45,7 +45,20 @@ PERSONAS = {
         "Daily UPI collections on her Soundbox; buys stock twice a week; big festival season.",
         1_60_000, "business",
     ),
+    "trader": Persona(
+        "trader", "Rohan", "24, sales job, trades F&O", "Pune",
+        "Started a ₹5,000 SIP, stopped it when the market fell in March 2026, "
+        "and moves money to a trading app to 'win it back'.",
+        60_000,
+    ),
 }
+
+# Rohan's SIP: ₹5,000 on the 7th. He stopped it after the Jan–Mar 2026 market fall
+# (a real 15% fall in the Nifty 50 fund's NAV) and restarted only once prices had recovered.
+TRADER_SIP = 5_000
+TRADER_SIP_STOP = date(2026, 3, 1)      # no instalments from March ...
+TRADER_SIP_RESTART = date(2026, 11, 1)  # ... until November 2026
+TRADER_TRADING_FROM = date(2025, 9, 1)
 
 
 def _festival_factor(d: date, before: int = 25, after: int = 3) -> float:
@@ -128,8 +141,45 @@ def _rows_shop(d: date, rng: np.random.Generator) -> list[tuple]:
     return rows
 
 
-_GENERATORS = {"student": _rows_student, "salaried": _rows_salaried, "shop": _rows_shop}
-_SEEDS = {"student": 11, "salaried": 22, "shop": 33}
+def _rows_trader(d: date, rng: np.random.Generator) -> list[tuple]:
+    rows = []
+    if d.day == 1:
+        rows.append(("Salary credit", "Salary", 52_000))
+    if d.day == 3:
+        rows.append(("Rent to landlord", "Rent", -14_000))
+    if d.day == 5:
+        rows.append(("Money to Maa", "Family transfer", -5_000))
+    if d.day == 7 and not (TRADER_SIP_STOP <= d < TRADER_SIP_RESTART):
+        rows.append(("SIP instalment", "Mutual fund / SIP", -TRADER_SIP))
+    if d.day == 10:
+        rows.append(("Electricity bill", "Bills & recharge", -float(rng.integers(600, 1_500))))
+    if d.day == 14:
+        rows.append(("Jio postpaid", "Bills & recharge", -399))
+    if d.day == 20:
+        rows.append(("OTT subscriptions", "Subscriptions", -199))
+    if d.weekday() == 5:
+        rows.append(("Groceries", "Groceries", -float(rng.integers(800, 1_800))))
+    for _ in range(rng.poisson(0.7)):
+        rows.append(("Food delivery", "Food", -float(rng.integers(200, 550))))
+    if d.weekday() < 5 and rng.random() < 0.6:
+        rows.append(("Metro / cab", "Travel", -float(rng.integers(40, 220))))
+    if rng.random() < 0.04:
+        rows.append(("Shopping", "Shopping", -float(rng.integers(700, 3_000))))
+    if rng.random() < 0.04:
+        rows.append(("Weekend outing", "Entertainment", -float(rng.integers(400, 1_500))))
+    if d >= TRADER_TRADING_FROM:
+        chasing = d >= TRADER_SIP_STOP     # after the fall he trades more to "win it back"
+        if rng.random() < (0.05 if chasing else 0.04):
+            amt = float(rng.integers(8, 23 if chasing else 19)) * 500
+            rows.append(("To trading account", "Trading app", -amt))
+        if rng.random() < 0.025:
+            rows.append(("From trading account", "Trading app", float(rng.integers(4, 15)) * 500))
+    return rows
+
+
+_GENERATORS = {"student": _rows_student, "salaried": _rows_salaried, "shop": _rows_shop,
+               "trader": _rows_trader}
+_SEEDS = {"student": 11, "salaried": 22, "shop": 33, "trader": 44}
 
 
 def generate_transactions(key: str, days: int = HISTORY_DAYS, end: date = END_DATE) -> pd.DataFrame:

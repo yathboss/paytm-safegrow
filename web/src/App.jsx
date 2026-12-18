@@ -12,7 +12,9 @@ import Plan from "./screens/Plan";
 import Spare from "./screens/Spare";
 import { OptionDetail, Options, RiskCheck } from "./screens/Invest";
 import Done from "./screens/Done";
+import Twin from "./screens/Twin";
 
+const DEFAULT_TRADING_VALUE = 20000; // only counts when trading was seen in the bank lines
 const FRESH = { stack: [{ name: "home" }], consented: false, risk: null, portfolio: { spare: 0, sip: null } };
 
 export default function App() {
@@ -27,6 +29,8 @@ export default function App() {
   const [consentOpen, setConsentOpen] = useState(false);
   const [sipAmount, setSipAmount] = useState(1000);
   const [judges, setJudges] = useState(false);
+  const [twin, setTwin] = useState(null);
+  const [tradingValue, setTradingValue] = useState(null); // what's left in the trading app, typed by the user
   const scrollRef = useRef(null);
 
   const { stack, consented, risk, portfolio } = journey;
@@ -44,7 +48,7 @@ export default function App() {
   }, [retry]);
 
   // switching person starts the journey again
-  useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); }, [personaKey]);
+  useEffect(() => { setJourney(FRESH); setConsentOpen(false); setData(null); setTwin(null); setTradingValue(null); }, [personaKey]);
 
   // the plan follows the person and the assumptions
   useEffect(() => {
@@ -57,6 +61,17 @@ export default function App() {
     return () => { alive = false; clearTimeout(t); };
   }, [personaKey, settings, retry]);
 
+  // the Calm Twin follows the same inputs, plus the trading-account value
+  useEffect(() => {
+    let alive = true;
+    const t = setTimeout(() => {
+      api.twin(personaKey, settings, tradingValue ?? DEFAULT_TRADING_VALUE)
+        .then((d) => alive && setTwin(d))
+        .catch(() => alive && setTwin(null)); // the plan still works without it
+    }, 250);
+    return () => { alive = false; clearTimeout(t); };
+  }, [personaKey, settings, tradingValue, retry]);
+
   useEffect(() => { if (data) setSipAmount(data.sip.monthly_sip || 1000); }, [data?.persona.key, data?.sip.monthly_sip]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [stack.length, screen.name]);
@@ -66,7 +81,7 @@ export default function App() {
   const toPlan = () => patch({ stack: [{ name: "home" }, { name: "plan" }] });
   const toHome = () => patch({ stack: [{ name: "home" }] });
 
-  const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount };
+  const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount, twin };
   const render = () => {
     switch (screen.name) {
       case "home": return <Home {...ctx} onStart={openPlan} />;
@@ -82,6 +97,8 @@ export default function App() {
         patch({ portfolio: { ...portfolio, sip: { key, monthly: sipAmount } } });
         go("done", { kind: "sip", key, amount: sipAmount });
       }} />;
+      case "twin": return <Twin {...ctx} tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}
+        onCatchUp={() => go(risk ? "options" : "risk")} />;
       case "done": return <Done {...ctx} params={screen.params} onPlan={toPlan} onHome={toHome} />;
       default: return null;
     }

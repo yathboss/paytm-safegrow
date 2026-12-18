@@ -22,6 +22,17 @@ export const api = {
   plan: (persona, s) => post("/api/plan", { persona, ...s }),
   backtest: (persona, s) => post("/api/backtest", { persona, ...s }),
   options: (sip_monthly, lumpsum) => post("/api/options", { sip_monthly, lumpsum }),
+  twin: (persona, s, trading_value) => post("/api/twin", { persona, ...s, trading_value }),
+  ai: (persona) => fetch(`/api/ai/${persona}`).then((r) => { if (!r.ok) throw new Error(`/api/ai failed (${r.status})`); return r.json(); }),
+};
+
+/** "2026-03" -> "Mar 2026"; a list of months -> "Mar–Oct 2026" when they run in a row. */
+export const ym = (s) => new Date(`${s}-01T00:00:00`).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+export const monthSpan = (list) => {
+  if (!list?.length) return "";
+  if (list.length === 1) return ym(list[0]);
+  const [a, b] = [ym(list[0]), ym(list[list.length - 1])];
+  return a.slice(-4) === b.slice(-4) ? `${a.slice(0, -5)}–${b}` : `${a} – ${b}`;
 };
 
 export const pct = (x, digits = 1) => {

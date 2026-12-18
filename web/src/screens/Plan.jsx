@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Check, CircleHelp, Eye, Landmark, Receipt, ShieldCheck, Sprout, TrendingUp, TriangleAlert } from "lucide-react";
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Accordion, Card, Chip, TopBar, useCountUp } from "../components/ui";
+import { Accordion, Card, Chip, TopBar, TwinAvatar, useCountUp } from "../components/ui";
 import { inr, inrShort, monthsTxt, SIP_REASON } from "../lib";
 
 const TONES = {
@@ -129,7 +129,7 @@ export function PlanQuestions({ data }) {
   );
 }
 
-export default function Plan({ data, settings, portfolio, options, go, back, risk }) {
+export default function Plan({ data, settings, portfolio, options, go, back, risk, twin }) {
   const p = data.plan;
   const s = data.sip;
   const biz = data.persona.mode === "business";
@@ -160,6 +160,8 @@ export default function Plan({ data, settings, portfolio, options, go, back, ris
         </div>
       </div>
 
+      <TwinBanner twin={twin} personaKey={data.persona.key} onOpen={() => go("twin")} />
+
       <Pocket n={1} Icon={ShieldCheck} tone="navy" title="Emergency money" amount={inr(keep)}
         desc={biz ? "Stays in your bank so the shop runs even in a slow month." : `Stays in your bank. Covers about ${monthsTxt(data.assumptions.months_cover)} of spending, plus money you use day to day.`}
         extra={<p className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-navy"><Check size={14} strokeWidth={3} /> Never touched by SafeGrow</p>} />
@@ -184,5 +186,25 @@ export default function Plan({ data, settings, portfolio, options, go, back, ris
         <PlanQuestions data={data} />
       </Card>
     </div>
+  );
+}
+
+/** Teaser for the Calm Twin: the gap if there is one, a pat on the back if not. */
+function TwinBanner({ twin, personaKey, onOpen }) {
+  if (!twin) return null;
+  const behind = twin.gap >= 500;
+  return (
+    <motion.button onClick={onOpen} whileTap={{ scale: 0.98 }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+      className={`mx-4 mt-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-3xl p-4 text-left ring-1 ${behind ? "bg-gradient-to-r from-rose-50 to-amber-50 ring-rose-100" : "bg-grow-soft ring-emerald-100"}`}>
+      <TwinAvatar personaKey={personaKey} size={46} />
+      <div className="min-w-0 flex-1">
+        <p className="text-[12px] font-bold uppercase tracking-wide text-mute">Meet your Calm Twin</p>
+        <p className="text-[15px] font-bold leading-snug text-navy">
+          {behind ? <>It has <span className="text-rose-600">{inr(twin.gap)}</span> more than you</> : "You're level with your twin 🤝"}
+        </p>
+        <p className="text-[12.5px] text-mute">{behind ? "Same salary, same spending. See what it did differently." : "No trading, no paused SIP. Nice."}</p>
+      </div>
+      <ArrowRight size={18} className="shrink-0 text-navy" />
+    </motion.button>
   );
 }
