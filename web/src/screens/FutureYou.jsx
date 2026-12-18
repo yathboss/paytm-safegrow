@@ -55,7 +55,7 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
   const [stepUp, setStepUp] = useState(0);
   const [todayMoney, setTodayMoney] = useState(false);
   const [advanced, setAdvanced] = useState(false);
-  const [t, setT] = useState(0);                      // where on the time track the user is pointing
+  const [tRaw, setT] = useState(0);                   // where on the time track the user is pointing
   const [playing, setPlaying] = useState(false);
 
   // what the person keeps of trading money, from their own history (default 10% if we can't tell)
@@ -83,13 +83,15 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
   const quality = spread > 1000
     ? clamp((2 * (end.mine - end.current)) / spread - 1)
     : clamp((end.mine / Math.max(end.current, 1)) * 4 - 3);   // already on good habits: stay happy unless they cut back
+  // always inside [0, years]: animation frames can land a hair before the start time
+  const t = Math.max(0, Math.min(years, Number.isFinite(tRaw) ? tRaw : 0));
   const progress = years ? t / years : 0;
   const mood = progress * quality;
   const faceSize = (desk ? 78 : 64) + progress * (desk ? 52 : 36);
 
   // pointing at the future: interpolate the numbers along the track
   const lerp = (k) => {
-    const i = Math.min(Math.floor(t), years - 1), f = t - i;
+    const i = Math.max(0, Math.min(Math.floor(t), years - 1)), f = t - i;
     return rows[i][k] + (rows[Math.min(i + 1, years)][k] - rows[i][k]) * f;
   };
   const mineNow = lerp("mine"), curNow = lerp("current");
@@ -100,7 +102,7 @@ function Inner({ data, twin, future, back, onStart, settings, desk }) {
     if (!playing) return;
     const start = performance.now(), from = t >= years ? 0 : t;
     const step = (ts) => {
-      const nt = Math.min(years, from + ((ts - start) / 3200) * years);
+      const nt = Math.max(from, Math.min(years, from + ((ts - start) / 3200) * years));
       setT(nt);
       if (nt < years) raf.current = requestAnimationFrame(step);
       else setPlaying(false);
