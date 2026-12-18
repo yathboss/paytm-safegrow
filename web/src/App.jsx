@@ -14,6 +14,7 @@ import { OptionDetail, Options, RiskCheck } from "./screens/Invest";
 import Done from "./screens/Done";
 import Twin from "./screens/Twin";
 import ShareSheet from "./components/ShareSheet";
+import DesktopApp from "./desktop/DesktopApp";
 
 const DEFAULT_TRADING_VALUE = 20000; // only counts when trading was seen in the bank lines
 const FRESH = { stack: [{ name: "home" }], consented: false, risk: null, portfolio: { spare: 0, sip: null } };
@@ -34,6 +35,8 @@ export default function App() {
   const [shareOpen, setShareOpen] = useState(false);
   const [tradingValue, setTradingValue] = useState(null); // what's left in the trading app, typed by the user
   const scrollRef = useRef(null);
+  const wide = useWide();
+  const [view, setView] = useState("desktop"); // on a laptop: the full website, or the phone mock-up
 
   const { stack, consented, risk, portfolio } = journey;
   const screen = stack[stack.length - 1];
@@ -106,11 +109,27 @@ export default function App() {
     }
   };
 
+  if (wide && view === "desktop") {
+    return (
+      <>
+        <DesktopApp personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} settings={settings} setSettings={setSettings}
+          data={data} twin={twin} options={options} error={error} onRetry={() => setRetry((r) => r + 1)}
+          screen={screen} consented={consented} setConsented={() => patch({ consented: true })} risk={risk} portfolio={portfolio}
+          go={go} replace={replace} setStack={(names) => patch({ stack: names.map((name) => ({ name })) })}
+          tradingValue={tradingValue ?? DEFAULT_TRADING_VALUE} setTradingValue={setTradingValue}
+          renderFlow={render} onJudges={() => setJudges(true)} onPhone={() => setView("phone")} />
+        <AnimatePresence>
+          {judges && data && <JudgesModal personaKey={personaKey} settings={settings} data={data} options={options} onClose={() => setJudges(false)} />}
+        </AnimatePresence>
+      </>
+    );
+  }
+
   return (
     <div className="min-h-dvh bg-[radial-gradient(1200px_600px_at_0%_0%,#dff3fd_0%,transparent_60%),radial-gradient(900px_600px_at_100%_100%,#e3f6ea_0%,transparent_55%)] lg:flex lg:items-center lg:justify-center lg:gap-16 lg:px-10 lg:py-8">
       <div className="hidden lg:block">
         <DemoPanel personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey}
-          settings={settings} setSettings={setSettings} onJudges={() => setJudges(true)} />
+          settings={settings} setSettings={setSettings} onJudges={() => setJudges(true)} onDesktop={() => setView("desktop")} />
       </div>
 
       <PhoneFrame scrollRef={scrollRef} overlay={<>
@@ -148,4 +167,17 @@ export default function App() {
       </AnimatePresence>
     </div>
   );
+}
+
+/** True on laptop-sized screens, where the full website layout fits. */
+function useWide() {
+  const q = "(min-width: 1180px)";
+  const [wide, setWide] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return wide;
 }

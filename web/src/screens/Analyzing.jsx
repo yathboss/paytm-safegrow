@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Check, Sprout } from "lucide-react";
+import { Check } from "lucide-react";
+import AiOrb from "../components/AiOrb";
 import { inr } from "../lib";
 
 const STEP_MS = 650;
@@ -31,16 +32,9 @@ export default function Analyzing({ data, onDone }) {
   return (
     <div className="flex min-h-full flex-col items-center px-6 pt-14">
       <div className="relative grid size-32 place-items-center">
-        {[0, 1].map((i) => (
-          <motion.span key={i} className="absolute inset-0 rounded-full bg-grow/20"
-            animate={{ scale: [0.7, 1.25], opacity: [0.7, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8, delay: i * 0.9, ease: "easeOut" }} />
-        ))}
-        <span className="relative grid size-20 place-items-center rounded-full bg-gradient-to-br from-grow to-emerald-400 text-white shadow-lg">
-          <Sprout size={38} />
-        </span>
+        <AiOrb size={104} mood={done < steps.length ? "thinking" : "happy"} />
       </div>
-      <h2 className="mt-6 text-[21px] font-bold text-navy">Making your money plan…</h2>
+      <h2 className="mt-6 text-[21px] font-bold text-navy">{done < steps.length ? "Grow is making your plan…" : "Your plan is ready!"}</h2>
       <div className="mt-2 h-1.5 w-48 overflow-hidden rounded-full bg-slate-200">
         <motion.div className="h-full rounded-full bg-grow" animate={{ width: `${(done / steps.length) * 100}%` }} />
       </div>

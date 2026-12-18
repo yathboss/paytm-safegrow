@@ -1,9 +1,9 @@
-import { FlaskConical, RotateCcw, Sprout } from "lucide-react";
+import { FlaskConical, Monitor, RotateCcw, Sprout } from "lucide-react";
 import { Avatar, Range } from "./ui";
 import Instructions from "./Instructions";
 import { DEFAULT_SETTINGS, monthsTxt } from "../lib";
 
-const SLIDERS = [
+export const SLIDERS = [
   ["months_cover", "Emergency money to keep", 1, 6, 0.5, (v) => `${monthsTxt(v)} of spending`, 1],
   ["inflation", "Prices rise per year", 2, 8, 0.25, (v) => `${v.toFixed(2)}%`, 100],
   ["savings_rate", "Savings account interest", 2, 4, 0.1, (v) => `${v.toFixed(1)}%`, 100],
@@ -11,7 +11,7 @@ const SLIDERS = [
 ];
 
 /** Left-hand panel on desktop: who to demo as, and the assumptions behind the numbers. */
-export default function DemoPanel({ personas, personaKey, setPersonaKey, settings, setSettings, onJudges }) {
+export default function DemoPanel({ personas, personaKey, setPersonaKey, settings, setSettings, onJudges, onDesktop }) {
   return (
     <aside className="no-scrollbar w-full max-w-[400px] px-5 py-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:px-1 lg:py-1">
       <div className="flex items-center gap-3">
@@ -21,6 +21,11 @@ export default function DemoPanel({ personas, personaKey, setPersonaKey, setting
           <p className="mt-1 text-[12.5px] text-mute">Concept prototype · Paytm Build for India AI Hackathon</p>
         </div>
       </div>
+      {onDesktop && (
+        <button onClick={onDesktop} className="mt-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-navy ring-1 ring-slate-200 hover:ring-brand">
+          <Monitor size={15} /> Switch to desktop website view
+        </button>
+      )}
       <p className="mt-5 text-[15px] leading-relaxed text-ink/85">
         Finds money sitting unused in your savings account, keeps your emergency money safe, and helps the rest grow,
         plus a monthly investment sized from what you <i>actually</i> save.

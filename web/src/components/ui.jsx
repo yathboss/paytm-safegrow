@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Briefcase, ChartCandlestick, ChevronDown, GraduationCap, Sprout, Store } from "lucide-react";
 
@@ -60,8 +60,13 @@ export function useCountUp(target, ms = 900) {
   return v;
 }
 
+/** "phone" cards sit in a column with side margins; "desktop" cards fill a grid cell. */
+export const Layout = createContext("phone");
+export const useDesktop = () => useContext(Layout) === "desktop";
+
 export function Card({ className = "", children }) {
-  return <section className={`mx-4 mt-3 rounded-3xl bg-white p-5 shadow-[0_1px_3px_rgba(0,46,110,.06)] ${className}`}>{children}</section>;
+  const desk = useDesktop();
+  return <section className={`${desk ? "h-full" : "mx-4 mt-3"} rounded-3xl bg-white p-5 shadow-[0_1px_3px_rgba(0,46,110,.06)] ${className}`}>{children}</section>;
 }
 
 export function Accordion({ items }) {

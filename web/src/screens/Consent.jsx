@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Check, Lock } from "lucide-react";
 import { Button } from "../components/ui";
 
-const POINTS = [
+export const POINTS = [
   ["We can only ", "read", " it. We can never move your money."],
   ["Only the ", "last 6 months", ", only this once."],
   ["You can ", "take back permission", " any time."],

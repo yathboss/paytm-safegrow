@@ -1,12 +1,15 @@
 import { motion } from "motion/react";
 import { ChartCandlestick, Check, Info, Medal, PauseCircle, Share2, ShieldCheck, Sprout, TrendingDown, X } from "lucide-react";
 import { Area, AreaChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Avatar, BottomCTA, Button, Card, Chip, Range, TopBar, TwinAvatar, useCountUp } from "../components/ui";
+import { Avatar, BottomCTA, Button, Card, Chip, Range, TopBar, TwinAvatar, useCountUp, useDesktop } from "../components/ui";
 import { inr, inrShort, monthSpan, ym } from "../lib";
 
 const LEVEL = 500; // gaps smaller than this are rounding, not a difference
 
 /** You vs your Calm Twin: same income and spending, but it never trades, never stops its SIP and keeps its emergency money. */
+export const LEVEL_GAP = LEVEL;
+export const biggestCrash = (t) => (t.crashes.length ? t.crashes.reduce((a, b) => (b.fall_pct < a.fall_pct ? b : a)) : null);
+
 export default function Twin({ data, twin, back, tradingValue, setTradingValue, onCatchUp, onShare }) {
   if (!twin) {
     return (
@@ -16,7 +19,7 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
       </div>
     );
   }
-  const { parts, crashes } = twin;
+  const { crashes } = twin;
   const name = data.persona.name;
   const behind = twin.gap >= LEVEL;
   const ahead = twin.gap <= -LEVEL;
@@ -31,44 +34,7 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
         </button>} />
       <Hero data={data} twin={twin} behind={behind} ahead={ahead} />
 
-      {behind || ahead ? (
-        <Card>
-          <h3 className="text-[16px] font-bold text-navy">Where the gap comes from</h3>
-          <div className="mt-1 divide-y divide-slate-100">
-            {parts.trading.transfers > 0 && (
-              <Row Icon={ChartCandlestick} tone="rose" title="Trading app" amount={parts.trading.lost}>
-                You sent <b>{inr(parts.trading.sent)}</b> in {parts.trading.transfers} transfers since {ym(parts.trading.since.slice(0, 7))} and
-                got <b>{inr(parts.trading.got_back)}</b> back. Your twin kept that money.
-                <TradingValue value={tradingValue} onChange={setTradingValue} netSent={parts.trading.net_sent} />
-              </Row>
-            )}
-            {parts.sip.missed.length > 0 && (
-              <Row Icon={PauseCircle} tone="amber" title="SIP you paused" amount={parts.sip.growth}>
-                You stopped your <b>{inr(parts.sip.amount)}/month</b> SIP for {parts.sip.missed.length} months ({monthSpan(parts.sip.missed)}).
-                Your twin kept paying: {inr(parts.sip.twin_paid)} in, worth <b>{inr(parts.sip.value)}</b> today.
-              </Row>
-            )}
-            {parts.invested_instead.amount > 0 && (
-              <Row Icon={Sprout} tone="grow" title="Money it didn't trade" amount={parts.invested_instead.growth}>
-                It topped up its emergency money first, then put {inr(parts.invested_instead.amount)} in a {twin.fund}.
-                Worth <b>{inr(parts.invested_instead.value)}</b> today.
-              </Row>
-            )}
-          </div>
-          <div className="mt-1 flex items-center justify-between border-t-2 border-navy/10 pt-3 text-[15px] font-bold">
-            <span className="text-navy">{ahead ? "You're ahead by" : "Total gap"}</span>
-            <span className={ahead ? "text-grow" : "text-rose-600"}>{inr(Math.abs(twin.gap))}</span>
-          </div>
-        </Card>
-      ) : (
-        <Card className="text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-grow-soft text-grow"><Check size={26} strokeWidth={3} /></span>
-          <p className="mt-3 text-[16px] font-bold text-navy">Nothing to catch up on</p>
-          <p className="mt-1 text-[14px] leading-relaxed text-ink/75">
-            We didn't find trading-app transfers or a paused SIP in your last {Math.round(twin.series.length)} months. Your twin did exactly what you did.
-          </p>
-        </Card>
-      )}
+      <Breakdown twin={twin} tradingValue={tradingValue} setTradingValue={setTradingValue} />
 
       {crash && <CrashCard crash={crash} fund={twin.fund} name={name} />}
 
@@ -95,15 +61,63 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
   );
 }
 
-function Hero({ data, twin, behind, ahead }) {
+/** Where the gap comes from (or a "nothing to catch up on" card when level). */
+export function Breakdown({ twin, tradingValue, setTradingValue }) {
+  const { parts } = twin;
+  const behind = twin.gap >= LEVEL;
+  const ahead = twin.gap <= -LEVEL;
+  return (
+    behind || ahead ? (
+      <Card>
+        <h3 className="text-[16px] font-bold text-navy">Where the gap comes from</h3>
+        <div className="mt-1 divide-y divide-slate-100">
+          {parts.trading.transfers > 0 && (
+            <Row Icon={ChartCandlestick} tone="rose" title="Trading app" amount={parts.trading.lost}>
+              You sent <b>{inr(parts.trading.sent)}</b> in {parts.trading.transfers} transfers since {ym(parts.trading.since.slice(0, 7))} and
+              got <b>{inr(parts.trading.got_back)}</b> back. Your twin kept that money.
+              <TradingValue value={tradingValue} onChange={setTradingValue} netSent={parts.trading.net_sent} />
+            </Row>
+          )}
+          {parts.sip.missed.length > 0 && (
+            <Row Icon={PauseCircle} tone="amber" title="SIP you paused" amount={parts.sip.growth}>
+              You stopped your <b>{inr(parts.sip.amount)}/month</b> SIP for {parts.sip.missed.length} months ({monthSpan(parts.sip.missed)}).
+              Your twin kept paying: {inr(parts.sip.twin_paid)} in, worth <b>{inr(parts.sip.value)}</b> today.
+            </Row>
+          )}
+          {parts.invested_instead.amount > 0 && (
+            <Row Icon={Sprout} tone="grow" title="Money it didn't trade" amount={parts.invested_instead.growth}>
+              It topped up its emergency money first, then put {inr(parts.invested_instead.amount)} in a {twin.fund}.
+              Worth <b>{inr(parts.invested_instead.value)}</b> today.
+            </Row>
+          )}
+        </div>
+        <div className="mt-1 flex items-center justify-between border-t-2 border-navy/10 pt-3 text-[15px] font-bold">
+          <span className="text-navy">{ahead ? "You're ahead by" : "Total gap"}</span>
+          <span className={ahead ? "text-grow" : "text-rose-600"}>{inr(Math.abs(twin.gap))}</span>
+        </div>
+      </Card>
+    ) : (
+      <Card className="text-center">
+        <span className="mx-auto grid size-12 place-items-center rounded-full bg-grow-soft text-grow"><Check size={26} strokeWidth={3} /></span>
+        <p className="mt-3 text-[16px] font-bold text-navy">Nothing to catch up on</p>
+        <p className="mt-1 text-[14px] leading-relaxed text-ink/75">
+          We didn't find trading-app transfers or a paused SIP in your last {Math.round(twin.series.length)} months. Your twin did exactly what you did.
+        </p>
+      </Card>
+    )
+  );
+}
+
+export function Hero({ data, twin, behind, ahead }) {
   const n = useCountUp(Math.abs(twin.gap), 1300);
+  const desk = useDesktop();
   const max = Math.max(twin.user_net, twin.twin_net, 1);
   const people = [
     { who: "You", el: <Avatar personaKey={data.persona.key} size={44} />, v: twin.user_net, bar: "bg-white/55" },
     { who: "Calm Twin", el: <TwinAvatar personaKey={data.persona.key} size={44} />, v: twin.twin_net, bar: "bg-emerald-400" },
   ];
   return (
-    <div className="mx-4 mt-1 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2a4a] via-navy to-[#0b5a52] p-5 text-white">
+    <div className={`${desk ? "h-full p-7" : "mx-4 mt-1 p-5"} overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2a4a] via-navy to-[#0b5a52] text-white`}>
       <Chip tone="white">Same salary · same spending</Chip>
       <p className="mt-4 text-[13.5px] text-white/75">
         {behind ? "Your Calm Twin has" : ahead ? "You have" : "You and your Calm Twin are"}
@@ -135,6 +149,20 @@ function Hero({ data, twin, behind, ahead }) {
         All money today: bank, funds{twin.parts.trading.transfers > 0 ? " and trading app" : ""}. Your twin never trades F&O,
         never stops its SIP, and always keeps its emergency money.
       </p>
+      {desk && (behind || ahead) && (
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {[
+            [twin.parts.trading.transfers, "trading-app transfers", "Your twin: 0"],
+            [twin.parts.sip.missed.length, "SIP months missed", "Your twin: 0"],
+          ].map(([n, l, t]) => (
+            <div key={l} className="rounded-2xl bg-white/10 p-4">
+              <p className="text-[34px] font-extrabold leading-none">{n}</p>
+              <p className="mt-1 text-[13px] text-white/80">{l}</p>
+              <p className="mt-2 inline-flex rounded-full bg-emerald-400/20 px-2 py-0.5 text-[11.5px] font-bold text-emerald-300">{t}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -172,7 +200,7 @@ function TradingValue({ value, onChange, netSent }) {
   );
 }
 
-function CrashCard({ crash, fund, name }) {
+export function CrashCard({ crash, fund, name }) {
   const fell = `${Math.abs(crash.fall_pct * 100).toFixed(1)}%`;
   const you = !crash.had_sip
     ? { ok: false, Icon: X, t: "Not investing yet", d: "No SIP was running" }
@@ -219,7 +247,7 @@ function CrashCard({ crash, fund, name }) {
   );
 }
 
-function GrowthChart({ twin, crash }) {
+export function GrowthChart({ twin, crash }) {
   const rows = twin.series.map((r) => ({ ...r, label: ym(r.date) }));
   const x1 = crash && rows.find((r) => r.date >= crash.peak.slice(0, 7))?.label;
   const x2 = crash && [...rows].reverse().find((r) => r.date <= crash.bottom.slice(0, 7))?.label;
@@ -248,7 +276,7 @@ function GrowthChart({ twin, crash }) {
   );
 }
 
-function Emergency({ twin }) {
+export function Emergency({ twin }) {
   const low = twin.parts.emergency.lowest;
   if (!low) return null;
   const need = low.buffer;

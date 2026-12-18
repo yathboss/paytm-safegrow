@@ -5,7 +5,7 @@ import { Button } from "./ui";
 import { cardBlob, cardFacts, drawCard, shareText } from "../shareCard";
 
 /** Bottom sheet with a preview of the Calm Twin card, and ways to send it. */
-export default function ShareSheet({ open, onClose, twin, name }) {
+export default function ShareSheet({ open, onClose, twin, name, desktop = false }) {
   const [showAmounts, setShowAmounts] = useState(false); // private by default
   const [preview, setPreview] = useState(null);
   const [note, setNote] = useState("");
@@ -49,13 +49,17 @@ export default function ShareSheet({ open, onClose, twin, name }) {
     <AnimatePresence>
       {open && facts && (
         <>
-          <motion.div className="absolute inset-0 z-40 bg-[#0b1526]/55" onClick={onClose}
+          <motion.div className={`${desktop ? "fixed z-[90] backdrop-blur-sm" : "absolute z-40"} inset-0 bg-[#0b1526]/55`} onClick={onClose}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+          <div className={desktop ? "pointer-events-none fixed inset-0 z-[91] grid place-items-center p-4" : "contents"}>
           <motion.div role="dialog" aria-label="Share your Calm Twin card"
-            className="no-scrollbar absolute inset-x-0 bottom-0 z-50 max-h-[94%] overflow-y-auto rounded-t-[30px] bg-white px-5 pb-6 pt-3"
-            initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+            className={`no-scrollbar overflow-y-auto bg-white ${desktop
+              ? "pointer-events-auto max-h-[94vh] w-[430px] rounded-3xl px-6 pb-6 pt-6 shadow-2xl"
+              : "absolute inset-x-0 bottom-0 z-50 max-h-[94%] rounded-t-[30px] px-5 pb-6 pt-3"}`}
+            initial={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }} animate={desktop ? { opacity: 1, scale: 1 } : { y: 0 }}
+            exit={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}>
-            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200" />
+            {!desktop && <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200" />}
             <h2 className="text-[19px] font-bold text-navy">Share your Calm Twin</h2>
             <p className="mt-0.5 text-[13px] text-mute">Only you choose who sees this.</p>
 
@@ -78,6 +82,7 @@ export default function ShareSheet({ open, onClose, twin, name }) {
             </div>
             <p className="mt-2 min-h-4 text-center text-[12px] text-grow" aria-live="polite">{note}</p>
           </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

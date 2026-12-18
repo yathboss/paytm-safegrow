@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Check, CircleHelp, Eye, Landmark, Receipt, ShieldCheck, Sprout, TrendingUp, TriangleAlert } from "lucide-react";
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Accordion, Card, Chip, TopBar, TwinAvatar, useCountUp } from "../components/ui";
+import { Accordion, Card, Chip, TopBar, TwinAvatar, useCountUp, useDesktop } from "../components/ui";
 import { inr, inrShort, monthsTxt, SIP_REASON } from "../lib";
 
 const TONES = {
@@ -10,11 +10,12 @@ const TONES = {
   violet: { bg: "bg-violet-50", icon: "bg-violet-600 text-white", text: "text-violet-700" },
 };
 
-function Pocket({ n, Icon, tone, title, amount, suffix, desc, extra, cta, onClick, done }) {
+export function Pocket({ n, Icon, tone, title, amount, suffix, desc, extra, cta, onClick, done }) {
   const t = TONES[tone];
+  const desk = useDesktop();
   return (
     <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 * n }}
-      className="mx-4 mt-3 rounded-3xl bg-white p-4 shadow-[0_1px_3px_rgba(0,46,110,.06)]">
+      className={`${desk ? "flex h-full flex-col justify-between p-6" : "mx-4 mt-3 p-4"} rounded-3xl bg-white shadow-[0_1px_3px_rgba(0,46,110,.06)]`}>
       <div className="flex items-start gap-3">
         <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${t.icon}`}><Icon size={21} /></span>
         <div className="min-w-0 flex-1">
@@ -40,7 +41,7 @@ function Pocket({ n, Icon, tone, title, amount, suffix, desc, extra, cta, onClic
   );
 }
 
-function BalanceChart({ data }) {
+export function BalanceChart({ data }) {
   const p = data.plan;
   return (
     <div>
@@ -129,11 +130,42 @@ export function PlanQuestions({ data }) {
   );
 }
 
-export default function Plan({ data, settings, portfolio, options, go, back, risk, twin }) {
+/** The three pockets, shared by the phone and desktop layouts. */
+export function pockets({ data, settings, portfolio, options, go, risk }) {
   const p = data.plan;
   const s = data.sip;
   const biz = data.persona.mode === "business";
   const extraRate = settings.liquid_rate - settings.savings_rate;
+  const keep = data.keep_in_bank;
+  return [
+    {
+      n: 1, Icon: ShieldCheck, tone: "navy", title: "Emergency money", amount: inr(keep),
+      desc: biz ? "Stays in your bank so the shop runs even in a slow month." : `Stays in your bank. Covers about ${monthsTxt(data.assumptions.months_cover)} of spending, plus money you use day to day.`,
+      extra: <p className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-navy"><Check size={14} strokeWidth={3} /> Never touched by SafeGrow</p>,
+    },
+    {
+      n: 2, Icon: Sprout, tone: "grow", title: "Spare money", amount: p.safe_to_move > 0 ? inr(p.safe_to_move) : "₹0",
+      desc: p.safe_to_move > 0
+        ? `You haven't touched this in ${data.assumptions.idle_days} days. In a liquid fund it could earn about ${inr((p.safe_to_move * extraRate) / 12)} more every month.`
+        : "Nothing is sitting unused right now. We'll check again next month.",
+      cta: p.safe_to_move > 0 && "Grow my spare money", onClick: () => go("spare"),
+      done: portfolio.spare > 0 && `${inr(portfolio.spare)} is growing in a liquid fund`,
+    },
+    {
+      n: 3, Icon: TrendingUp, tone: "violet", title: "Monthly investing",
+      amount: s.monthly_sip > 0 ? inr(s.monthly_sip) : "Not yet", suffix: s.monthly_sip > 0 && "/ month",
+      desc: s.monthly_sip > 0
+        ? `You usually have ${inr(s.median_surplus)} left at the end of the month. Investing about ${biz ? "a third" : "half"} of it builds wealth for the long run.`
+        : SIP_REASON[s.reason],
+      cta: s.monthly_sip > 0 ? "See where to invest" : "Explore options anyway", onClick: () => go(risk ? "options" : "risk"),
+      done: portfolio.sip && `${inr(portfolio.sip.monthly)}/month SIP in ${options?.[portfolio.sip.key]?.name ?? "your fund"}`,
+    },
+  ];
+}
+
+export default function Plan(ctx) {
+  const { data, go, back, twin } = ctx;
+  const p = data.plan;
   const total = useCountUp(p.current_balance);
   const keep = data.keep_in_bank;
   const parts = [
@@ -162,24 +194,7 @@ export default function Plan({ data, settings, portfolio, options, go, back, ris
 
       <TwinBanner twin={twin} personaKey={data.persona.key} onOpen={() => go("twin")} />
 
-      <Pocket n={1} Icon={ShieldCheck} tone="navy" title="Emergency money" amount={inr(keep)}
-        desc={biz ? "Stays in your bank so the shop runs even in a slow month." : `Stays in your bank. Covers about ${monthsTxt(data.assumptions.months_cover)} of spending, plus money you use day to day.`}
-        extra={<p className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-navy"><Check size={14} strokeWidth={3} /> Never touched by SafeGrow</p>} />
-
-      <Pocket n={2} Icon={Sprout} tone="grow" title="Spare money" amount={p.safe_to_move > 0 ? inr(p.safe_to_move) : "₹0"}
-        desc={p.safe_to_move > 0
-          ? `You haven't touched this in ${data.assumptions.idle_days} days. In a liquid fund it could earn about ${inr((p.safe_to_move * extraRate) / 12)} more every month.`
-          : "Nothing is sitting unused right now. We'll check again next month."}
-        cta={p.safe_to_move > 0 && "Grow my spare money"} onClick={() => go("spare")}
-        done={portfolio.spare > 0 && `${inr(portfolio.spare)} is growing in a liquid fund`} />
-
-      <Pocket n={3} Icon={TrendingUp} tone="violet" title="Monthly investing"
-        amount={s.monthly_sip > 0 ? inr(s.monthly_sip) : "Not yet"} suffix={s.monthly_sip > 0 && "/ month"}
-        desc={s.monthly_sip > 0
-          ? `You usually have ${inr(s.median_surplus)} left at the end of the month. Investing about ${biz ? "a third" : "half"} of it builds wealth for the long run.`
-          : SIP_REASON[s.reason]}
-        cta={s.monthly_sip > 0 ? "See where to invest" : "Explore options anyway"} onClick={() => go(risk ? "options" : "risk")}
-        done={portfolio.sip && `${inr(portfolio.sip.monthly)}/month SIP in ${options?.[portfolio.sip.key]?.name ?? "your fund"}`} />
+      {pockets(ctx).map((pk) => <Pocket key={pk.n} {...pk} />)}
 
       <Card>
         <h3 className="mb-1 flex items-center gap-2 text-[16px] font-bold text-navy"><CircleHelp size={18} /> Questions you might have</h3>
