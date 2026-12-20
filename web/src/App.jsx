@@ -38,6 +38,7 @@ export default function App() {
   const [judges, setJudges] = useState(false);
   const [twin, setTwin] = useState(null);
   const [future, setFuture] = useState(null);
+  const [picks, setPicks] = useState(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [tradingValue, setTradingValue] = useState(null); // what's left in the trading app, typed by the user
   const scrollRef = useRef(null);
@@ -121,6 +122,14 @@ export default function App() {
     return () => { alive = false; clearTimeout(t); };
   }, [personaKey, settings, tradingValue, defaultTrading, retry]);
 
+  // Grow's picks: spare money step by step into investing, plus the SIP from income
+  useEffect(() => {
+    let alive = true;
+    setPicks(null);
+    api.picks(personaKey, settings).then((d) => alive && setPicks(d)).catch(() => alive && setPicks(null));
+    return () => { alive = false; };
+  }, [personaKey, settings, retry]);
+
   // Future You: age, habits from the bank lines, and real return ranges
   useEffect(() => {
     let alive = true;
@@ -137,7 +146,7 @@ export default function App() {
   const toPlan = () => patch({ stack: [{ name: "home" }, { name: "plan" }] });
   const toHome = () => patch({ stack: [{ name: "home" }] });
 
-  const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount, twin, future };
+  const ctx = { data, settings, options, personaKey, portfolio, risk, go, back, sipAmount, setSipAmount, twin, future, picks };
   const render = () => {
     switch (screen.name) {
       case "home": return <Home {...ctx} onStart={openPlan} custom={custom} onCustomNew={() => setBuilder({})} />;
@@ -166,7 +175,7 @@ export default function App() {
     return (
       <>
         <DesktopApp {...customTools} personas={personas} personaKey={personaKey} setPersonaKey={setPersonaKey} settings={settings} setSettings={setSettings}
-          data={data} twin={twin} future={future} options={options} error={error} onRetry={() => setRetry((r) => r + 1)}
+          data={data} twin={twin} future={future} picks={picks} options={options} error={error} onRetry={() => setRetry((r) => r + 1)}
           screen={screen} consented={consented} setConsented={() => patch({ consented: true })} risk={risk} portfolio={portfolio}
           go={go} replace={replace} setStack={(names) => patch({ stack: names.map((name) => ({ name })) })}
           tradingValue={tradingValue ?? defaultTrading} setTradingValue={setTradingValue}

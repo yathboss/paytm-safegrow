@@ -1,13 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { History, ShieldCheck, Zap } from "lucide-react";
+import { History, Repeat, ShieldCheck, Zap } from "lucide-react";
 import { BottomCTA, Button, Card, Chip, Range, RiskMeter, TopBar } from "../components/ui";
-import { inr, pct, roundDown } from "../lib";
+import { api, inr, inrShort, pct, roundDown } from "../lib";
 
-export default function Spare({ data, settings, options, back, onInvest }) {
+export default function Spare({ data, settings, options, personaKey, back, onInvest }) {
   const p = data.plan;
   const max = p.safe_to_move;
   const [amt, setAmt] = useState(max);
+  const [months, setMonths] = useState(18);
+  const [steps, setSteps] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    const t = setTimeout(() => api.picks(personaKey, settings, months, amt).then((d) => alive && setSteps(d)).catch(() => alive && setSteps(null)), 250);
+    return () => { alive = false; clearTimeout(t); };
+  }, [personaKey, settings, months, amt]);
   const liquid = options?.liquid;
   const extraRate = settings.liquid_rate - settings.savings_rate;
   const savYr = amt * settings.savings_rate;
@@ -53,6 +60,36 @@ export default function Spare({ data, settings, options, back, onInvest }) {
           ))}
         </div>
         <p className="mt-3 text-[11.5px] text-mute">Uses an assumed {(settings.liquid_rate * 100).toFixed(1)}% a year. Not guaranteed.</p>
+      </Card>
+
+      <Card>
+        <h3 className="flex items-center gap-2 text-[15px] font-bold text-navy"><Repeat size={17} /> Then grow it step by step</h3>
+        <p className="mt-1 text-[13px] text-mute">Move it into long-term investing a little every month, over</p>
+        <div className="mt-2 flex items-center gap-3">
+          <div className="flex-1"><Range value={months} min={6} max={24} step={1} onChange={setMonths} tone="blue" label="Months to move it over" /></div>
+          <span className="w-[82px] text-right text-[15px] font-bold text-navy">{months} months</span>
+        </div>
+        {steps?.step ? (
+          <>
+            <p className="mt-3 text-[14px] leading-relaxed">
+              <b className="text-navy">{inr(steps.step.move)} a month</b> into the {steps.step.fund_name.toLowerCase()}, as a normal SIP from your bank.
+              {" "}{inr(steps.step.keep_in_bank)} stays in your bank, the rest sits in the liquid fund. Every 3 months, one tap tops the bank up.
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2 text-center">
+              <div className="rounded-2xl bg-grow-soft px-2 py-2.5">
+                <p className="text-[16px] font-bold text-grow">{inrShort(steps.step.low)} – {inrShort(steps.step.high)}</p>
+                <p className="text-[11px] leading-tight text-mute">Step by step, in {steps.step.years} years</p>
+              </div>
+              <div className="rounded-2xl bg-canvas px-2 py-2.5">
+                <p className="text-[16px] font-bold text-ink">{inrShort(steps.step.all_liquid)}</p>
+                <p className="text-[11px] leading-tight text-mute">All left in the liquid fund</p>
+              </div>
+            </div>
+            <p className="mt-2 text-[11px] leading-snug text-mute">{steps.reason} Ranges from real past returns, not a promise.</p>
+          </>
+        ) : (
+          <p className="mt-3 text-[13.5px] text-mute">{steps ? "This amount is too small to split. Keep it in the liquid fund for now." : "Working it out…"}</p>
+        )}
       </Card>
 
       {liquid && (

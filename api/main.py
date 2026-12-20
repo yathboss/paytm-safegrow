@@ -25,6 +25,7 @@ from engine.forecast import (INSTANT_ACCESS_CAP, INSTANT_ACCESS_SHARE, Assumptio
 from engine.narration import add_narrations
 from engine.options import OPTIONS, load_nav, option_report
 from engine.future import AGES, habits, return_ranges
+from engine.picks import grow_picks
 from engine.twin import calm_twin, spending_only
 
 app = FastAPI(title="SafeGrow API", version="0.3.0")
@@ -276,6 +277,31 @@ def ai_reader(persona: str):
                    for r in sample.itertuples()],
         "results": {m: {k: v for k, v in r.items() if k != "mistakes"} for m, r in results.items()},
     }
+
+
+class PicksRequest(PlanRequest):
+    months: int = Field(18, ge=6, le=24, description="Months over which spare money moves into investing")
+    spare: Optional[float] = Field(None, ge=0, description="Amount of spare money to use (capped at what is safe to move)")
+
+
+@lru_cache(maxsize=1)
+def _all_ranges():
+    return {k: return_ranges(load_nav(k)) for k in OPTIONS}
+
+
+@app.post("/api/picks")
+def picks(req: PicksRequest):
+    """Grow's picks: spare money moved into investing step by step (a normal SIP from the bank,
+    topped up from a liquid fund every 3 months), plus the SIP from income, as ranges from real returns."""
+    p, tx, bal, a = _resolve(req)
+    spend = spending_only(tx)
+    pl = make_plan(spend, bal, a, mode=p.mode)
+    sip = suggest_sip(spend, bal, a, mode=p.mode)
+    spare = pl.safe_to_move if req.spare is None else min(req.spare, pl.safe_to_move)
+    age = _custom(req.persona).age if req.persona in CUSTOM else AGES.get(req.persona, 25)
+    return {"persona": asdict(p), "age": age,
+            **grow_picks(age=age, mode=p.mode, spare=spare, sip_monthly=sip.monthly_sip, sip_reason=sip.reason,
+                         good_months=sip.good_months, ranges=_all_ranges(), months=req.months)}
 
 
 class OptionsRequest(BaseModel):

@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ArrowRight, ChartCandlestick, Check, Info, Medal, PauseCircle, Share2, ShieldCheck, Sprout, TrendingDown, X } from "lucide-react";
 import { Area, AreaChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { FutureFace } from "./FutureYou";
+import GrowPicks from "../components/GrowPicks";
 import { Avatar, BottomCTA, Button, Card, Chip, Range, TopBar, TwinAvatar, useCountUp, useDesktop } from "../components/ui";
 import { inr, inrShort, monthSpan, ym } from "../lib";
 
@@ -11,7 +12,7 @@ const LEVEL = 500; // gaps smaller than this are rounding, not a difference
 export const LEVEL_GAP = LEVEL;
 export const biggestCrash = (t) => (t.crashes.length ? t.crashes.reduce((a, b) => (b.fall_pct < a.fall_pct ? b : a)) : null);
 
-export default function Twin({ data, twin, back, tradingValue, setTradingValue, onCatchUp, onShare, onFuture }) {
+export default function Twin({ data, twin, picks, go, back, tradingValue, setTradingValue, onCatchUp, onShare, onFuture }) {
   if (!twin) {
     return (
       <div className="min-h-full">
@@ -36,6 +37,8 @@ export default function Twin({ data, twin, back, tradingValue, setTradingValue, 
       <Hero data={data} twin={twin} behind={behind} ahead={ahead} />
 
       <Breakdown twin={twin} tradingValue={tradingValue} setTradingValue={setTradingValue} />
+
+      <GrowPicks picks={picks} name={name} onOpen={(key) => go("option", { key })} />
 
       {crash && <CrashCard crash={crash} fund={twin.fund} name={name} />}
 

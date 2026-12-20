@@ -46,6 +46,7 @@ export const api = {
   backtest: (persona, s) => post("/api/backtest", { persona, ...s }),
   options: (sip_monthly, lumpsum) => post("/api/options", { sip_monthly, lumpsum }),
   twin: (persona, s, trading_value) => post("/api/twin", { persona, ...s, trading_value }),
+  picks: (persona, s, months = 18, spare = null) => post("/api/picks", { persona, ...s, months, spare }),
   future: (persona) => call(`/api/future/${persona}`),
   ai: (persona) => call(`/api/ai/${persona}`),
   custom: registerCustom,

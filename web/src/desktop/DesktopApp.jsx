@@ -15,6 +15,7 @@ import { POINTS } from "../screens/Consent";
 import Analyzing from "../screens/Analyzing";
 import FutureYou, { FutureFace } from "../screens/FutureYou";
 import { AllMoney, BalanceChart, Pocket, PlanQuestions, pockets } from "../screens/Plan";
+import GrowPicks from "../components/GrowPicks";
 import { Breakdown, biggestCrash, CrashCard, Emergency, GrowthChart, Hero, LEVEL_GAP } from "../screens/Twin";
 import { DEFAULT_SETTINGS, inr, inrShort, monthsTxt, ym } from "../lib";
 
@@ -580,7 +581,7 @@ function DPlan(ctx) {
 
 /* --------------------------------------------------------------------- twin --- */
 
-function DTwin({ data, twin, open, tradingValue, setTradingValue, onShare, go, risk }) {
+function DTwin({ data, twin, picks, open, tradingValue, setTradingValue, onShare, go, risk }) {
   const head = (
     <PageHead open={open} trail={[["Home", "home"], ["My money plan", "plan"], ["Calm Twin"]]} title="You vs your Calm Twin"
       right={twin && (
@@ -604,6 +605,7 @@ function DTwin({ data, twin, open, tradingValue, setTradingValue, onShare, go, r
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-5"><Hero data={data} twin={twin} behind={behind} ahead={twin.gap <= -LEVEL_GAP} /></div>
           <div className="col-span-7"><Breakdown twin={twin} tradingValue={tradingValue} setTradingValue={setTradingValue} /></div>
+          {picks && <div className="col-span-12"><GrowPicks picks={picks} name={data.persona.name} className="!mx-0 !mt-0" onOpen={(key) => go("option", { key })} /></div>}
           {crash && <div className="col-span-5"><CrashCard crash={crash} fund={twin.fund} name={data.persona.name} /></div>}
           <div className={crash ? "col-span-7" : "col-span-12"}>{behind ? <GrowthChart twin={twin} crash={crash} /> : <Emergency twin={twin} />}</div>
           {behind && <div className="col-span-5"><Emergency twin={twin} /></div>}
