@@ -11,7 +11,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- shown before the app's code loads; React replaces it with the animated loading screen -->
+      <div style="position:fixed;inset:0;background:radial-gradient(1100px 700px at 50% 38%,#0a6fd6 0%,#0059c1 32%,#002e6e 74%,#001a40 100%)"></div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

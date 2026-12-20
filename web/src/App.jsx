@@ -17,8 +17,10 @@ import FutureYou from "./screens/FutureYou";
 import ShareSheet from "./components/ShareSheet";
 import DesktopApp from "./desktop/DesktopApp";
 import ProfileBuilder from "./components/ProfileBuilder";
+import Splash from "./components/Splash";
 
 const DEFAULT_TRADING_VALUE = 20000; // only counts when trading was seen in the bank lines
+const SPLASH_MIN_MS = 1500; // long enough for the entry animation to finish
 const FRESH = { stack: [{ name: "home" }], consented: false, risk: null, portfolio: { spare: 0, sip: null } };
 
 export default function App() {
@@ -44,6 +46,18 @@ export default function App() {
   const scrollRef = useRef(null);
   const wide = useWide();
   const [view, setView] = useState("desktop"); // on a laptop: the full website, or the phone mock-up
+
+  // loading screen: shown once per visit, until the first data is in and the entry has played
+  const [minShown, setMinShown] = useState(false);
+  const [splash, setSplash] = useState(true);
+  const splashReady = minShown && !!(data || error);
+  useEffect(() => { const t = setTimeout(() => setMinShown(true), SPLASH_MIN_MS); return () => clearTimeout(t); }, []);
+  useEffect(() => {
+    if (!splashReady) return;
+    const t = setTimeout(() => setSplash(false), 450); // a moment for Grow's smile
+    return () => clearTimeout(t);
+  }, [splashReady]);
+  const splashLayer = <AnimatePresence>{splash && <Splash key="splash" ready={splashReady} />}</AnimatePresence>;
 
   const personas = custom ? [...demoPersonas, { ...custom.persona, custom: true }] : demoPersonas;
   const defaultTrading = isCustom(personaKey) ? custom?.holdings.trading ?? 0 : DEFAULT_TRADING_VALUE;
@@ -185,6 +199,7 @@ export default function App() {
         </AnimatePresence>
         <ProfileBuilder open={!!builder} initial={builder && Object.keys(builder).length ? builder : null} wide={wide}
           onClose={() => setBuilder(null)} onSaved={customSaved} />
+        {splashLayer}
       </>
     );
   }
@@ -231,6 +246,7 @@ export default function App() {
       </AnimatePresence>
       <ProfileBuilder open={!!builder} initial={builder && Object.keys(builder).length ? builder : null} wide={false}
         onClose={() => setBuilder(null)} onSaved={customSaved} />
+      {splashLayer}
     </div>
   );
 }
